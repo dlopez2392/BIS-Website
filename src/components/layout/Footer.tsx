@@ -19,6 +19,7 @@ const GROUPS: { heading: string; items: Item[] }[] = [
       { href: '/platform', key: 'platform' },
       { href: `/services#${SERVICE_ANCHORS.g1}`, key: 'aiStrategy' },
       { href: `/services#${SERVICE_ANCHORS.g2}`, key: 'infrastructure' },
+      { href: '/services/cyber-insurance-readiness', key: 'cyberReadiness' },
       { href: `/services#${SERVICE_ANCHORS.g3}`, key: 'webDev' },
       { href: '/industries', key: 'industries' },
       { href: '/service-area', key: 'serviceArea' },

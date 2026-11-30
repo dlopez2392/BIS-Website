@@ -40,7 +40,7 @@
     "trust": "How We Protect Your Data",
     "region": "Rio Grande Valley",
     "city": "Harlingen, TX",
-    "email": "hello@bis-rgv.com",
+    "email": "info@bis-rgv.com",
     "rights": "© 2026 BIS. All rights reserved.",
     "terms": "Terms & Conditions",
     "services": "Services",
@@ -50,7 +50,8 @@
     "insights": "Insights",
     "freeTools": "Free tools",
     "legal": "Legal",
-    "navLabel": "Site"
+    "navLabel": "Site",
+    "cyberReadiness": "Cyber-Insurance Readiness"
   },
   "home": {
     "heroTitle": "The technology your business runs on.",
@@ -520,7 +521,13 @@
     "processHeading": "How working with us goes",
     "processMore": "More on how we work",
     "faqHeading": "Questions we hear first",
-    "faqMore": "All questions"
+    "faqMore": "All questions",
+    "cyberCallout": {
+      "kicker": "Program",
+      "title": "Cyber-insurance readiness",
+      "body": "Get through the insurance questionnaire with the proof underwriters now ask for.",
+      "link": "See the program"
+    }
   },
   "industries": {
     "title": "Built for the Valley.",
@@ -1234,13 +1241,13 @@
     "retentionHeading": "How long we keep your data",
     "retentionBody": "We keep contact and resource submissions, and the transcripts and summaries of calls to our business line, only as long as needed to serve you and for our records, and we delete them when you ask us to or when they are no longer needed.",
     "rightsHeading": "Your rights",
-    "rightsBody": "You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it — at any time, no reason needed. Just email hello@bis-rgv.com and we will take care of it.",
+    "rightsBody": "You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it — at any time, no reason needed. Just email info@bis-rgv.com and we will take care of it.",
     "childrenHeading": "Children's privacy",
     "childrenBody": "This site is intended for businesses and is not directed at children under 13. We do not knowingly collect information from children.",
     "changesHeading": "Changes to this policy",
     "changesBody": "We may update this policy as our services change. When we do, we will update the date at the top of this page.",
     "contactHeading": "Questions?",
-    "contactBody": "If you have any questions about this policy or your information, email us at hello@bis-rgv.com.",
+    "contactBody": "If you have any questions about this policy or your information, email us at info@bis-rgv.com.",
     "smsHeading": "Text messages",
     "smsIntro": "Our contact form has an optional box asking whether we may text you. Ticking it is what gives us permission, and this is exactly what you are agreeing to:",
     "smsItems": [
@@ -1761,7 +1768,7 @@
     "siteCta": "Run our own checker against this domain",
     "incidentHeading": "If something goes wrong",
     "incidentBody": "Tell us and you will hear back from a person, not a ticket queue, within two business days. If a problem affects your data, you will be told what happened, what it touched and what we did about it — in that order, in plain language, without waiting for it to be tidy.",
-    "incidentCta": "hello@bis-rgv.com",
+    "incidentCta": "info@bis-rgv.com",
     "exitHeading": "When the work ends",
     "exitBody": "You keep everything: accounts, domains, code, data, and the documentation to run it. Access we were granted is handed back or removed. There is no proprietary layer to unpick and no fee to get your own systems back, because the arrangement never depended on you being stuck.",
     "updatedHeading": "About this page",
@@ -1883,5 +1890,104 @@
     "assumption": "We count only 1 in {share} missed calls as a job you'd have won. Most owners would put it higher.",
     "cta": "Book a free assessment",
     "more": "The full estimate, with hours back"
+  },
+  "cyberReadiness": {
+    "metaTitle": "Cyber-Insurance Readiness",
+    "metaDescription": "Get your business ready for the cyber insurance questionnaire: MFA, endpoint protection, tested backups and the proof underwriters now ask for.",
+    "kicker": "Cyber-insurance readiness program",
+    "title": "Pass the cyber insurance questionnaire, and keep the proof.",
+    "intro": "Insurers now want evidence of MFA, endpoint protection, tested backups and staff training before they write or renew a policy. We find the gaps, close them at a fixed price, and keep the proof on file all year.",
+    "secondaryCta": "Run the free security check",
+    "whyHeading": "Why the questionnaire got harder",
+    "whyItems": [
+      "Carriers ask for proof now, not a checked box. A screenshot of a setting is not the same as a report showing it is enforced.",
+      "One missing control can mean a declined application, a ransomware exclusion or a lower limit.",
+      "A control that is only partly in place can be treated as missing when a claim is filed, even if the answer was given in good faith."
+    ],
+    "checksHeading": "What carriers check",
+    "checksIntro": "Every carrier has its own questionnaire, but they have settled on the same short list.",
+    "mustLabel": "Can stop a policy",
+    "must": [
+      "Two-step sign-in (MFA) on email, remote access and every admin account",
+      "Endpoint detection and response on every computer and server",
+      "Backups that ransomware cannot alter or delete, with a tested restore"
+    ],
+    "ratedLabel": "Raise the price if weak",
+    "rated": [
+      "Patching on a schedule, and no unsupported systems",
+      "Email filtering, plus SPF, DKIM and DMARC on your domain",
+      "Staff training and phishing tests",
+      "A written incident response plan",
+      "Separate admin accounts and same-day offboarding",
+      "A call-back rule before any change to bank details"
+    ],
+    "stepsHeading": "How the program works",
+    "steps": [
+      {
+        "title": "Readiness review",
+        "body": "We check your setup against your carrier's actual questionnaire and list every gap in plain English. Fixed fee."
+      },
+      {
+        "title": "Gap remediation",
+        "body": "We close the gaps, mostly with Microsoft 365 tools you already pay for. Fixed price, quoted before we start."
+      },
+      {
+        "title": "Evidence and renewal",
+        "body": "We keep an evidence binder current all year and help you answer the questionnaire at renewal."
+      }
+    ],
+    "getHeading": "What you get",
+    "get": [
+      "An evidence binder in your own Microsoft 365: MFA reports, device status, restore tests and training records",
+      "A dated report you can hand your agent or underwriter",
+      "A readiness letter from BIS at renewal",
+      "A written incident response plan, including Texas breach notice deadlines",
+      "Quarterly updates, so the proof never goes stale"
+    ],
+    "forHeading": "Who it is for",
+    "for": [
+      {
+        "title": "Law firms",
+        "body": "Client confidentiality, and the security questionnaires some clients now send. The same binder answers both."
+      },
+      {
+        "title": "CPAs and tax preparers",
+        "body": "The FTC Safeguards Rule requires a written information security plan. We build it alongside the insurance work."
+      },
+      {
+        "title": "Dental and medical offices",
+        "body": "Patient data raises the bar. We line the work up with your HIPAA risk analysis."
+      },
+      {
+        "title": "Professional and service offices",
+        "body": "Any business that keeps client data, pays or gets paid by wire or ACH, or has been told its policy needs MFA."
+      }
+    ],
+    "lineHeading": "The line we hold",
+    "lineBody": "You answer and sign the insurance application. We supply the evidence behind each answer. We do not sell insurance, give coverage advice or fill out applications for you, so every answer you give is one you can back up.",
+    "agentsHeading": "For insurance agents",
+    "agentsBody": "When a client fails the cyber questionnaire, send them to us. We get them ready for underwriting and send them back to you. We never sell insurance, so your book stays yours.",
+    "agentsCta": "Talk to us about referrals",
+    "faqHeading": "Questions owners ask first",
+    "faq": [
+      {
+        "q": "Do I have to switch IT providers?",
+        "a": "No. We can work alongside your current provider, or do the work ourselves if you have none."
+      },
+      {
+        "q": "Will this lower my premium?",
+        "a": "We can't promise a price; that is the carrier's decision. Strong, documented controls are what carriers reward, and missing ones are what get applications declined."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "It depends on how many computers and accounts you have. Start a month or two before your renewal date, not the week of it."
+      },
+      {
+        "q": "Do I need new software?",
+        "a": "Usually not much. Most of the controls come with Microsoft 365 Business Premium. Backups and training may need a low-cost add-on, which we quote up front."
+      }
+    ],
+    "ctaTitle": "Renewal coming up?",
+    "ctaBody": "Book a free assessment and bring your questionnaire. We'll tell you where you stand before your agent asks."
   }
 }
