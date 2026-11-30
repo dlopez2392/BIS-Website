@@ -50,7 +50,8 @@
     "insights": "Perspectivas",
     "freeTools": "Herramientas gratis",
     "legal": "Legal",
-    "navLabel": "Sitio"
+    "navLabel": "Sitio",
+    "cyberReadiness": "Preparación para seguros cibernéticos"
   },
   "home": {
     "heroTitle": "La tecnología que mueve su negocio.",
@@ -520,7 +521,13 @@
     "processHeading": "Cómo es trabajar con nosotros",
     "processMore": "Más sobre cómo trabajamos",
     "faqHeading": "Las preguntas que más nos hacen",
-    "faqMore": "Todas las preguntas"
+    "faqMore": "Todas las preguntas",
+    "cyberCallout": {
+      "kicker": "Programa",
+      "title": "Preparación para seguros cibernéticos",
+      "body": "Pase el cuestionario del seguro con las pruebas que ahora pide la aseguradora.",
+      "link": "Ver el programa"
+    }
   },
   "industries": {
     "title": "Hecho para el Valle.",
@@ -1883,5 +1890,104 @@
     "assumption": "Contamos solo 1 de cada {share} llamadas perdidas como un trabajo que habría ganado. La mayoría de los dueños diría que son más.",
     "cta": "Agende una evaluación gratuita",
     "more": "El cálculo completo, con horas de vuelta"
+  },
+  "cyberReadiness": {
+    "metaTitle": "Preparación para seguros cibernéticos",
+    "metaDescription": "Prepare su negocio para el cuestionario del seguro cibernético: MFA, protección de equipos, respaldos probados y las pruebas que pide la aseguradora.",
+    "kicker": "Programa de preparación para seguros cibernéticos",
+    "title": "Pase el cuestionario del seguro cibernético y guarde las pruebas.",
+    "intro": "Las aseguradoras ahora piden pruebas de MFA, protección en cada equipo, respaldos probados y capacitación del personal antes de emitir o renovar una póliza. Encontramos lo que falta, lo corregimos a precio fijo y guardamos las pruebas todo el año.",
+    "secondaryCta": "Haga la revisión de seguridad gratis",
+    "whyHeading": "Por qué el cuestionario se volvió más difícil",
+    "whyItems": [
+      "Las aseguradoras ahora piden pruebas, no una casilla marcada. Una captura de pantalla de una opción no es lo mismo que un reporte que demuestra que está activa.",
+      "Un solo control faltante puede significar una solicitud rechazada, una exclusión por ransomware o un límite más bajo.",
+      "Un control que solo está a medias puede tratarse como inexistente al presentar un reclamo, aunque la respuesta se haya dado de buena fe."
+    ],
+    "checksHeading": "Lo que revisan las aseguradoras",
+    "checksIntro": "Cada aseguradora tiene su propio cuestionario, pero todas piden casi lo mismo.",
+    "mustLabel": "Pueden impedir la póliza",
+    "must": [
+      "Inicio de sesión en dos pasos (MFA) en el correo, el acceso remoto y cada cuenta de administrador",
+      "Detección y respuesta (EDR) en cada computadora y servidor",
+      "Respaldos que el ransomware no puede alterar ni borrar, con una restauración probada"
+    ],
+    "ratedLabel": "Suben el precio si están débiles",
+    "rated": [
+      "Actualizaciones a tiempo y ningún sistema sin soporte",
+      "Filtro de correo, más registros SPF, DKIM y DMARC en su dominio",
+      "Capacitación del personal y pruebas de phishing",
+      "Un plan escrito de respuesta a incidentes",
+      "Cuentas de administrador separadas y bajas el mismo día para quien se va",
+      "Una llamada de verificación antes de cualquier cambio de datos bancarios"
+    ],
+    "stepsHeading": "Cómo funciona el programa",
+    "steps": [
+      {
+        "title": "Revisión de preparación",
+        "body": "Comparamos su configuración con el cuestionario real de su aseguradora y le explicamos cada falla en palabras sencillas. Tarifa fija."
+      },
+      {
+        "title": "Corrección de fallas",
+        "body": "Cerramos lo que falta, casi siempre con herramientas de Microsoft 365 que usted ya paga. Precio fijo, cotizado antes de empezar."
+      },
+      {
+        "title": "Pruebas y renovación",
+        "body": "Mantenemos al día una carpeta de evidencias todo el año y le ayudamos a responder el cuestionario al renovar."
+      }
+    ],
+    "getHeading": "Lo que recibe",
+    "get": [
+      "Una carpeta de evidencias en su propio Microsoft 365: reportes de MFA, estado de equipos, pruebas de restauración y registros de capacitación",
+      "Un reporte con fecha que puede entregar a su agente o aseguradora",
+      "Una carta de preparación de BIS al renovar",
+      "Un plan escrito de respuesta a incidentes, con los plazos de aviso por filtración de datos en Texas",
+      "Actualizaciones trimestrales, para que las pruebas nunca se queden viejas"
+    ],
+    "forHeading": "Para quién es",
+    "for": [
+      {
+        "title": "Despachos de abogados",
+        "body": "La confidencialidad de sus clientes y los cuestionarios de seguridad que algunos clientes ya envían. La misma carpeta responde a los dos."
+      },
+      {
+        "title": "Contadores y preparadores de impuestos",
+        "body": "La Regla de Salvaguardas de la FTC exige un plan escrito de seguridad de la información. Lo preparamos junto con el trabajo del seguro."
+      },
+      {
+        "title": "Consultorios dentales y médicos",
+        "body": "Los datos de pacientes elevan el nivel. Alineamos el trabajo con su análisis de riesgos de HIPAA."
+      },
+      {
+        "title": "Oficinas profesionales y de servicios",
+        "body": "Cualquier negocio que guarde datos de clientes, pague o cobre por transferencia, o al que le hayan dicho que su póliza necesita MFA."
+      }
+    ],
+    "lineHeading": "El límite que respetamos",
+    "lineBody": "Usted responde y firma la solicitud del seguro. Nosotros aportamos la evidencia detrás de cada respuesta. No vendemos seguros, no damos asesoría sobre coberturas ni llenamos solicitudes por usted, así que cada respuesta que dé es una que puede respaldar.",
+    "agentsHeading": "Para agentes de seguros",
+    "agentsBody": "Cuando un cliente no pasa el cuestionario cibernético, envíenoslo. Lo preparamos para la suscripción y se lo regresamos. Nunca vendemos seguros, así que su cartera sigue siendo suya.",
+    "agentsCta": "Hable con nosotros sobre referencias",
+    "faqHeading": "Lo primero que preguntan los dueños",
+    "faq": [
+      {
+        "q": "¿Tengo que cambiar de proveedor de TI?",
+        "a": "No. Podemos trabajar junto a su proveedor actual, o hacer el trabajo nosotros si no tiene uno."
+      },
+      {
+        "q": "¿Esto bajará mi prima?",
+        "a": "No podemos prometer un precio; esa decisión es de la aseguradora. Las aseguradoras premian los controles sólidos y documentados, y rechazan solicitudes cuando faltan."
+      },
+      {
+        "q": "¿Cuánto tiempo toma?",
+        "a": "Depende de cuántas computadoras y cuentas tenga. Empiece uno o dos meses antes de su fecha de renovación, no la misma semana."
+      },
+      {
+        "q": "¿Necesito software nuevo?",
+        "a": "Por lo general, poco. La mayoría de los controles vienen con Microsoft 365 Business Premium. Los respaldos y la capacitación pueden requerir un complemento de bajo costo, que cotizamos desde el principio."
+      }
+    ],
+    "ctaTitle": "¿Se acerca su renovación?",
+    "ctaBody": "Agende una evaluación gratuita y traiga su cuestionario. Le diremos cómo está antes de que su agente le pregunte."
   }
 }

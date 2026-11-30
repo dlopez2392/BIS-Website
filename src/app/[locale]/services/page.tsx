@@ -125,7 +125,22 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             firstStep={{ href: g.firstStepHref, label: t(`detail.${g.key}.firstStep`) }}
             cta={{ href: '/contact', label: t(`detail.${g.key}.cta`) }}
             visual={<ServiceScene kind={g.scene} />}
-          />
+          >
+            {/* The cyber-insurance readiness program is sold as part of IT &
+                Security, so it is announced here, under the section it
+                belongs to, and has its own page for the detail. */}
+            {g.key === 'g2' && (
+              <Link
+                href="/services/cyber-insurance-readiness"
+                className="mt-10 flex max-w-4xl flex-col gap-1 rounded-xl border border-hairline bg-surface-alt p-5 hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-safe:transition"
+              >
+                <span className="text-xs font-bold uppercase tracking-widest text-accent">{t('cyberCallout.kicker')}</span>
+                <span className="font-bold text-ink">{t('cyberCallout.title')}</span>
+                <span className="text-sm text-ink-muted">{t('cyberCallout.body')}</span>
+                <span className="mt-2 font-semibold text-link">{t('cyberCallout.link')} <span aria-hidden="true">→</span></span>
+              </Link>
+            )}
+          </ServiceSection>
         ))}
 
         <ServiceSection

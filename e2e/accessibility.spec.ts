@@ -14,6 +14,8 @@ const PAGES = [
   ['home', '/en'],
   ['home (ES)', '/es'],
   ['services', '/en/services'],
+  ['cyber-insurance readiness', '/en/services/cyber-insurance-readiness'],
+  ['cyber-insurance readiness (ES)', '/es/services/cyber-insurance-readiness'],
   ['industries index', '/en/industries'],
   ['industry detail', '/en/industries/medical'],
   ['city', '/en/service-area/mcallen'],
