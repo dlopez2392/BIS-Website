@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { capabilityGroups, expertiseIds } from '../capabilities';
+import { capabilityFamilies, capabilityGroups, expertiseIds } from '../capabilities';
+import { FOCUS_IDS } from '../../home/focus';
 
 const read = (f: string) =>
   JSON.parse(fs.readFileSync(path.join(process.cwd(), 'messages', f), 'utf8'));
@@ -28,6 +29,30 @@ describe('capabilities data', () => {
     for (const id of expertiseIds) {
       expect(en.capabilities.expertise[id], `en expertise ${id}`).toBeTruthy();
       expect(es.capabilities.expertise[id], `es expertise ${id}`).toBeTruthy();
+    }
+  });
+});
+
+describe('capability families', () => {
+  it('file every group under exactly one family, and each family under a real pillar', () => {
+    const filed = capabilityFamilies.flatMap((f) => f.groups);
+    expect([...filed].sort()).toEqual(capabilityGroups.map((g) => g.id).sort());
+    expect(new Set(filed).size).toBe(filed.length);
+    for (const f of capabilityFamilies) expect(FOCUS_IDS, f.id).toContain(f.pillar);
+  });
+
+  it('have a title and a line in both languages, and the search has its words', () => {
+    for (const locale of ['en', 'es']) {
+      const m = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'messages', `${locale}.json`), 'utf8')).capabilities;
+      for (const f of capabilityFamilies) {
+        expect(m.families[f.id]?.title, `${locale} families.${f.id}.title`).toBeTruthy();
+        expect(m.families[f.id]?.blurb, `${locale} families.${f.id}.blurb`).toBeTruthy();
+      }
+      for (const key of ['search', 'placeholder', 'clear', 'none', 'noneLink', 'familyLink']) expect(m[key], `${locale} ${key}`).toBeTruthy();
+      // The page fills these in; a missing placeholder would print a bare sentence.
+      expect(m.count).toContain('{shown}');
+      expect(m.count).toContain('{total}');
+      expect(m.idle).toContain('{total}');
     }
   });
 });

@@ -691,20 +691,20 @@
     "title": "Built for the Valley.",
     "intro": "The same four services, fitted to the work Valley businesses actually do. Pick yours.",
     "legalLabel": "Legal",
-    "legalTitle": "Intake that never sleeps.",
-    "legalBody": "AI-driven legal intake screens potential clients 24/7, delivering formatted, prioritized case data before the first cup of coffee.",
+    "legalTitle": "Every caller gets an answer.",
+    "legalBody": "New clients are answered and written up at any hour, in English or Spanish, and intake forms become records without retyping. The confidential work stays with your staff.",
     "medLabel": "Medical & Dental",
-    "medTitle": "Less admin, more patients.",
-    "medBody": "Automate scheduling, reminders, and bilingual patient intake so your staff spends time on care, not paperwork.",
+    "medTitle": "Less paperwork at the front desk.",
+    "medBody": "Appointments, reminders and patient forms handled in both languages, so your staff spends the day on patients.",
     "logLabel": "Logistics & Freight",
-    "logTitle": "A head start on the corridor.",
-    "logBody": "Predictive systems and automated documentation keep freight moving across the border at the speed your customers expect.",
+    "logTitle": "Paperwork that keeps up with the trucks.",
+    "logBody": "Rate confirmations, delivery paperwork and emails entered once instead of three times, and a phone that is answered in both languages.",
     "tradesLabel": "Skilled Trades",
-    "tradesTitle": "Quote, schedule, get paid.",
-    "tradesBody": "Modern sites and automations that capture leads, book jobs, and follow up — in both languages your customers speak.",
+    "tradesTitle": "Answer, book, follow up.",
+    "tradesBody": "Every call answered while you are on the job, the appointment booked, and the follow-up sent without anyone remembering to send it.",
     "agLabel": "Agriculture",
-    "agTitle": "Data-driven from field to invoice.",
-    "agBody": "Connect operations, inventory, and reporting with practical AI built for the realities of Valley agriculture.",
+    "agTitle": "From the field to the office, entered once.",
+    "agBody": "Tickets, orders and reports typed once and shared, on a network and backups that hold up through the season.",
     "ctaTitle": "Don't see your industry?",
     "ctaBody": "If your business runs on repeatable work, we can probably automate part of it. Let's find out for free.",
     "shared": {
@@ -1055,7 +1055,7 @@
     },
     "otherLabel": "Something else",
     "otherTitle": "Not one of these five?",
-    "otherBody": "The platform was built for any business that lives on the phone. Tell us what yours does and we’ll show you how it would run."
+    "otherBody": "If your business runs on calls, paperwork or computers, the same four services apply. Tell us what yours does and we’ll show you where we would start."
   },
   "about": {
     "kicker": "Est. 2024 / Harlingen, TX",
@@ -1258,9 +1258,8 @@
   "capabilities": {
     "title": "Capabilities",
     "metaTitle": "Capabilities and the platforms we work in",
-    "intro": "The platforms, tools, and disciplines behind BIS — two decades of hands-on IT and AI experience, put to work for Rio Grande Valley businesses.",
+    "intro": "Two decades of hands-on work, grouped by the job each tool does. Search for one you use, or open a group.",
     "metaDescription": "The full stack of platforms, tools, and disciplines BIS works across — cloud, security, networking, backup, AI, and more — for Rio Grande Valley businesses.",
-    "indexLabel": "Jump to",
     "expertiseHeading": "Areas of Expertise",
     "viewAll": "View our full technology stack",
     "ctaTitle": "Need this expertise on your side?",
@@ -1313,6 +1312,28 @@
       "assessments": "Technology Assessments",
       "helpdesk": "Help Desk Management",
       "sysadmin": "Systems Administration"
+    },
+    "search": "Find a tool or platform",
+    "placeholder": "Try Fortinet, Intune or Power BI",
+    "clear": "Clear the search",
+    "idle": "{total} tools in {groups} groups",
+    "count": "{shown} of {total} tools",
+    "none": "Nothing by that name here. This list is not everything we have worked in.",
+    "noneLink": "Ask us about it",
+    "familyLink": "What we do with these",
+    "families": {
+      "data": {
+        "title": "AI, automation and data",
+        "blurb": "The models, code and business systems we connect and build on."
+      },
+      "it": {
+        "title": "IT Services",
+        "blurb": "The platforms, networks and devices we set up and look after."
+      },
+      "security": {
+        "title": "Cybersecurity",
+        "blurb": "What we use to protect sign-ins, devices, email and data."
+      }
     }
   },
   "serviceArea": {

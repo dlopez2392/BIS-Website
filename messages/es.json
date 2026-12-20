@@ -691,20 +691,20 @@
     "title": "Hecho para el Valle.",
     "intro": "Los mismos cuatro servicios, ajustados al trabajo que de verdad hacen los negocios del Valle. Elija el suyo.",
     "legalLabel": "Legal",
-    "legalTitle": "Admisión que nunca duerme.",
-    "legalBody": "La admisión legal con IA evalúa a posibles clientes las 24 horas, entregando datos de casos formateados y priorizados antes del primer café.",
+    "legalTitle": "Cada llamada recibe respuesta.",
+    "legalBody": "Los clientes nuevos reciben respuesta y quedan por escrito a cualquier hora, en español o en inglés, y los formularios de admisión se vuelven registros sin volver a capturar. El trabajo confidencial se queda con su personal.",
     "medLabel": "Médico y Dental",
-    "medTitle": "Menos administración, más pacientes.",
-    "medBody": "Automatice agendas, recordatorios y la admisión bilingüe de pacientes para que su equipo dedique el tiempo al cuidado, no al papeleo.",
+    "medTitle": "Menos papeleo en la recepción.",
+    "medBody": "Citas, recordatorios y formularios de pacientes atendidos en los dos idiomas, para que su personal dedique el día a los pacientes.",
     "logLabel": "Logística y Transporte",
-    "logTitle": "Una ventaja en el corredor.",
-    "logBody": "Sistemas predictivos y documentación automatizada mantienen la carga en movimiento a través de la frontera a la velocidad que sus clientes esperan.",
+    "logTitle": "Papeleo que les sigue el paso a los camiones.",
+    "logBody": "Confirmaciones de tarifa, documentos de entrega y correos capturados una vez en lugar de tres, y un teléfono que se contesta en los dos idiomas.",
     "tradesLabel": "Oficios Especializados",
-    "tradesTitle": "Estimados, citas y cobros.",
-    "tradesBody": "Sitios modernos y automatizaciones que capturan clientes, agendan trabajos y dan seguimiento — en los dos idiomas que hablan sus clientes.",
+    "tradesTitle": "Contestar, agendar, dar seguimiento.",
+    "tradesBody": "Cada llamada atendida mientras usted está en el trabajo, la cita agendada y el seguimiento enviado sin que nadie tenga que acordarse.",
     "agLabel": "Agricultura",
-    "agTitle": "Con datos, del campo a la factura.",
-    "agBody": "Conecte operaciones, inventario y reportes con IA práctica hecha para la realidad de la agricultura del Valle.",
+    "agTitle": "Del campo a la oficina, capturado una sola vez.",
+    "agBody": "Boletas, pedidos y reportes capturados una vez y compartidos, sobre una red y unos respaldos que aguantan toda la temporada.",
     "ctaTitle": "¿No ve su industria?",
     "ctaBody": "Si su negocio funciona con trabajo repetitivo, probablemente podamos automatizar una parte. Averigüémoslo gratis.",
     "shared": {
@@ -1055,7 +1055,7 @@
     },
     "otherLabel": "Otro giro",
     "otherTitle": "¿Ninguno de estos cinco?",
-    "otherBody": "La plataforma se hizo para cualquier negocio que vive del teléfono. Cuéntenos qué hace el suyo y le mostramos cómo funcionaría."
+    "otherBody": "Si su negocio vive de llamadas, papeleo o computadoras, aplican los mismos cuatro servicios. Cuéntenos qué hace el suyo y le mostramos por dónde empezaríamos."
   },
   "about": {
     "kicker": "Fundada en 2024 / Harlingen, TX",
@@ -1258,9 +1258,8 @@
   "capabilities": {
     "title": "Capacidades",
     "metaTitle": "Capacidades y plataformas con las que trabajamos",
-    "intro": "Las plataformas, herramientas y disciplinas detrás de BIS — dos décadas de experiencia práctica en IT e IA, al servicio de los negocios del Valle del Río Grande.",
+    "intro": "Dos décadas de trabajo práctico, agrupadas por lo que hace cada herramienta. Busque una que usted use, o abra un grupo.",
     "metaDescription": "Las plataformas, herramientas y disciplinas con las que trabaja BIS — nube, seguridad, redes, respaldo, IA y más — para negocios del Valle.",
-    "indexLabel": "Ir a",
     "expertiseHeading": "Áreas de Especialización",
     "viewAll": "Ver todas nuestras tecnologías",
     "ctaTitle": "¿Necesita esta experiencia de su lado?",
@@ -1313,6 +1312,28 @@
       "assessments": "Evaluaciones Tecnológicas",
       "helpdesk": "Gestión de Mesa de Ayuda",
       "sysadmin": "Administración de Sistemas"
+    },
+    "search": "Busque una herramienta o plataforma",
+    "placeholder": "Pruebe Fortinet, Intune o Power BI",
+    "clear": "Borrar la búsqueda",
+    "idle": "{total} herramientas en {groups} grupos",
+    "count": "{shown} de {total} herramientas",
+    "none": "No hay nada con ese nombre aquí. Esta lista no es todo con lo que hemos trabajado.",
+    "noneLink": "Pregúntenos",
+    "familyLink": "Qué hacemos con esto",
+    "families": {
+      "data": {
+        "title": "IA, automatización y datos",
+        "blurb": "Los modelos, el código y los sistemas de negocio que conectamos y sobre los que construimos."
+      },
+      "it": {
+        "title": "Servicios de TI",
+        "blurb": "Las plataformas, redes y equipos que instalamos y atendemos."
+      },
+      "security": {
+        "title": "Ciberseguridad",
+        "blurb": "Lo que usamos para proteger inicios de sesión, equipos, correo y datos."
+      }
     }
   },
   "serviceArea": {
