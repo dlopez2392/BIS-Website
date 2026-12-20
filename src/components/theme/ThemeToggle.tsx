@@ -24,7 +24,7 @@ export function ThemeToggle({ label = 'Toggle theme' }: { label?: string }) {
       // between hydration and that effect read "not dark" and set dark —
       // a dead first click.
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline text-ink hover:bg-surface-alt"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink hover:bg-surface-alt"
     >
       {isDark ? <Sun size={18} /> : <Moon size={18} />}
     </button>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Globe, PhoneCall, ShieldCheck, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { Globe, MonitorCog, PhoneCall, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ServiceSection } from '@/components/marketing/ServiceSection';
 import { ServiceScene } from '@/components/marketing/ServiceScene';
@@ -11,9 +12,9 @@ import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { TalkToSofia } from '@/components/sofia/TalkToSofia';
 import { pageMetadata } from '@/lib/seo/metadata';
-import { SERVICE_ANCHORS } from '@/lib/service-groups';
+import { BUILD_ANCHOR, SERVICE_ANCHORS } from '@/lib/service-groups';
 import { SERVICES_FAQ } from '@/lib/faq';
-import { tourSections } from '@/lib/platform-tour';
+import { shotSrc, tourSections, tourShot } from '@/lib/platform-tour';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -22,17 +23,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Where the BIS Platform section lives. Not a SERVICE_ANCHORS entry: the
- *  three groups there are what the home page, the footer and the business
- *  schema list; the platform has its own nav item and page, and is shown
- *  here as the fourth thing a client can buy. */
+ *  four groups there are the pillars the home page, the menu, the footer and
+ *  the business schema list; the platform has its own nav item and page, and
+ *  is shown here after them, beside websites and apps. */
 const PLATFORM_ANCHOR = 'platform';
 
 /**
- * /services, rebuilt 2026-10 as a page a business owner can decide on: an
- * index of the four services, then one section each (who it is for, what
- * they get, the proof, a free first step and a way to talk about it), then
- * how an engagement runs, the questions owners ask first, and the booking
- * band. No prices and no client names yet, by the owner's choice; the
+ * /services, a page a business owner can decide on: an index of the four
+ * pillars (AI, automation, IT, cybersecurity; the same four, in the same
+ * order, as the home page and the menu), then one section each (who it is
+ * for, what they get, the proof, a free first step and a way to talk about
+ * it), then websites, apps and the platform under their own heading, how an
+ * engagement runs, the questions owners ask first, and the booking band. No prices and no client names yet, by the owner's choice; the
  * pricing paragraph is the How We Work page's own.
  */
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -44,19 +46,39 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const tFaq = await getTranslations('faq');
   const tPlatform = await getTranslations('platform');
 
+  const call = tourShot('spanish');
+  // What each pillar shows above its proof. AI shows the real thing, a call
+  // Sofía took in Spanish; automation shows paperwork coming out done; IT
+  // shows the one-page report (a concept, and labelled as one); security
+  // shows the shield.
+  const visuals: Record<string, ReactNode> = {
+    g1: (
+      <figure className="m-0">
+        <Image src={shotSrc(call, locale)} alt={tHome('examples.items.sofia.alt')} width={call.width} height={call.height} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full rounded-xl border border-hairline" />
+        <figcaption className="mt-2 text-xs text-ink-muted">{tPlatform('sampleCaption')}</figcaption>
+      </figure>
+    ),
+    g2: <ServiceScene kind="ai" />,
+    g3: (
+      <figure className="m-0">
+        <Image src="/work/examples/concept-it-report.2.webp" alt={tHome('examples.items.conceptIt.alt')} width={1600} height={1000} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full rounded-xl border border-hairline" />
+        <figcaption className="mt-2 text-xs text-ink-muted">{tHome('examples.conceptNote')}</figcaption>
+      </figure>
+    ),
+    g4: <ServiceScene kind="infra" />,
+  };
+
   const groups = [
-    { key: 'g1', anchor: SERVICE_ANCHORS.g1, icon: <Sparkles size={16} />, scene: 'ai',
-      proofLabel: tHome('kDelivered'), firstStepHref: '/tools/first-hour-back' },
-    { key: 'g2', anchor: SERVICE_ANCHORS.g2, icon: <ShieldCheck size={16} />, scene: 'infra',
-      proofLabel: tHome('kDelivered'), firstStepHref: '/tools/security-check' },
-    { key: 'g3', anchor: SERVICE_ANCHORS.g3, icon: <Globe size={16} />, scene: 'web',
-      proofLabel: tHome('kEveryBuild'), firstStepHref: '/#missed-calls' },
+    { key: 'g1', anchor: SERVICE_ANCHORS.g1, icon: <Sparkles size={16} />, proofLabel: tHome('kDelivered'), firstStepHref: '/#talk-to-sofia' },
+    { key: 'g2', anchor: SERVICE_ANCHORS.g2, icon: <Workflow size={16} />, proofLabel: t('proofLive'), firstStepHref: '/tools/first-hour-back' },
+    { key: 'g3', anchor: SERVICE_ANCHORS.g3, icon: <MonitorCog size={16} />, proofLabel: tHome('kDelivered'), firstStepHref: '/how-we-work' },
+    { key: 'g4', anchor: SERVICE_ANCHORS.g4, icon: <ShieldCheck size={16} />, proofLabel: t('proofLive'), firstStepHref: '/tools/security-check' },
   ] as const;
 
-  const index: { href: string; icon: ReactNode; title: string; outcome: string }[] = [
-    ...groups.map((g) => ({ href: `#${g.anchor}`, icon: g.icon, title: t(`${g.key}Title`), outcome: t(`detail.${g.key}.outcome`) })),
-    { href: `#${PLATFORM_ANCHOR}`, icon: <PhoneCall size={16} />, title: t('platform.title'), outcome: t('platform.outcome') },
-  ];
+  // The index is the four pillars and nothing else. Websites, apps and the
+  // platform follow them further down, under their own heading.
+  const index: { href: string; icon: ReactNode; title: string; outcome: string }[] =
+    groups.map((g) => ({ href: `#${g.anchor}`, icon: g.icon, title: t(`${g.key}Title`), outcome: t(`detail.${g.key}.outcome`) }));
 
   const booking = tourSections.find((s) => s.id === 'booking');
   const steps = [1, 2, 3, 4].map((n) => ({ title: tHow(`step${n}Title`), body: tHow(`step${n}Body`) }));
@@ -124,12 +146,12 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             firstStepLabel={t('firstStepLabel')}
             firstStep={{ href: g.firstStepHref, label: t(`detail.${g.key}.firstStep`) }}
             cta={{ href: '/contact', label: t(`detail.${g.key}.cta`) }}
-            visual={<ServiceScene kind={g.scene} />}
+            visual={visuals[g.key]}
           >
-            {/* The cyber-insurance readiness program is sold as part of IT &
-                Security, so it is announced here, under the section it
-                belongs to, and has its own page for the detail. */}
-            {g.key === 'g2' && (
+            {/* The cyber-insurance readiness program is part of cybersecurity,
+                so it is announced here, under the section it belongs to,
+                and has its own page for the detail. */}
+            {g.key === 'g4' && (
               <Link
                 href="/services/cyber-insurance-readiness"
                 className="mt-10 flex max-w-4xl flex-col gap-1 rounded-xl border border-hairline bg-surface-alt p-5 hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-safe:transition"
@@ -143,9 +165,38 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           </ServiceSection>
         ))}
 
+        {/* Sold and shown, but not among the four: websites and apps, and
+            the platform. One heading sets them apart from the pillars. */}
+        <div className="border-t border-hairline pt-14">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">{t('alsoKicker')}</p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink">{t('alsoTitle')}</h2>
+          <p className="mt-3 max-w-2xl text-ink-muted">{t('alsoBody')}</p>
+        </div>
+
+        <ServiceSection
+          id={BUILD_ANCHOR}
+          index={5}
+          icon={<Globe size={16} />}
+          title={t('build.title')}
+          outcome={t('build.outcome')}
+          body={t('build.body')}
+          needIfLabel={t('needIfLabel')}
+          needIf={t.raw('build.needIf') as string[]}
+          getLabel={t('getLabel')}
+          get={t.raw('build.get') as string[]}
+          toolsLabel={t('toolsLabel')}
+          tools={t.raw('build.tools') as string[]}
+          proofLabel={tHome('kEveryBuild')}
+          proof={t('build.proof')}
+          firstStepLabel={t('firstStepLabel')}
+          firstStep={{ href: '/#work', label: t('build.firstStep') }}
+          cta={{ href: '/contact', label: t('build.cta') }}
+          visual={<ServiceScene kind="web" />}
+        />
+
         <ServiceSection
           id={PLATFORM_ANCHOR}
-          index={4}
+          index={6}
           icon={<PhoneCall size={16} />}
           title={t('platform.title')}
           outcome={t('platform.outcome')}

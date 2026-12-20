@@ -18,15 +18,35 @@
     "closeMenu": "Close menu",
     "call": "Call us",
     "callAria": "Call BIS at {phone}",
-    "platform": "Platform"
+    "platform": "Platform",
+    "mainLabel": "Main",
+    "book": "Book a free assessment",
+    "bookShort": "Free assessment",
+    "build": "Websites & apps",
+    "servicesAll": "All services",
+    "pillars": {
+      "ai": {
+        "title": "AI Solutions",
+        "line": "Assistants that answer, read and draft."
+      },
+      "automation": {
+        "title": "Automation",
+        "line": "The busywork does itself."
+      },
+      "it": {
+        "title": "IT Services",
+        "line": "IT looked after, month after month."
+      },
+      "security": {
+        "title": "Cybersecurity",
+        "line": "Closed doors, and the proof."
+      }
+    }
   },
   "footer": {
     "tagline": "Your Intelligent Solution",
     "company": "Company",
     "contactCol": "Contact",
-    "aiStrategy": "AI Strategy",
-    "infrastructure": "Infrastructure",
-    "webDev": "Web Development",
     "howWeWork": "How We Work",
     "work": "Our Work",
     "capabilities": "Capabilities",
@@ -51,12 +71,17 @@
     "freeTools": "Free tools",
     "legal": "Legal",
     "navLabel": "Site",
-    "cyberReadiness": "Cyber-Insurance Readiness"
+    "cyberReadiness": "Cyber-Insurance Readiness",
+    "ai": "AI Solutions",
+    "automation": "Automation",
+    "it": "IT Services",
+    "security": "Cybersecurity",
+    "build": "Websites & Apps"
   },
   "home": {
     "heroTitle": "The technology your business runs on.",
     "heroCta2": "Book a free assessment",
-    "heroBody": "AI, IT, apps, websites and security, from one bilingual team in the Valley.",
+    "heroBody": "AI, automation, IT and cybersecurity, from one bilingual team in the Valley.",
     "quote": "Big-firm technology has never been out of reach for Valley businesses — it's just never been built for them. Bespoke means we start with your workflow, your customers, your two languages.",
     "quoteName": "Dan Lopez",
     "quoteRole": "Founder, BIS",
@@ -68,10 +93,6 @@
     "platformTitle": "The software is ours. We run our own shop on it.",
     "platformBody": "The calls, the leads, the bookings, the Monday morning email — one system we build and keep running, not a licence we resold you. This is what it looks like from the inside.",
     "platformLink": "Look inside the platform",
-    "prismKicker": "Also built by BIS",
-    "prismTitle": "Prism, a personal finance app anyone can use.",
-    "prismBody": "The people who build the platform built this too: every account in one picture, what's safe to spend before payday, and your balance 60 days ahead. Open the live demo; no sign-up needed.",
-    "prismDemo": "See the live demo",
     "statusLine": "Sofía is answering {phone} right now",
     "call": {
       "label": "A sample after-hours call, answered by Sofía",
@@ -91,7 +112,7 @@
       "mondayK": "Monday’s email",
       "mondayCalls": "calls answered",
       "mondayDelta": "4 more than the week before",
-      "note": "Sample call on our demo account. You’ll find it again in the dashboard below.",
+      "note": "A sample call on our demo account, not a client’s.",
       "replay": "Replay",
       "langLabel": "Language of the sample call",
       "caller": "Verónica"
@@ -100,29 +121,18 @@
     "proof1": "Sofía answers our own line, day and night",
     "proof2": "in the same call, mid-sentence if needed",
     "proof3": "one point of contact, not a call centre",
-    "spots": {
-      "hint": "Sample account — invented company and data. Tap the numbers.",
-      "s1t": "Calls answered in the last 7 days",
-      "s1b": "With the change from last week in plain view, so a quiet week never looks like a broken one.",
-      "s2t": "After hours, still answered",
-      "s2b": "Calls that came in after closing — like the 9:15 PM one at the top of the page. Sofía answered each one, in Spanish when that is how it started.",
-      "s3t": "Every booking, as it happens",
-      "s3b": "What Sofía books lands here and on the calendar. Nothing lives on a sticky note.",
-      "open": "Explain point {n}"
-    },
     "kDelivered": "Delivered",
     "kEveryBuild": "Every build",
-    "svcMore": "Everything we do",
     "orbIdle": "Waiting for you",
     "orbTalk": "Sofía is speaking",
     "orbLive": "Connected",
-    "checklistLine": "Not ready to talk yet?",
     "insightsMore": "All insights",
     "heroTalk": "Talk to Sofía",
-    "prismNewTab": "opens in a new tab",
     "focus": {
-      "title": "Five things, one team.",
-      "intro": "Most businesses end up with one vendor for the website, another for the computers and nobody for the rest. We do all five, so the pieces fit and one person answers for them.",
+      "title": "Four things, one team.",
+      "intro": "Most businesses end up with one vendor for the computers, another for the software and nobody for the rest. We do all four, so the pieces fit and one person answers for them.",
+      "also": "We also build websites and apps: 956 Woodworks and RLC Lumber are two clients whose sites we built.",
+      "alsoLink": "See the work",
       "tabsLabel": "See an example of each",
       "owner": "Owner",
       "us": "BIS",
@@ -130,18 +140,54 @@
       "ai": {
         "tab": "AI",
         "title": "AI Solutions",
-        "body": "AI that answers the phone, reads the paperwork and writes the follow-up, built around how your business already works. A person stays in charge of anything that matters.",
+        "body": "Assistants that answer the phone, read the paperwork and draft the reply, built around how your business already works. A person stays in charge of anything that matters.",
         "proofK": "Running now",
         "proof": "Sofía, our AI receptionist, answers our own line in English and Spanish and books onto a real calendar.",
-        "link": "Talk to Sofía"
+        "link": "What’s included"
+      },
+      "automation": {
+        "tab": "Automation",
+        "title": "Automation",
+        "body": "The tools you already pay for, connected: a form becomes a record, a record becomes a reminder, and nobody retypes anything. In Microsoft 365 or on our own platform.",
+        "proofK": "Running now",
+        "proof": "Our own contact form writes each lead into our CRM, and the follow-up sends itself.",
+        "head": "Automation review",
+        "lines": [
+          "We type every lead into three places.",
+          "Type it once. The rest fills itself in."
+        ],
+        "recTitle": "What one form sets off",
+        "record": [
+          {
+            "k": "Record",
+            "v": "Created from the form"
+          },
+          {
+            "k": "Reply",
+            "v": "Sent to the customer right away"
+          },
+          {
+            "k": "Task",
+            "v": "Assigned, with a time on it"
+          },
+          {
+            "k": "Report",
+            "v": "Counted in Monday’s email"
+          }
+        ],
+        "stripK": "Works in",
+        "strip": "Microsoft 365, or the BIS Platform.",
+        "link": "What’s included",
+        "meta": "Example · first conversation",
+        "status": "Example"
       },
       "it": {
         "tab": "IT",
-        "title": "IT Consulting",
-        "body": "A straight answer on what you have, what it costs you and what to fix first. Accounts in your name, backups that restore, and a written handoff you keep.",
+        "title": "IT Services",
+        "body": "Computers, accounts, email and backups looked after on a monthly plan, and projects done to a fixed scope. Accounts in your name, and a written handoff you keep.",
         "proofK": "Every engagement",
         "proof": "A one-page report in plain language before any work is proposed.",
-        "link": "How we work",
+        "link": "What’s included",
         "head": "IT review",
         "meta": "Example · first conversation",
         "status": "Example",
@@ -171,85 +217,13 @@
         "stripK": "Every engagement",
         "strip": "A written handoff you keep, whoever you hire next."
       },
-      "apps": {
-        "tab": "Apps",
-        "title": "Application Development",
-        "body": "For when three spreadsheets stop being enough: web and mobile apps built for the way your crew, your office or your customers actually work.",
-        "proofK": "Live now",
-        "proof": "Prism, a personal finance app anyone can open, and the BIS Platform our clients run on.",
-        "link": "See the platform",
-        "head": "Application build",
-        "meta": "Example · first conversation",
-        "status": "Example",
-        "lines": [
-          "We run the jobs out of three spreadsheets.",
-          "Show us a normal Tuesday and we build around it."
-        ],
-        "recTitle": "What we have shipped",
-        "record": [
-          {
-            "k": "Prism",
-            "v": "Personal finance app, live"
-          },
-          {
-            "k": "BIS Platform",
-            "v": "The CRM our clients run on"
-          },
-          {
-            "k": "Sofía",
-            "v": "AI receptionist on our own line"
-          },
-          {
-            "k": "Hosting",
-            "v": "In your accounts, not ours"
-          }
-        ],
-        "stripK": "Live now",
-        "strip": "Open Prism’s demo. No sign-up."
-      },
-      "web": {
-        "tab": "Web",
-        "title": "Websites",
-        "body": "Fast, modern sites in English and Spanish that bring calls and bookings. The domain, the hosting and the code stay in your name.",
-        "proofK": "Live now",
-        "proof": "956 Woodworks and RLC Lumber, two clients whose sites we built.",
-        "link": "See the work",
-        "head": "Website build",
-        "meta": "Example · first conversation",
-        "status": "Example",
-        "lines": [
-          "The site looks fine. It just does not bring calls.",
-          "Then we build it to be found, and to be called from."
-        ],
-        "recTitle": "Every site we build",
-        "record": [
-          {
-            "k": "Languages",
-            "v": "English and Spanish"
-          },
-          {
-            "k": "Speed",
-            "v": "Built to load fast on a phone"
-          },
-          {
-            "k": "Ownership",
-            "v": "Domain, hosting and code in your name"
-          },
-          {
-            "k": "Booking",
-            "v": "Calendar and forms built in"
-          }
-        ],
-        "stripK": "Live now",
-        "strip": "956 Woodworks and RLC Lumber."
-      },
       "security": {
         "tab": "Security",
         "title": "Cybersecurity",
-        "body": "We find what an outsider can already see, close it, and keep watch: email that cannot be faked, sign-ins that need two steps, and staff who know what a bad link looks like.",
+        "body": "We find what an outsider can already see, close it, and keep watch: two-step sign-in, protected devices and email, tested backups, staff training, and the proof your cyber insurer asks for.",
         "proofK": "Free tool",
         "proof": "Our security check reads your domain’s public records and tells you what to fix first.",
-        "link": "Check your site",
+        "link": "What’s included",
         "head": "Security review",
         "meta": "Example · first conversation",
         "status": "Example",
@@ -366,44 +340,167 @@
           "alt": "A concept report of a staff phishing drill: 12 test emails, 9 reported, 2 clicked, over an AI-made photo of an office manager at a laptop"
         }
       },
-      "conceptNote": "In the concepts, the screen is our design with sample data, and the photo behind it was made with AI."
+      "conceptNote": "In the concepts, the screen is our design with sample data, and the photo behind it was made with AI.",
+      "build": "Websites & apps",
+      "showAll": "Show all {count}"
+    },
+    "start": {
+      "title": "Start with what hurts.",
+      "intro": "Pick the sentence that sounds like your week. We’ll show you what we would do about it, and a free first step.",
+      "label": "Problems we hear",
+      "items": {
+        "phones": {
+          "say": "The phone rings while we’re on a job.",
+          "title": "An assistant answers, in English or Spanish.",
+          "answer": "It takes the call, books the appointment and writes down what was said, so the lead is waiting for you instead of gone. A person stays in charge of anything that matters.",
+          "step": "Talk to ours right now"
+        },
+        "retype": {
+          "say": "We type the same thing into three places.",
+          "title": "The form fills in the record itself.",
+          "answer": "We connect the tools you already pay for, so what a customer writes once lands where it belongs: no copying from email to spreadsheet to calendar.",
+          "step": "Estimate the hours you’d get back"
+        },
+        "followup": {
+          "say": "Leads come in, and nobody follows up.",
+          "title": "The follow-up sends itself.",
+          "answer": "Every call, form and booking gets a reply and a reminder without anyone remembering to send it, and you can see which ones were answered.",
+          "step": "See how the platform does it"
+        },
+        "itgone": {
+          "say": "Our IT person stopped answering.",
+          "title": "We find out who holds every password.",
+          "answer": "Accounts move into your name, backups get tested, every device is listed, and you get one page in plain language before any work is proposed. Then we can look after it month to month.",
+          "step": "Book a free assessment"
+        },
+        "insurance": {
+          "say": "The insurance form asks about MFA and backups.",
+          "title": "We get you ready, and keep the proof.",
+          "answer": "We review the questionnaire with you, fix what the insurer would flag, and leave you with the evidence to show at renewal.",
+          "step": "See the readiness program"
+        },
+        "exposed": {
+          "say": "I don’t know if we’re exposed.",
+          "title": "Start with what a stranger can already see.",
+          "answer": "Our free check reads your domain’s public records and tells you, in plain words, whether your email can be faked and what to fix first. Nothing is logged into.",
+          "step": "Run the free security check"
+        }
+      }
+    },
+    "flows": {
+      "title": "What automation looks like on a normal day.",
+      "intro": "Three everyday jobs, by hand and then automated.",
+      "pick": "Pick a job",
+      "before": "By hand",
+      "after": "Automated",
+      "note": "Examples of the kind of work we build, in Microsoft 365 or on the BIS Platform. Not a client’s numbers.",
+      "items": {
+        "lead": {
+          "tab": "A new lead",
+          "before": [
+            "The form lands in a shared inbox.",
+            "Someone copies the name and number into a spreadsheet.",
+            "A sticky note says to call back.",
+            "On Friday, nobody is sure who followed up."
+          ],
+          "after": [
+            "The form writes the customer record itself.",
+            "A text goes out right away: we got your request.",
+            "A task lands on the right person, with a time on it.",
+            "Monday’s report says how many were answered."
+          ]
+        },
+        "paper": {
+          "tab": "A paper form",
+          "before": [
+            "A customer fills in a form by hand.",
+            "Someone retypes it, when they have a minute.",
+            "A wrong digit in the phone number goes unnoticed.",
+            "The original goes into a folder nobody can search."
+          ],
+          "after": [
+            "A photo or scan of the form comes in.",
+            "AI reads it into fields, and flags what it is unsure of.",
+            "A person confirms it in a few seconds.",
+            "The record and the original are filed together."
+          ]
+        },
+        "approval": {
+          "tab": "An approval",
+          "before": [
+            "A request goes out by email.",
+            "It sits under forty other emails.",
+            "Someone asks about it in the hallway.",
+            "Nobody can say who approved what, or when."
+          ],
+          "after": [
+            "The request starts from one short form.",
+            "The approver gets it in Teams and answers in one tap.",
+            "The requester is told the moment it is decided.",
+            "Every decision is kept with its date."
+          ]
+        }
+      }
+    },
+    "tools": {
+      "title": "Four free things you can do right now.",
+      "intro": "No call needed. The two tools work right here on the page.",
+      "open": "Open",
+      "items": {
+        "security": {
+          "title": "Free security check",
+          "body": "Type your web address and see whether your email can be faked.",
+          "meta": "About a minute"
+        },
+        "hours": {
+          "title": "Hours calculator",
+          "body": "Four questions about a normal week, and an estimate of the hours you could get back.",
+          "meta": "No email needed"
+        },
+        "aiChecklist": {
+          "title": "AI readiness checklist",
+          "body": "A short self-assessment: is your business ready to put AI to work?",
+          "meta": "Free guide"
+        },
+        "cyberGuide": {
+          "title": "Small-business cybersecurity guide",
+          "body": "The handful of settings that stop most attacks, in plain language.",
+          "meta": "Free guide"
+        }
+      }
     }
   },
   "services": {
     "title": "What we do.",
-    "intro": "AI that takes hours off your week, IT that keeps you secure, and websites you own — from one point of contact. Behind them is the BIS Platform, the CRM we built for Valley businesses and run our own on.",
-    "g1Title": "AI & Automation",
-    "g1Body": "AI that takes real hours off your week, not demos that gather dust. We build it into the tools and the team you already have.",
+    "intro": "AI that does real work, automations that end the retyping, IT that is looked after and security you can prove — from one point of contact. We also build websites and apps, and run the BIS Platform, the CRM we built for Valley businesses.",
+    "g1Title": "AI Solutions",
+    "g1Body": "Assistants that answer, read and draft, built around how your business already works. We start with where AI saves real hours, and say plainly where it does not.",
     "g1Proof": "Built AI case-intake summarization for a multi-office law firm — viability answers in minutes, not days.",
     "g1Bullets": [
       "AI readiness assessments",
-      "Workflow automation (Power Automate, Claude API)",
       "Custom bilingual AI assistants",
-      "Document pipelines",
+      "Document reading and summaries",
       "Keeping AI costs in check",
       "Staff training"
     ],
-    "g2Title": "IT Consulting & Security",
-    "g2Body": "Twenty years of running IT for larger organizations, brought to yours. We fix what is broken, then set things up so it stays fixed as you grow — across offices, and across the border if you need it.",
-    "g2Proof": "Led cloud-only modernization for a 150-user firm across three offices in two countries.",
+    "g2Title": "Automation",
+    "g2Body": "We connect the tools you already pay for so information moves on its own: a form becomes a record, a record becomes a reminder, and nobody retypes anything.",
+    "g2Proof": "Our own contact form writes each lead into our CRM, and the reminders and follow-ups send themselves.",
     "g2Bullets": [
-      "Microsoft 365 / Cloud (Entra ID, Intune)",
-      "Phishing-resistant MFA",
-      "Endpoint protection (Defender)",
-      "Network modernization",
-      "Oversight of your IT provider (MSP)",
-      "First response to a security incident",
-      "Phone and laptop management (MDM)"
+      "Microsoft 365 workflows (Power Automate)",
+      "Lead follow-up",
+      "Document and data entry"
     ],
-    "g3Title": "Website Design",
-    "g3Body": "Fast, modern sites you actually own — no lock-in, no black boxes. Built to bring in calls and leads, in English and Spanish.",
-    "g3Proof": "Every build ships with the keys: your hosting, your accounts, your ownership.",
+    "g3Title": "IT Services",
+    "g3Body": "Twenty years of running IT for larger organizations, brought to yours. We fix what is broken, then set things up so it stays fixed as you grow — across offices, and across the border if you need it.",
+    "g3Proof": "Led cloud-only modernization for a 150-user firm across three offices in two countries.",
     "g3Bullets": [
-      "Custom design and build",
-      "Written in both languages, not translated",
-      "Local SEO for the RGV",
-      "Analytics dashboards (Power BI)",
-      "Clean handoff"
+      "Managed IT, monthly",
+      "Microsoft 365 / Cloud (Entra ID, Intune)",
+      "Projects and migrations",
+      "Phone and laptop management (MDM)",
+      "Network modernization",
+      "Oversight of your IT provider (MSP)"
     ],
     "ctaTitle": "See what this would look like for your business.",
     "ctaBody": "Start with a free, no-pitch assessment and see the first automation that pays for itself.",
@@ -411,8 +508,8 @@
     "sofiaTitle": "The first one is already answering our phone",
     "sofiaBlurb": "Everything above is easier to believe if you can check one piece of it. Sofía is ours — press the button and ask her what we do.",
     "pageKicker": "Services",
-    "pageTitle": "One partner for AI, IT and your website.",
-    "pageIntro": "AI that gives you hours back, IT that keeps you secure, websites you own, and the platform that answers your phone — with one point of contact in the Valley.",
+    "pageTitle": "AI, automation, IT and cybersecurity, from one team.",
+    "pageIntro": "AI that does real work, automations that end the retyping, IT that is looked after and security you can prove — with one point of contact in the Valley.",
     "heroCta": "Book a free assessment",
     "heroSecondary": "How we work",
     "indexLabel": "Four ways we help",
@@ -423,77 +520,95 @@
     "proofLive": "Live now",
     "detail": {
       "g1": {
-        "outcome": "Hours back every week, from tools you already use.",
+        "outcome": "AI that does real work, with a person in charge.",
         "needIf": [
-          "Your team re-types the same information into two systems.",
-          "Documents, intake forms or emails pile up waiting for someone to read them.",
+          "Calls and messages come in faster than anyone can answer them.",
+          "Customers ask the same ten questions, in two languages.",
           "You've tried an AI tool, but nobody knows if it saves time — or what it costs."
         ],
         "get": [
           "An assessment of where AI saves real hours — and where it doesn't",
-          "Automations built into Microsoft 365 and the apps you already pay for",
-          "Assistants that answer in English and Spanish",
+          "Assistants that answer the phone, chat or email in English and Spanish",
           "Document reading and summaries, checked by a person before they matter",
           "A monthly AI cost you can see and cap",
           "Training so your staff use it — and trust it"
         ],
         "tools": [
-          "Microsoft 365",
-          "Power Automate",
-          "Claude API"
+          "Claude API",
+          "OpenAI API"
         ],
-        "firstStep": "Estimate the hours you'd get back",
+        "firstStep": "Talk to Sofía right now",
         "cta": "Talk about AI for your business"
       },
       "g2": {
-        "outcome": "Secure, managed IT that keeps working as you grow.",
+        "outcome": "The busywork does itself.",
         "needIf": [
-          "A password is the only thing between a stranger and your email.",
-          "Nobody can say for sure which laptops and phones hold your data.",
-          "You pay an IT provider but can't tell what you're getting."
+          "Your team re-types the same information into two systems.",
+          "Leads come in, and follow-up depends on someone remembering.",
+          "Approvals and paperwork wait in an inbox."
         ],
         "get": [
+          "Microsoft 365 workflows: approvals, document routing and notices in Power Automate, SharePoint, Teams and Outlook",
+          "Lead follow-up that sends itself after a call, a form or a booking",
+          "Forms, scans and emails turned into records, without retyping",
+          "Each automation written down, so you know what runs and why",
+          "A person stays in the loop wherever a mistake would matter"
+        ],
+        "tools": [
+          "Power Automate",
+          "SharePoint",
+          "Teams",
+          "BIS Platform"
+        ],
+        "firstStep": "Estimate the hours you'd get back",
+        "cta": "Talk about automating your work"
+      },
+      "g3": {
+        "outcome": "IT that is looked after, month after month.",
+        "needIf": [
+          "Nobody can say for sure which laptops and phones hold your data.",
+          "You pay an IT provider but can't tell what you're getting.",
+          "A move, a new office or a new system is coming, and nobody owns it."
+        ],
+        "get": [
+          "Managed IT on a monthly plan: computers, accounts, email and backups looked after",
           "Microsoft 365 set up properly: accounts, email, files and permissions",
-          "Sign-in protection that stops stolen passwords and phishing",
+          "Projects with a fixed scope: migrations, new offices, networks and cloud moves",
           "Every laptop and phone managed — and wiped remotely if it's lost",
-          "Protection on every computer, watched for threats",
           "Networks for one office or several, on both sides of the border if needed",
-          "An independent eye on your current IT provider",
-          "A plan — and a first responder — if something goes wrong"
+          "An independent eye on your current IT provider"
         ],
         "tools": [
           "Microsoft 365",
           "Entra ID",
-          "Intune",
+          "Intune"
+        ],
+        "firstStep": "See how working with us goes",
+        "cta": "Talk about your IT"
+      },
+      "g4": {
+        "outcome": "Closed doors, and the proof that they are closed.",
+        "needIf": [
+          "A password is the only thing between a stranger and your email.",
+          "Your insurer’s questionnaire asks about MFA, backups and training.",
+          "You would not know if someone had already got in."
+        ],
+        "get": [
+          "Two-step sign-in that stops stolen passwords and phishing",
+          "Protection on every computer and phone, watched for threats",
+          "Email that cannot be faked in your name",
+          "Backups that are tested by restoring them",
+          "Phishing training your staff will actually finish",
+          "Cyber-insurance readiness: the questionnaire reviewed, the gaps fixed, the evidence kept",
+          "A plan — and a first responder — if something goes wrong"
+        ],
+        "tools": [
+          "Entra ID",
           "Defender",
           "Phishing-resistant MFA"
         ],
         "firstStep": "Run the free security check",
-        "cta": "Talk about your IT"
-      },
-      "g3": {
-        "outcome": "A fast bilingual site you own, built to bring in calls.",
-        "needIf": [
-          "Your site looks dated on a phone — or you don't have one.",
-          "Customers search in Spanish and find someone else.",
-          "You don't control your own domain, hosting or logins."
-        ],
-        "get": [
-          "Custom design, written for your customers in English and Spanish — not machine-translated",
-          "Fast pages that work on any phone",
-          "Local search set up for the Valley, so nearby customers find you",
-          "Contact forms and booking that send leads straight to you",
-          "Simple dashboards showing what visitors do",
-          "Every account in your name, with the keys handed over"
-        ],
-        "tools": [
-          "Next.js",
-          "Vercel",
-          "Google Search Console",
-          "Power BI"
-        ],
-        "firstStep": "See what missed calls are costing you",
-        "cta": "Talk about your website"
+        "cta": "Talk about your security"
       }
     },
     "platform": {
@@ -527,11 +642,54 @@
       "title": "Cyber-insurance readiness",
       "body": "Get through the insurance questionnaire with the proof underwriters now ask for.",
       "link": "See the program"
-    }
+    },
+    "alsoKicker": "Also from BIS",
+    "alsoTitle": "We also build websites, apps and our own platform.",
+    "alsoBody": "Not one of the four, but built by the same team and held to the same rule: it is yours, in your name.",
+    "build": {
+      "title": "Websites & Apps",
+      "outcome": "Fast bilingual sites and custom apps you own.",
+      "body": "Fast, modern sites you actually own, and web or mobile apps for when three spreadsheets stop being enough. No lock-in, no black boxes, in English and Spanish.",
+      "needIf": [
+        "Your site looks dated on a phone — or you don't have one.",
+        "Customers search in Spanish and find someone else.",
+        "You don't control your own domain, hosting or logins."
+      ],
+      "get": [
+        "Custom design, written for your customers in English and Spanish — not machine-translated",
+        "Fast pages that work on any phone",
+        "Local search set up for the Valley, so nearby customers find you",
+        "Contact forms and booking that send leads straight to you",
+        "Simple dashboards showing what visitors do",
+        "Every account in your name, with the keys handed over",
+        "Web and mobile apps built for the way your crew, your office or your customers work"
+      ],
+      "tools": [
+        "Next.js",
+        "Vercel",
+        "Google Search Console",
+        "Power BI"
+      ],
+      "proof": "Every build ships with the keys: your hosting, your accounts, your ownership.",
+      "firstStep": "See work you can open",
+      "cta": "Talk about your website or app"
+    },
+    "g4Title": "Cybersecurity",
+    "g4Body": "We find what an outsider can already see, close it, and keep watch: two-step sign-in, protected devices and email, backups that restore, and staff who know what a bad link looks like.",
+    "g4Proof": "The free security check on this site reads your domain’s public records and tells you what to fix first.",
+    "g4Bullets": [
+      "Phishing-resistant MFA",
+      "Endpoint protection (Defender)",
+      "Email protection",
+      "Tested backups",
+      "Phishing training",
+      "Cyber-insurance readiness",
+      "First response to a security incident"
+    ]
   },
   "industries": {
     "title": "Built for the Valley.",
-    "intro": "High-performance AI engineering tailored specifically for the Rio Grande Valley's economic anchors. Modern systems designed to scale at the speed of the border.",
+    "intro": "The same four services, fitted to the work Valley businesses actually do. Pick yours.",
     "legalLabel": "Legal",
     "legalTitle": "Intake that never sleeps.",
     "legalBody": "AI-driven legal intake screens potential clients 24/7, delivering formatted, prioritized case data before the first cup of coffee.",
@@ -925,20 +1083,20 @@
     "cred8Title": "Rooted in Harlingen",
     "cred8Body": "Based in Harlingen, working across the Valley.",
     "methodKicker": "How we work",
-    "m1Title": "Assess",
-    "m1Body": "We look at how your business runs today and find where time and money leak — and where AI would actually help.",
-    "m2Title": "Plan",
-    "m2Body": "We put the work in order: what pays for itself first and what can wait, so nothing breaks while things change.",
+    "m1Title": "Free assessment",
+    "m1Body": "We start by learning how your business actually runs — your workflows, your tools, your two languages. No pitch, no obligation. You leave knowing the one improvement that would pay for itself first.",
+    "m2Title": "Fixed proposal",
+    "m2Body": "Before any work begins, you get a clear proposal: what we'll build, what it costs, and how long it'll take. You approve the scope and price up front, so there are no surprise invoices.",
     "m3Title": "Build",
-    "m3Body": "We build the integrations and automations around the way your team already works.",
-    "m4Title": "Hand off",
-    "m4Body": "You own the result: the documentation, the training and the accounts, plus a plan for what comes next.",
+    "m3Body": "We build it and keep you in the loop — checking in at the milestones that matter instead of going dark. You see progress, not a black box.",
+    "m4Title": "Handoff",
+    "m4Body": "When it's done, you get the keys: your accounts, your code, your data. No proprietary lock-in and nothing you can't hand to someone else. What we build is yours.",
     "ctaTitle": "Let's find your first hour back.",
     "ctaBody": "Start with a free, no-pitch assessment. We'll show you the one automation that pays for itself first."
   },
   "contact": {
     "title": "Let's find your first hour back.",
-    "intro": "Our Bespoke assessment is a high-precision diagnostic that pinpoints operational leakage and immediate automation opportunities within your existing stack.",
+    "intro": "A free 20-minute look at how your business runs today: where the hours go, what could run itself, and what to fix first. No pitch.",
     "b1": "Workflows walkthrough",
     "b2": "One automation identified",
     "b3": "Security snapshot",
@@ -959,13 +1117,13 @@
     "sofiaBlurb": "She will answer questions about what we do and how we work. She cannot book you in from here — the scheduler below does that."
   },
   "meta": {
-    "title": "Bespoke Intelligent Solutions: AI, IT & Web for the RGV",
+    "title": "Bespoke Intelligent Solutions: AI, Automation & IT, RGV",
     "description": "BIS builds its own CRM for Rio Grande Valley businesses and the IT behind it — AI adoption, security, modern web. Bilingual, one point of contact.",
     "notFound": "Page not found",
     "notFoundCta": "Back home",
-    "homeDescription": "AI solutions, IT consulting, custom applications, websites and cybersecurity for Rio Grande Valley businesses, from one bilingual team in Harlingen.",
-    "servicesTitle": "Services — AI, IT Security & Web Design",
-    "servicesDescription": "AI and automation, IT and security, and bilingual websites for Rio Grande Valley businesses — one point of contact, backed by the BIS Platform.",
+    "homeDescription": "AI, automation, managed IT and cybersecurity for Rio Grande Valley businesses, from one bilingual team in Harlingen. Websites and apps too.",
+    "servicesTitle": "Services — AI, Automation, IT & Cybersecurity",
+    "servicesDescription": "AI, automation, managed IT and cybersecurity for Rio Grande Valley businesses — one point of contact, plus bilingual websites and the BIS Platform.",
     "industriesTitle": "Industries — Built for the Valley",
     "industriesDescription": "AI and IT solutions tailored for Rio Grande Valley legal, medical, logistics, skilled-trades, and agriculture businesses.",
     "aboutTitle": "About — Who We Are",
@@ -1871,25 +2029,6 @@
     "filmTitle": "The whole system, start to finish.",
     "filmBody": "A call at 9:15 at night, answered in English or Spanish, written down and on the board before morning, plus the IT team behind it. Press play for the half-minute version; the tour below is the long one.",
     "filmLabel": "Play the 30-second BIS video"
-  },
-  "missedCalls": {
-    "title": "What the calls you miss are worth",
-    "body": "Three numbers about your week. Nothing is sent anywhere; the answer is worked out right here on the page.",
-    "callsLabel": "Customer calls a week",
-    "callsHelp": "Real customers only. Leave out the robocalls.",
-    "missedLabel": "How many you miss",
-    "missedHelp": "On a job, after hours, on the other line.",
-    "jobLabel": "Your average job",
-    "jobHelp": "What a typical job brings in. We won't guess this one for you.",
-    "missedLine": "{n, plural, one {# call a month rings out} other {# calls a month ring out}}",
-    "jobsLine": "About {n} jobs a month go to whoever picked up",
-    "lostLine": "{amount} a month going to whoever picked up",
-    "recoverLine": "Sofía answers about {rate}% of the calls you'd miss: roughly {amount} a month back.",
-    "setJob": "Add your average job to see what that's worth.",
-    "empty": "Set how many calls you miss to see what they're worth.",
-    "assumption": "We count only 1 in {share} missed calls as a job you'd have won. Most owners would put it higher.",
-    "cta": "Book a free assessment",
-    "more": "The full estimate, with hours back"
   },
   "cyberReadiness": {
     "metaTitle": "Cyber-Insurance Readiness",

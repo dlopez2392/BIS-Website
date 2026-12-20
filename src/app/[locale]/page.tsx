@@ -1,25 +1,25 @@
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { AdFilm } from '@/components/work/AdFilm';
 import { FounderPortrait } from '@/components/marketing/FounderPortrait';
 import { InlineBooking } from '@/components/platform/InlineBooking';
 import { SignalRibbon } from '@/components/home/SignalRibbon';
 import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
-import { HotspotShot } from '@/components/home/HotspotShot';
+import { ProblemPicker } from '@/components/home/ProblemPicker';
+import { FlowShowcase } from '@/components/home/FlowShowcase';
 import { SofiaSection } from '@/components/home/SofiaSection';
 import { Twin } from '@/components/home/Twin';
-import { MissedCalls } from '@/components/home/MissedCalls';
-import { heroShot, hasShot, shotSrc } from '@/lib/platform-tour';
 import { hasPhoto } from '@/lib/photos';
-import { PRISM_AD, PRISM_URL } from '@/lib/work';
 import { business } from '@/lib/seo/business';
 import { formatUsPhone, telHref } from '@/lib/phone';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { listPosts, formatDate } from '@/lib/insights';
 import { FOCUS_IDS, FOCUS_LINKS, STILL_FOCUS_IDS, type FocusId, type StillFocusId } from '@/lib/home/focus';
-import { workExamples } from '@/lib/home/examples';
+import { workExamples, WORK_AREAS } from '@/lib/home/examples';
+import { PROBLEMS } from '@/lib/home/problems';
+import { FLOW_IDS } from '@/lib/home/flows';
+import { FREE_TOOLS } from '@/lib/home/tools';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -28,41 +28,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * Where the three markers sit on `dashboard-dark.png`, in percent of the
- * capture: the calls-answered KPI, the after-hours KPI, and the activity
- * feed of bookings. Re-shooting the capture means re-checking these.
+ * The home page, rebuilt 2026-12 around the four pillars (AI, automation, IT
+ * and cybersecurity; see lib/home/focus.ts). It runs in the order a visitor
+ * decides in: what BIS is (hero), their own problem and what we would do
+ * about it (start), the four pillars, what automation looks like on a normal
+ * day, the free tools, work that can be opened, proof that we run on what we
+ * sell (Sofía, live), who is behind it, and the booking.
  *
- * Retaken 2026-10-06: the dashboard gained a "To do" row above the KPIs, which
- * pushed the recent-calls table (where the second marker used to sit on the
- * 9:15 PM Spanish call) below the bottom of the capture. That marker now sits
- * on the after-hours tile, which is the same claim made by the number rather
- * than by one row of it.
- *
- * Retaken 2026-10-09: a "LAST 7 DAYS" caption above the KPI row pushed the
- * KPIs and the activity feed down by 61px of 1250 (4.9%), so every marker
- * moved down 5 points to land on the same spot within its card.
- *
- * Retaken 2026-10-10: the capture is now 1760 tall rather than 1600, so the
- * chart's day labels are in frame. The layout above did not move, so every
- * marker keeps its pixel position and only the percentage changes:
- * top × 1600 / 1760.
- *
- * Retaken 2026-10-26: 2000 tall, and the business status card ("Open today")
- * now sits above the KPIs, so every marker was re-measured on the new
- * capture rather than scaled: the calls tile's sparkline, the after-hours
- * tile's figure and the newest booking in Activity.
- */
-const SPOTS = [
-  { left: 34.5, top: 56.6 },
-  { left: 71, top: 53.8 },
-  { left: 88, top: 80.3 },
-] as const;
-
-/**
- * The home page: one signal of light down a dark page, and the product shown
- * working rather than described. Sections separate by space, not boxes; the
- * only two surfaces are the live call and the product frame, because they are
- * the only two objects.
+ * It replaced a longer page whose lower half was four sections about the
+ * receptionist and the platform. Sofía is still here, as the proof; the
+ * platform and Prism are cards in the work gallery; and the missed-calls
+ * estimate lives on as the hours calculator the tools row links to.
  *
  * Each section's headline has a twin in the other language (see `Twin`). The
  * hero's `id="hero"` is also what the Ask BIS launcher watches to shrink to
@@ -77,19 +53,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('home');
   const tx = await getTranslations({ locale: other, namespace: 'home' });
   const cc = await getTranslations('contact');
-  const mc = await getTranslations('missedCalls');
-  const mcx = await getTranslations({ locale: other, namespace: 'missedCalls' });
-  const p = await getTranslations({ locale, namespace: 'platform' });
-  const r = await getTranslations({ locale, namespace: 'resources' });
-  const w = await getTranslations({ locale, namespace: 'work' });
   const it = await getTranslations({ locale, namespace: 'insights' });
   const latest = (await listPosts(locale as 'en' | 'es')).slice(0, 3);
   const phone = formatUsPhone(business.phone);
   const tel = telHref(business.phone);
   const withPhoto = hasPhoto('founder');
+  const examples = workExamples(locale);
+  const areaLabel = (area: (typeof WORK_AREAS)[number]) => (area === 'build' ? t('examples.build') : t(`focus.${area}.title`));
 
-  // An area's link is either a section of this page or another page.
-  const here = (href: string) => (href.startsWith('/#') ? href.slice(1) : null);
   const focusTabs = Object.fromEntries(
     FOCUS_IDS.map((id) => [id, { tab: t(`focus.${id}.tab`), title: t(`focus.${id}.title`) }]),
   ) as Record<FocusId, { tab: string; title: string }>;
@@ -129,13 +100,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               tabs: focusTabs,
               panels: focusPanels,
               call: {
-              label: t('call.label'), business: t('call.business'), live: t('call.live'), ended: t('call.ended'),
-              meta: t('call.meta'), crmTitle: t('call.crmTitle'), crmContact: t('call.crmContact'),
-              crmNeed: t('call.crmNeed'), crmLang: t('call.crmLang'), crmOutcome: t('call.crmOutcome'),
-              crmBooked: t('call.crmBooked'), need: t('call.need'), langEs: t('call.langEs'), langEn: t('call.langEn'),
-              mondayK: t('call.mondayK'), mondayCalls: t('call.mondayCalls'), mondayDelta: t('call.mondayDelta'),
-              note: t('call.note'), replay: t('call.replay'), langLabel: t('call.langLabel'), caller: t('call.caller'),
-            },
+                label: t('call.label'), business: t('call.business'), live: t('call.live'), ended: t('call.ended'),
+                meta: t('call.meta'), crmTitle: t('call.crmTitle'), crmContact: t('call.crmContact'),
+                crmNeed: t('call.crmNeed'), crmLang: t('call.crmLang'), crmOutcome: t('call.crmOutcome'),
+                crmBooked: t('call.crmBooked'), need: t('call.need'), langEs: t('call.langEs'), langEn: t('call.langEn'),
+                mondayK: t('call.mondayK'), mondayCalls: t('call.mondayCalls'), mondayDelta: t('call.mondayDelta'),
+                note: t('call.note'), replay: t('call.replay'), langLabel: t('call.langLabel'), caller: t('call.caller'),
+              },
             }}
           />
         </div>
@@ -151,6 +122,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* Their problem before our service list: an owner knows what hurts,
+          not which of the four it is called. */}
+      <section id="start" data-ask-section="services" className="hm-sec">
+        <div className="hm-wrap">
+          <div className="hm-head">
+            <div>
+              <h2 className="hm-h2">{t('start.title')}</h2>
+              <Twin text={tx('start.title')} locale={locale} size="h2" hash="start" />
+            </div>
+            <p className="hm-lede">{t('start.intro')}</p>
+          </div>
+          <ProblemPicker
+            label={t('start.label')}
+            items={PROBLEMS.map((x) => ({
+              id: x.id,
+              say: t(`start.items.${x.id}.say`),
+              pillar: t(`focus.${x.pillar}.title`),
+              title: t(`start.items.${x.id}.title`),
+              answer: t(`start.items.${x.id}.answer`),
+              step: { href: x.step, label: t(`start.items.${x.id}.step`) },
+              more: { href: FOCUS_LINKS[x.pillar], label: t(`focus.${x.pillar}.link`) },
+            }))}
+          />
+        </div>
+      </section>
+
       <section id="services" data-ask-section="services" className="hm-sec">
         <div className="hm-wrap">
           <div className="hm-head">
@@ -161,35 +158,80 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="hm-lede">{t('focus.intro')}</p>
           </div>
           <div className="hm-rows">
-            {FOCUS_IDS.map((id) => {
-              const anchor = here(FOCUS_LINKS[id]);
-              const label = <>{t(`focus.${id}.link`)} <span aria-hidden="true">→</span></>;
-              return (
-                <article key={id} id={`focus-${id}`} className="hm-row">
-                  <div>
-                    <h3>{t(`focus.${id}.title`)}</h3>
-                    <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />
-                  </div>
-                  <p>{t(`focus.${id}.body`)}</p>
-                  <div className="hm-done">
-                    <span className="hm-k">{t(`focus.${id}.proofK`)}</span>
-                    <p>{t(`focus.${id}.proof`)}</p>
-                    {anchor
-                      ? <a href={anchor} className="hm-more">{label}</a>
-                      : <Link href={FOCUS_LINKS[id]} className="hm-more">{label}</Link>}
-                  </div>
-                </article>
-              );
-            })}
+            {FOCUS_IDS.map((id) => (
+              <article key={id} id={`focus-${id}`} className="hm-row">
+                <div>
+                  <h3>{t(`focus.${id}.title`)}</h3>
+                  <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />
+                </div>
+                <p>{t(`focus.${id}.body`)}</p>
+                <div className="hm-done">
+                  <span className="hm-k">{t(`focus.${id}.proofK`)}</span>
+                  <p>{t(`focus.${id}.proof`)}</p>
+                  <Link href={FOCUS_LINKS[id]} className="hm-more">{t(`focus.${id}.link`)} <span aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            ))}
           </div>
-          <p className="mt-7">
-            <Link href="/services" className="hm-more">{t('svcMore')} <span aria-hidden="true">→</span></Link>
+          {/* Websites and apps: still built, still shown, not a fifth pillar. */}
+          <p className="hm-also">
+            <span>{t('focus.also')}</span>{' '}
+            <a href="#work" className="hm-more">{t('focus.alsoLink')} <span aria-hidden="true">→</span></a>
           </p>
         </div>
       </section>
 
-      {/* The work, straight after the claim: every area above points at
-          something here that can be opened. */}
+      <section id="automation" data-ask-section="services" className="hm-sec">
+        <div className="hm-wrap">
+          <div className="hm-head">
+            <div>
+              <h2 className="hm-h2">{t('flows.title')}</h2>
+              <Twin text={tx('flows.title')} locale={locale} size="h2" hash="automation" />
+            </div>
+            <p className="hm-lede">{t('flows.intro')}</p>
+          </div>
+          <FlowShowcase
+            labels={{ pick: t('flows.pick'), before: t('flows.before'), after: t('flows.after') }}
+            flows={FLOW_IDS.map((id) => ({
+              id,
+              tab: t(`flows.items.${id}.tab`),
+              before: t.raw(`flows.items.${id}.before`) as string[],
+              after: t.raw(`flows.items.${id}.after`) as string[],
+            }))}
+          />
+          <p className="hm-work-note">{t('flows.note')}</p>
+          <p className="mt-7">
+            <Link href={FOCUS_LINKS.automation} className="hm-more">{t('focus.automation.link')} <span aria-hidden="true">→</span></Link>
+          </p>
+        </div>
+      </section>
+
+      <section id="tools" data-ask-section="services" className="hm-sec">
+        <div className="hm-wrap">
+          <div className="hm-head">
+            <div>
+              <h2 className="hm-h2">{t('tools.title')}</h2>
+              <Twin text={tx('tools.title')} locale={locale} size="h2" hash="tools" />
+            </div>
+            <p className="hm-lede">{t('tools.intro')}</p>
+          </div>
+          <ul className="hm-tools" data-free-tools>
+            {FREE_TOOLS.map((tool) => (
+              <li key={tool.id}>
+                <Link href={tool.href} className="hm-tool">
+                  <span className="hm-k">{t(`tools.items.${tool.id}.meta`)}</span>
+                  <strong>{t(`tools.items.${tool.id}.title`)}</strong>
+                  <span>{t(`tools.items.${tool.id}.body`)}</span>
+                  <span className="hm-more" aria-hidden="true">{t('tools.open')} →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* The work: every pillar above points at something here that can be
+          opened, and so do the websites and apps. */}
       <section id="work" data-ask-section="services" className="hm-sec">
         <div className="hm-wrap">
           <div className="hm-head">
@@ -200,11 +242,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="hm-lede">{t('examples.intro')}</p>
           </div>
           <WorkExamples
-            labels={{ filter: t('examples.filterLabel'), all: t('examples.all'), newTab: t('examples.newTab'), conceptNote: t('examples.conceptNote') }}
-            areas={FOCUS_IDS.map((id) => ({ id, label: t(`focus.${id}.title`) }))}
-            items={workExamples(locale).map((x) => ({
+            labels={{ filter: t('examples.filterLabel'), all: t('examples.all'), newTab: t('examples.newTab'), conceptNote: t('examples.conceptNote'), showAll: t('examples.showAll', { count: examples.length }) }}
+            areas={WORK_AREAS.map((id) => ({ id, label: areaLabel(id) }))}
+            items={examples.map((x) => ({
               ...x,
-              areaLabel: t(`focus.${x.area}.title`),
+              areaLabel: areaLabel(x.area),
               statusLabel: t(`examples.status.${x.status}`),
               title: t(`examples.items.${x.id}.title`),
               body: t(`examples.items.${x.id}.body`),
@@ -215,51 +257,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section id="platform" data-ask-section="platform" className="hm-sec">
-        <div className="hm-wrap">
-          <div className="hm-plat-head">
-            <div className="hm-head">
-              <div>
-                <h2 className="hm-h2">{t('platformTitle')}</h2>
-                <Twin text={tx('platformTitle')} locale={locale} size="h2" hash="platform" />
-              </div>
-              <p className="hm-lede">{t('platformBody')}</p>
-            </div>
-            <Link href="/platform" className="hm-more">{t('platformLink')} <span aria-hidden="true">→</span></Link>
-          </div>
-          {hasShot(heroShot) ? (
-            <HotspotShot
-              src={shotSrc(heroShot, locale)}
-              width={heroShot.width}
-              height={heroShot.height}
-              alt={p('alt.hero')}
-              caption={t('spots.hint')}
-              spots={SPOTS.map((pos, i) => ({
-                ...pos,
-                title: t(`spots.s${i + 1}t`),
-                body: t(`spots.s${i + 1}b`),
-                label: t('spots.open', { n: i + 1 }),
-              }))}
-            />
-          ) : null}
-        </div>
-      </section>
-
-      {/* What the calls you miss are worth — just before the section that
-          answers them, so the number and the fix sit side by side. */}
-      <section id="missed-calls" data-ask-section="sofia" className="hm-sec">
-        <div className="hm-wrap">
-          <div className="hm-head">
-            <div>
-              <h2 className="hm-h2">{mc('title')}</h2>
-              <Twin text={mcx('title')} locale={locale} size="h2" hash="missed-calls" />
-            </div>
-            <p className="hm-lede">{mc('body')}</p>
-          </div>
-          <MissedCalls />
-        </div>
-      </section>
-
+      {/* Proof that we run on what we sell, in one section where there were
+          four: Sofía, live. The platform and Prism are cards in the work
+          gallery above, and the platform has its own page. */}
       <section id="talk-to-sofia" data-ask-section="sofia" className="hm-sec">
         <SofiaSection
           idle={t('orbIdle')}
@@ -275,23 +275,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </>
           }
         />
-      </section>
-
-      <section id="prism" data-ask-section="prism" className="hm-sec">
-        <div className="hm-wrap hm-prism">
-          <AdFilm slot={PRISM_AD} label={w('cases.prism.videoLabel')} />
-          <div className="hm-stack">
-            <span className="hm-k">{t('prismKicker')}</span>
-            <h2 className="hm-h2">{t('prismTitle')}</h2>
-            <p className="hm-lede">{t('prismBody')}</p>
-            <div className="hm-ctas">
-              <a href={PRISM_URL} target="_blank" rel="noopener" className="hm-btn hm-btn-ghost">
-                {t('prismDemo')} <span aria-hidden="true">↗</span>
-                <span className="sr-only">({t('prismNewTab')})</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </section>
 
       <section id="founder" data-ask-section="founder" className="hm-sec">
@@ -317,10 +300,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="hm-lede">
             {cc('callHeading')}{' '}
             <a href={tel} className="hm-more">{phone}</a>
-          </p>
-          <p className="hm-lede">
-            {t('checklistLine')}{' '}
-            <Link href="/resources/ai-readiness-checklist" className="hm-more">{r('home.ctaButton')}</Link>
           </p>
           {latest.length > 0 && (
             <div className="mt-10 grid gap-4">

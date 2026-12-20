@@ -1,21 +1,26 @@
 import { test, expect } from '@playwright/test';
 
-test('services lists three groups in ES', async ({ page }) => {
+test('services lists the four pillars in ES, then websites and apps', async ({ page }) => {
   await page.goto('/es/services');
-  await expect(page.getByRole('heading', { name: 'IA y Automatización' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Consultoría IT y Seguridad' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Diseño Web' })).toBeVisible();
+  for (const name of ['Soluciones de IA', 'Automatización', 'Servicios de TI', 'Ciberseguridad', 'Sitios web y aplicaciones']) {
+    await expect(page.locator('section[data-service]').getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+  }
 });
 
-test('services index jumps to each of the four sections', async ({ page }) => {
+test('services index is the four pillars, each jumping to its section', async ({ page }) => {
   await page.goto('/services');
   const index = page.getByRole('navigation', { name: 'Four ways we help' });
-  for (const anchor of ['ai', 'infrastructure', 'web', 'platform']) {
+  await expect(index.locator('a')).toHaveCount(4);
+  for (const anchor of ['ai', 'automation', 'it', 'security']) {
     await expect(index.locator(`a[href="#${anchor}"]`)).toHaveCount(1);
     await expect(page.locator(`section#${anchor}[data-service]`)).toHaveCount(1);
   }
-  await index.locator('a[href="#platform"]').click();
-  await expect(page.getByRole('heading', { level: 2, name: 'BIS Platform' })).toBeInViewport();
+  // Sold and shown, but after the four and not in their index.
+  for (const anchor of ['build', 'platform']) await expect(page.locator(`section#${anchor}[data-service]`)).toHaveCount(1);
+  await index.locator('a[href="#security"]').click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Cybersecurity', exact: true })).toBeInViewport();
+  // The cyber-insurance program is announced under cybersecurity.
+  await expect(page.locator('section#security a[href="/en/services/cyber-insurance-readiness"]')).toHaveCount(1);
 });
 
 test('services FAQ is marked up for search', async ({ page }) => {

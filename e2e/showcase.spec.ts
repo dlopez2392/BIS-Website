@@ -72,13 +72,3 @@ test('the platform page carries the 30-second film, click to play', async ({ pag
   await expect(film).toHaveAttribute('poster', '/video/bis-ad-poster.1.webp');
   await expect(film).toHaveAttribute('aria-label', 'Play the 30-second BIS video');
 });
-
-test('the home page shows the Prism film, click to play, and points at the live demo', async ({ page }) => {
-  await page.goto('/en');
-  const prism = page.locator('section#prism');
-  const film = prism.locator('video');
-  await expect(film).toHaveAttribute('preload', 'none');
-  await expect(film).toHaveAttribute('poster', '/video/prism-ad-poster.1.webp');
-  await expect(film).toHaveAttribute('aria-label', 'Play the 30-second Prism video');
-  await expect(prism.getByRole('link', { name: /See the live demo/ })).toHaveAttribute('href', 'https://prism.bis-rgv.com');
-});
