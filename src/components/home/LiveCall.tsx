@@ -28,6 +28,10 @@ interface CallState {
 }
 
 const FIELDS = 4;
+/** Characters typed per step. */
+const TYPE_STEP = 2;
+/** How long the page is left alone before the call starts playing. */
+const START_AFTER_MS = 1200;
 
 function finished(lang: CallLang): CallState {
   return {
@@ -109,19 +113,29 @@ export function LiveCall({ strings, initialLang = 'es' }: { strings: LiveCallStr
     // line finishes, so it never jumps when the call ends.
     const step = Math.ceil(CALL_SECONDS / (playbackMs(lines) / 280));
     let secs = 0;
-    const clock = setInterval(() => {
-      secs = Math.min(secs + step, CALL_SECONDS);
-      patch((s) => (s.ended ? s : { ...s, seconds: secs }));
-    }, 280);
+    let clock: ReturnType<typeof setInterval> | undefined;
+    const startClock = () => {
+      clock = setInterval(() => {
+        secs = Math.min(secs + step, CALL_SECONDS);
+        patch((s) => (s.ended ? s : { ...s, seconds: secs }));
+      }, 280);
+    };
 
     (async () => {
-      await wait(500);
+      // The call waits for the page to settle: the headline beside it is
+      // what a visitor reads first, and the first paint should not share
+      // the main thread with a typing animation.
+      await wait(START_AFTER_MS);
+      startClock();
       for (const [who, text] of lines) {
         if (who === 'sofia') {
           push({ who, text: '', typing: true });
-          for (let i = 1; i <= text.length; i++) {
+          // Two characters a step, not one: the line arrives at the same
+          // speed with half the renders, which on a slow phone were a
+          // visible share of the page's first seconds.
+          for (let i = TYPE_STEP; i < text.length + TYPE_STEP; i += TYPE_STEP) {
             editLast({ who, text: text.slice(0, i), typing: true });
-            await wait(text[i - 1] === ' ' ? 14 : 22);
+            await wait(TYPE_STEP * 20);
           }
           editLast({ who, text });
         } else {

@@ -6,6 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { CapabilityExplorer } from '@/components/marketing/CapabilityExplorer';
 import { capabilityFamilies, capabilityGroups, expertiseIds } from '@/lib/tech/capabilities';
 import { FOCUS_LINKS } from '@/lib/home/focus';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,10 +22,9 @@ export default async function CapabilitiesPage({ params }: { params: Promise<{ l
   const total = capabilityGroups.reduce((n, g) => n + g.items.length, 0);
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-4xl font-extrabold text-ink">{t('title')}</h1>
-      <p className="mt-3 max-w-3xl text-lg text-ink-muted">{t('intro')}</p>
-
+    <main>
+      <PageHeader title={t('title')} intro={t('intro')} width="6xl" />
+      <div className="mx-auto max-w-6xl px-6 py-14">
       <CapabilityExplorer
         labels={{
           search: t('search'), placeholder: t('placeholder'), clear: t('clear'),
@@ -53,6 +53,7 @@ export default async function CapabilitiesPage({ params }: { params: Promise<{ l
 
       <div className="mt-16">
         <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
+      </div>
       </div>
     </main>
   );

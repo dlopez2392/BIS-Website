@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { InsightCard } from '@/components/marketing/InsightCard';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { listPosts, formatDate } from '@/lib/insights';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -18,9 +19,9 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
   const posts = await listPosts(loc);
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-4xl font-extrabold text-ink">{t('heading')}</h1>
-      <p className="mt-3 max-w-2xl text-ink-muted">{t('subheading')}</p>
+    <main>
+      <PageHeader title={t('heading')} intro={t('subheading')} width="6xl" />
+      <div className="mx-auto max-w-6xl px-6 py-14">
       {posts.length === 0 ? (
         <p className="mt-10 text-ink-muted">{t('emptyState')}</p>
       ) : (
@@ -37,6 +38,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
           ))}
         </div>
       )}
+      </div>
     </main>
   );
 }

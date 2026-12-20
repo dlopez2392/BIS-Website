@@ -7,6 +7,8 @@ import { SignalRibbon } from '@/components/home/SignalRibbon';
 import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
 import { ProblemPicker } from '@/components/home/ProblemPicker';
+import { PillarIcon } from '@/components/marketing/PillarIcon';
+import { BookOpen, Calculator, ListChecks, ShieldCheck } from 'lucide-react';
 import { FlowShowcase } from '@/components/home/FlowShowcase';
 import { SofiaSection } from '@/components/home/SofiaSection';
 import { Twin } from '@/components/home/Twin';
@@ -46,6 +48,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * `data-ask-section` picks the questions Ask BIS suggests while it is being
  * read (the keys are `chat.chips.*`).
  */
+/** One mark per free tool, in the same tile the pillars use. */
+const TOOL_ICONS = {
+  security: <ShieldCheck size={18} strokeWidth={1.9} />,
+  hours: <Calculator size={18} strokeWidth={1.9} />,
+  aiChecklist: <ListChecks size={18} strokeWidth={1.9} />,
+  cyberGuide: <BookOpen size={18} strokeWidth={1.9} />,
+} as const;
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -139,6 +149,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               id: x.id,
               say: t(`start.items.${x.id}.say`),
               pillar: t(`focus.${x.pillar}.title`),
+              pillarId: x.pillar,
               title: t(`start.items.${x.id}.title`),
               answer: t(`start.items.${x.id}.answer`),
               step: { href: x.step, label: t(`start.items.${x.id}.step`) },
@@ -160,9 +171,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="hm-rows">
             {FOCUS_IDS.map((id) => (
               <article key={id} id={`focus-${id}`} className="hm-row">
-                <div>
-                  <h3>{t(`focus.${id}.title`)}</h3>
-                  <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />
+                <div className="hm-row-head">
+                  <PillarIcon id={id} size={20} />
+                  <div>
+                    <h3>{t(`focus.${id}.title`)}</h3>
+                    <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />
+                  </div>
                 </div>
                 <p>{t(`focus.${id}.body`)}</p>
                 <div className="hm-done">
@@ -219,6 +233,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {FREE_TOOLS.map((tool) => (
               <li key={tool.id}>
                 <Link href={tool.href} className="hm-tool">
+                  <span className="pillar-ic" aria-hidden="true">{TOOL_ICONS[tool.id]}</span>
                   <span className="hm-k">{t(`tools.items.${tool.id}.meta`)}</span>
                   <strong>{t(`tools.items.${tool.id}.title`)}</strong>
                   <span>{t(`tools.items.${tool.id}.body`)}</span>

@@ -1,12 +1,15 @@
 'use client';
 import { useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { PillarIcon } from '@/components/marketing/PillarIcon';
+import type { FocusId } from '@/lib/home/focus';
 
 export interface ProblemCard {
   id: string;
   /** The owner's own sentence. */
   say: string;
   pillar: string;
+  pillarId: FocusId;
   title: string;
   answer: string;
   step: { href: string; label: string };
@@ -70,7 +73,7 @@ export function ProblemPicker({ items, label }: { items: ProblemCard[]; label: s
           className="hm-pick-card"
           data-problem={x.id}
         >
-          <span className="hm-k">{x.pillar}</span>
+          <span className="hm-pick-pillar"><PillarIcon id={x.pillarId} /><span className="hm-k">{x.pillar}</span></span>
           <h3>{x.title}</h3>
           <p>{x.answer}</p>
           <div className="hm-pick-actions">

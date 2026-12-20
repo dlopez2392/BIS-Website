@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import { Globe, MonitorCog, PhoneCall, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
+import { Globe, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ServiceSection } from '@/components/marketing/ServiceSection';
 import { ServiceScene } from '@/components/marketing/ServiceScene';
@@ -12,6 +12,8 @@ import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { TalkToSofia } from '@/components/sofia/TalkToSofia';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { PILLAR_ICONS } from '@/components/marketing/PillarIcon';
+import type { FocusId } from '@/lib/home/focus';
 import { BUILD_ANCHOR, SERVICE_ANCHORS } from '@/lib/service-groups';
 import { SERVICES_FAQ } from '@/lib/faq';
 import { shotSrc, tourSections, tourShot } from '@/lib/platform-tour';
@@ -20,6 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return pageMetadata({ locale, path: '/services', title: t('servicesTitle'), description: t('servicesDescription') });
+}
+
+/** The pillar's own mark, at the size this page's index and headings use. */
+function PillarMark({ id }: { id: FocusId }) {
+  const Icon = PILLAR_ICONS[id];
+  return <Icon size={16} />;
 }
 
 /** Where the BIS Platform section lives. Not a SERVICE_ANCHORS entry: the
@@ -69,10 +77,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   };
 
   const groups = [
-    { key: 'g1', anchor: SERVICE_ANCHORS.g1, icon: <Sparkles size={16} />, proofLabel: tHome('kDelivered'), firstStepHref: '/#talk-to-sofia' },
-    { key: 'g2', anchor: SERVICE_ANCHORS.g2, icon: <Workflow size={16} />, proofLabel: t('proofLive'), firstStepHref: '/tools/first-hour-back' },
-    { key: 'g3', anchor: SERVICE_ANCHORS.g3, icon: <MonitorCog size={16} />, proofLabel: tHome('kDelivered'), firstStepHref: '/how-we-work' },
-    { key: 'g4', anchor: SERVICE_ANCHORS.g4, icon: <ShieldCheck size={16} />, proofLabel: t('proofLive'), firstStepHref: '/tools/security-check' },
+    { key: 'g1', anchor: SERVICE_ANCHORS.g1, icon: <PillarMark id="ai" />, proofLabel: tHome('kDelivered'), firstStepHref: '/#talk-to-sofia' },
+    { key: 'g2', anchor: SERVICE_ANCHORS.g2, icon: <PillarMark id="automation" />, proofLabel: t('proofLive'), firstStepHref: '/tools/first-hour-back' },
+    { key: 'g3', anchor: SERVICE_ANCHORS.g3, icon: <PillarMark id="it" />, proofLabel: tHome('kDelivered'), firstStepHref: '/how-we-work' },
+    { key: 'g4', anchor: SERVICE_ANCHORS.g4, icon: <PillarMark id="security" />, proofLabel: t('proofLive'), firstStepHref: '/tools/security-check' },
   ] as const;
 
   // The index is the four pillars and nothing else. Websites, apps and the

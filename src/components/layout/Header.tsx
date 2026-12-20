@@ -8,6 +8,7 @@ import { WhatsAppLink } from './WhatsAppLink';
 import { whatsappNumber } from '@/lib/whatsapp';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { BOOK_HREF, BUILD_LINK, PILLAR_LINKS, PRIMARY_NAV } from '@/lib/nav';
+import { PillarIcon } from '@/components/marketing/PillarIcon';
 
 export function Header() {
   const t = useTranslations('nav');
@@ -34,9 +35,12 @@ export function Header() {
               <ul className="rounded-xl border border-hairline bg-surface p-2 shadow-2xl">
                 {PILLAR_LINKS.map((p) => (
                   <li key={p.id}>
-                    <Link href={p.href} className="block rounded-lg px-3 py-2.5 hover:bg-surface-alt focus-visible:bg-surface-alt">
-                      <span className="block text-sm font-bold text-ink">{t(`pillars.${p.id}.title`)}</span>
-                      <span className="block text-sm text-ink-muted">{t(`pillars.${p.id}.line`)}</span>
+                    <Link href={p.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-surface-alt focus-visible:bg-surface-alt">
+                      <PillarIcon id={p.id} />
+                      <span>
+                        <span className="block text-sm font-bold text-ink">{t(`pillars.${p.id}.title`)}</span>
+                        <span className="block text-sm text-ink-muted">{t(`pillars.${p.id}.line`)}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}

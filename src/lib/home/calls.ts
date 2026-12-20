@@ -63,5 +63,5 @@ export function finishedLines(lang: CallLang): readonly CallLine[] {
 
 /** Roughly how long the exchange takes to play, so the call's clock can keep pace with it. */
 export function playbackMs(lines: readonly CallLine[]): number {
-  return lines.reduce((ms, [who, text]) => ms + (who === 'sofia' ? text.length * 20 + 520 : 420 + 380), 500);
+  return lines.reduce((ms, [who, text]) => ms + (who === 'sofia' ? text.length * 20 + 520 : 420 + 380), 0);
 }

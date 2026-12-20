@@ -325,6 +325,15 @@ a.hm-twin:hover { color: var(--color-ink); }
 .hm-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 40px; padding-block: 30px; border-bottom: 1px solid var(--color-hairline); align-items: baseline; }
 .hm-row h3 { margin: 0; font-size: clamp(1.45rem, 2.3vw, 1.9rem); letter-spacing: -.025em; line-height: 1.15; font-weight: 700; color: var(--color-ink); }
 .hm-row p { margin: 0; color: var(--color-ink-muted); }
+/* One mark per pillar, in a small lit tile: the two brand colours as a
+   hairline around the surface the cards use. Shared by the home rows, the
+   services menu, the problem picker and the free tools. */
+.pillar-ic { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; color: var(--color-link);
+  background: linear-gradient(var(--color-surface-alt), var(--color-surface-alt)) padding-box, linear-gradient(135deg, rgba(var(--sig-a), .75), rgba(var(--sig-b), .55)) border-box;
+  border: 1px solid transparent; box-shadow: 0 8px 22px -14px rgba(var(--sig-a), .9); }
+.hm-row-head { display: flex; gap: 16px; align-items: flex-start; }
+.hm-pick-pillar { display: flex; align-items: center; gap: 12px; }
+
 /* Websites and apps, under the four rows: said, linked, not a fifth pillar. */
 .hm-also { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; color: var(--color-ink-muted); max-width: 70ch; }
 

@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { faqCategories } from '@/lib/faq';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -28,11 +29,10 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20">
+    <main>
+      <PageHeader title={t('title')} intro={t('intro')} width="3xl" />
+      <div className="mx-auto max-w-3xl px-6 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <h1 className="text-4xl font-extrabold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-3 text-lg text-ink-muted">{t('intro')}</p>
-
       {faqCategories.map((c) => (
         <section key={c.id} className="mt-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-accent">{t(`categories.${c.id}`)}</h2>
@@ -55,6 +55,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
           </div>
         </section>
       ))}
+      </div>
     </main>
   );
 }
