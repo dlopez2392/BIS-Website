@@ -1,3 +1,5 @@
+import type { FocusId } from '@/lib/home/focus';
+
 export interface CapabilityGroup {
   id: string; // maps to i18n `capabilities.groups.<id>`
   items: string[]; // proper-noun product names, shared across locales
@@ -23,6 +25,29 @@ export const capabilityGroups: CapabilityGroup[] = [
   { id: 'monitoring', items: ['Windows Event Viewer', 'Performance Monitor', 'Microsoft 365 Admin Center', 'CrowdStrike Console', 'FortiManager', 'UniFi Controller'] },
   { id: 'hardware', items: ['Dell', 'HP', 'Lenovo', 'Microsoft Surface', 'Apple', 'APC', 'Eaton', 'EcoFlow'] },
   { id: 'partners', items: ['Applied Technology (Managed Service Provider)', 'Microsoft Partner Ecosystem', 'Hardware VARs & Procurement Partners'] },
+];
+
+/**
+ * The groups, gathered by the job they do rather than listed end to end. The
+ * page was nineteen headings and about a hundred and fifty product names in
+ * one column; a visitor checking "do they know Fortinet?" had to read all of
+ * it. Now there are three families a reader can open, and a search over the
+ * whole list.
+ *
+ * Each family points at the pillar that uses it (see home/focus.ts), so the
+ * list of tools leads back to what BIS does with them.
+ */
+export interface CapabilityFamily {
+  id: string; // maps to i18n `capabilities.families.<id>`
+  /** The section of /services this family's tools belong to. */
+  pillar: FocusId;
+  groups: string[];
+}
+
+export const capabilityFamilies: CapabilityFamily[] = [
+  { id: 'data', pillar: 'automation', groups: ['devAi', 'crm', 'legal', 'bi', 'databases'] },
+  { id: 'it', pillar: 'it', groups: ['infraCloud', 'virtualization', 'networking', 'storage', 'endpoint', 'remote', 'voip', 'productivity', 'monitoring', 'hardware', 'partners'] },
+  { id: 'security', pillar: 'security', groups: ['security', 'identity', 'backupDr'] },
 ];
 
 export const expertiseIds: string[] = [

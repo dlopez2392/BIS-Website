@@ -15,6 +15,18 @@ type Tab = 'type' | 'talk';
 
 const noSubscribe = () => () => {};
 
+/** What counts as a visitor being there. Any one of them loads the chat. */
+const ARM_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'] as const;
+/** With none of them, the chat loads anyway after this long. */
+export const ARM_AFTER_MS = 6000;
+
+// Remembered for the life of the page, not of the component: switching
+// language remounts the panel, and a visitor who has already moved a pointer
+// should not wait for the chat a second time.
+let visitorSeen = false;
+/** For tests only: a fresh page has seen nobody. */
+export function forgetVisitor() { visitorSeen = false; }
+
 /**
  * "Ask BIS": one launcher for both ways of asking — typing to the website
  * assistant, or talking to Sofía.
@@ -28,9 +40,9 @@ const noSubscribe = () => () => {};
  *
  * It keeps every promise the loader makes, because those promises are why the
  * chat works:
- *  - the frame PRELOADS, hidden, as soon as the theme is known, so the chat
- *    page's render token is old enough to accept a first message the moment
- *    a fast visitor types one;
+ *  - the frame PRELOADS, hidden, at the first sign of a visitor once the
+ *    theme is known (see `armed`), so the chat page's render token is old
+ *    enough to accept a first message the moment a fast visitor types one;
  *  - a frame older than 25 minutes is reloaded before the panel opens, ahead
  *    of the token's 30-minute expiry;
  *  - `bis-concierge-close` from the frame closes the panel, accepted only
@@ -82,7 +94,26 @@ function AskBisPanel() {
       : null),
     [inBrowser, locale, theme],
   );
-  useEffect(() => { if (src) mountedAt.current = Date.now(); }, [src]);
+  // The frame waits for the first sign of a visitor (a pointer, a key, a
+  // scroll, a touch), or for ARM_AFTER_MS with none. It used to load with
+  // the page, and was 17 requests and about 260KB on every view, competing
+  // with the page's own first paint for a panel most visitors never open.
+  // It is still a preload: the chat needs two seconds between loading and a
+  // first message, and nobody opens the panel and types one faster than
+  // that after first moving a pointer. Opening the panel arms it at once.
+  const [armed, setArmed] = useState(() => visitorSeen);
+  useEffect(() => {
+    if (armed) { visitorSeen = true; return; }
+    const arm = () => setArmed(true);
+    for (const type of ARM_EVENTS) window.addEventListener(type, arm, { once: true, passive: true });
+    const id = window.setTimeout(arm, ARM_AFTER_MS);
+    return () => {
+      for (const type of ARM_EVENTS) window.removeEventListener(type, arm);
+      window.clearTimeout(id);
+    };
+  }, [armed]);
+  const frameSrc = armed ? src : null;
+  useEffect(() => { if (frameSrc) mountedAt.current = Date.now(); }, [frameSrc]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -90,7 +121,8 @@ function AskBisPanel() {
   }, []);
 
   const show = useCallback(() => {
-    if (src && Date.now() - mountedAt.current > CONCIERGE_REFRESH_MS) {
+    setArmed(true);
+    if (frameSrc && Date.now() - mountedAt.current > CONCIERGE_REFRESH_MS) {
       setFrameKey((k) => k + 1);
       mountedAt.current = Date.now();
     }
@@ -98,7 +130,7 @@ function AskBisPanel() {
     // Measured so Phase 2's changes can be judged against a baseline: how
     // often the assistant is opened at all, and from which part of the page.
     track('ask_open', { section });
-  }, [src, section]);
+  }, [frameSrc, section]);
 
   // Focus follows the visitor: into the chat so they can type, or onto the
   // Talk tab so the start button is one Tab away.
@@ -235,19 +267,19 @@ function AskBisPanel() {
         </div>
 
         <div id={typeId} className="ask-pane ask-type" role="tabpanel" aria-labelledby={`${typeId}-tab`} hidden={tab !== 'type'}>
-          {!asked && src && loaded === frameId ? (
+          {!asked && frameSrc && loaded === frameId ? (
             <div className="ask-chips" role="group" aria-label={t('chipsLabel')} data-ask-chips={section}>
               {chips.map((q) => (
                 <button key={q} type="button" onClick={() => ask(q)}>{q}</button>
               ))}
             </div>
           ) : null}
-          {src ? (
+          {frameSrc ? (
             <iframe
               key={frameKey}
               ref={frame}
               id="bis-concierge-frame"
-              src={src}
+              src={frameSrc}
               title={t('frameTitle')}
               onLoad={() => setLoaded(frameId)}
             />

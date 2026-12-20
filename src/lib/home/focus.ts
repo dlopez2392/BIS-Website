@@ -1,32 +1,38 @@
 /**
- * The five things the home page says BIS does, in the order it says them.
- * Copy lives under `home.focus.<id>` in messages/*.json.
+ * The four things BIS leads with, in the order every page says them: AI,
+ * automation, IT and cybersecurity (owner's decision, 2026-12-20). The home
+ * page, the header menu, the footer and /services all read this one list, so
+ * a visitor never meets three different versions of what BIS does, which is
+ * what the site had before. Copy lives under `home.focus.<id>`.
+ *
+ * Websites and apps are still built and still shown, as the secondary
+ * "we also build" line and as their own filter in the work gallery
+ * (`build` in WORK_AREAS, see examples.ts). They are not a fifth pillar.
  *
  * `ai` is the odd one out in the hero: its panel is the live call (LiveCall),
  * which already is the three layers this page is built on, a conversation,
  * the record it leaves and the line it adds to Monday's report. The other
- * four borrow that same shape with a still example.
+ * three borrow that same shape with a still example.
  */
-export const FOCUS_IDS = ['ai', 'it', 'apps', 'web', 'security'] as const;
+export const FOCUS_IDS = ['ai', 'automation', 'it', 'security'] as const;
 export type FocusId = (typeof FOCUS_IDS)[number];
 
-/** The four areas whose hero panel is a still example rather than the call. */
-export const STILL_FOCUS_IDS = ['it', 'apps', 'web', 'security'] as const satisfies readonly FocusId[];
+/** The three areas whose hero panel is a still example rather than the call. */
+export const STILL_FOCUS_IDS = ['automation', 'it', 'security'] as const satisfies readonly FocusId[];
 export type StillFocusId = (typeof STILL_FOCUS_IDS)[number];
 
-/** Where each area's row, and its hero panel's button, leads. */
+/** Where each pillar leads: its own section of /services, anchored by its id. */
 export const FOCUS_LINKS: Record<FocusId, string> = {
-  ai: '/#talk-to-sofia',
-  it: '/how-we-work',
-  apps: '/platform',
-  web: '/#work',
-  security: '/tools/security-check',
+  ai: '/services#ai',
+  automation: '/services#automation',
+  it: '/services#it',
+  security: '/services#security',
 };
 
 /** Text keys every area must define in both locales. */
 export const focusTextKeys = ['tab', 'title', 'body', 'proofK', 'proof', 'link'] as const;
 
-/** Extra keys the four still panels need. */
+/** Extra keys the three still panels need. */
 export const focusPanelTextKeys = ['head', 'meta', 'status', 'recTitle', 'stripK', 'strip'] as const;
 
 /**

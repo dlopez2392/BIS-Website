@@ -29,12 +29,21 @@ const launcher = (page: Page, locale: 'en' | 'es' = 'en') =>
 test.describe('desktop', () => {
   test.skip(!enabled, 'assistant disabled');
 
-  test('mounts one launcher, preloads the chat in the page language and theme, under the CSP', async ({ page }) => {
+  test('mounts one launcher, preloads the chat at the first sign of a visitor, in the page language and theme, under the CSP', async ({ page }) => {
     const violations = cspViolations(page);
     await page.goto('/en');
     await expect(launcher(page)).toBeVisible();
     await expect(page.locator('.ask-launch')).toHaveCount(1);
-    await expect(frames(page)).toHaveCount(1);
+    // The chat does not load with the page: it waits for the first sign of
+    // a visitor, so it is not 17 requests on every view.
+    await expect(frames(page)).toHaveCount(0);
+    // Move until the page is listening: a pointer event before hydration
+    // is one nobody heard, and a real visitor's pointer keeps moving.
+    let x = 200;
+    await expect(async () => {
+      await page.mouse.move((x += 7), 300);
+      await expect(frames(page)).toHaveCount(1, { timeout: 400 });
+    }).toPass({ timeout: 5000 });
     const src = new URL((await frameSrc(page))!);
     expect(src.searchParams.get('locale')).toBe('en');
     expect(src.searchParams.get('theme')).toBe('dark');

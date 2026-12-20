@@ -1,6 +1,6 @@
 import { heroShot, shotSrc, tourShot } from '@/lib/platform-tour';
 import { PRISM_URL } from '@/lib/work';
-import type { FocusId } from './focus';
+import { FOCUS_IDS, type FocusId } from './focus';
 
 /**
  * What an example IS, said on its card as a dot and a word:
@@ -17,10 +17,18 @@ import type { FocusId } from './focus';
 export type ExampleStatus = 'live' | 'client' | 'demo' | 'concept';
 export const EXAMPLE_STATUSES = ['live', 'client', 'demo', 'concept'] as const satisfies readonly ExampleStatus[];
 
+/**
+ * Where an example is filed in the gallery: one of the four pillars, or
+ * `build`, the websites and apps BIS also makes. `build` is a filter here and
+ * a line on the page, not a pillar (see focus.ts).
+ */
+export type WorkArea = FocusId | 'build';
+export const WORK_AREAS = [...FOCUS_IDS, 'build'] as const satisfies readonly WorkArea[];
+
 export interface WorkExample {
   /** Also the key under `home.examples.items`. */
   id: string;
-  area: FocusId;
+  area: WorkArea;
   status: ExampleStatus;
   src: string;
   width: number;
@@ -33,24 +41,27 @@ const EX = { width: 1600, height: 1000 };
 const ex = (name: string, version = 1) => `/work/examples/${name}.${version}.webp`;
 
 /**
- * The examples on the home page, in the order they are shown. The two
+ * The examples on the home page, in the order they are shown. The first six
+ * are what the gallery shows before "Show all", so between them they cover
+ * every pillar: AI and automation running live, two client sites, and a
+ * concept each for IT and cybersecurity. The two
  * platform captures follow the page's language (see `shotSrc`).
  */
 export function workExamples(locale: string): WorkExample[] {
   const call = tourShot('spanish');
   return [
     { id: 'sofia', area: 'ai', status: 'live', src: shotSrc(call, locale), width: call.width, height: call.height, href: '/work#sofia' },
-    { id: 'platform', area: 'apps', status: 'live', src: shotSrc(heroShot, locale), width: heroShot.width, height: heroShot.height, href: '/platform' },
-    { id: 'prism', area: 'apps', status: 'live', src: '/work/prism/overview-desktop-dark.1.webp', width: 1600, height: 1000, href: PRISM_URL, external: true },
-    { id: 'woodworks', area: 'web', status: 'client', src: ex('woodworks-956'), ...EX, href: 'https://956woodworks.com', external: true },
-    { id: 'rlc', area: 'web', status: 'client', src: ex('rlc-lumber'), ...EX, href: 'https://rlclumber.com', external: true },
-    { id: 'valdarno', area: 'web', status: 'demo', src: ex('valdarno-demo'), ...EX, href: 'https://valdarno-concept.vercel.app', external: true },
-    { id: 'vela', area: 'web', status: 'demo', src: ex('vela-ortiz-demo'), ...EX, href: 'https://vela-ortiz-demo.vercel.app', external: true },
-    { id: 'sunroom', area: 'ai', status: 'demo', src: ex('sunroom-demo'), ...EX, href: 'https://sunroom-childcare-demo.vercel.app', external: true },
+    { id: 'platform', area: 'automation', status: 'live', src: shotSrc(heroShot, locale), width: heroShot.width, height: heroShot.height, href: '/platform' },
+    { id: 'woodworks', area: 'build', status: 'client', src: ex('woodworks-956'), ...EX, href: 'https://956woodworks.com', external: true },
+    { id: 'rlc', area: 'build', status: 'client', src: ex('rlc-lumber'), ...EX, href: 'https://rlclumber.com', external: true },
     { id: 'conceptIt', area: 'it', status: 'concept', src: ex('concept-it-report', 2), ...EX, href: '/contact' },
-    { id: 'conceptApp', area: 'apps', status: 'concept', src: ex('concept-field-app', 2), ...EX, href: '/contact' },
-    { id: 'conceptAi', area: 'ai', status: 'concept', src: ex('concept-ai-intake', 2), ...EX, href: '/contact' },
     { id: 'conceptSecurity', area: 'security', status: 'concept', src: ex('concept-phishing-drill', 2), ...EX, href: '/contact' },
+    { id: 'prism', area: 'build', status: 'live', src: '/work/prism/overview-desktop-dark.1.webp', width: 1600, height: 1000, href: PRISM_URL, external: true },
+    { id: 'valdarno', area: 'build', status: 'demo', src: ex('valdarno-demo'), ...EX, href: 'https://valdarno-concept.vercel.app', external: true },
+    { id: 'vela', area: 'build', status: 'demo', src: ex('vela-ortiz-demo'), ...EX, href: 'https://vela-ortiz-demo.vercel.app', external: true },
+    { id: 'sunroom', area: 'ai', status: 'demo', src: ex('sunroom-demo'), ...EX, href: 'https://sunroom-childcare-demo.vercel.app', external: true },
+    { id: 'conceptApp', area: 'build', status: 'concept', src: ex('concept-field-app', 2), ...EX, href: '/contact' },
+    { id: 'conceptAi', area: 'automation', status: 'concept', src: ex('concept-ai-intake', 2), ...EX, href: '/contact' },
   ];
 }
 

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { SERVICE_ANCHORS } from '@/lib/service-groups';
+import { BUILD_LINK, PILLAR_LINKS } from '@/lib/nav';
 import { Wordmark } from './Wordmark';
 import { CallLink } from './CallLink';
 
@@ -15,14 +15,13 @@ type Item = { href: string; key: string };
 const GROUPS: { heading: string; items: Item[] }[] = [
   {
     heading: 'services',
+    // The four pillars, in the order every page says them, then the
+    // program and the two things that are sold but are not pillars.
     items: [
-      { href: '/platform', key: 'platform' },
-      { href: `/services#${SERVICE_ANCHORS.g1}`, key: 'aiStrategy' },
-      { href: `/services#${SERVICE_ANCHORS.g2}`, key: 'infrastructure' },
+      ...PILLAR_LINKS.map((p) => ({ href: p.href, key: p.id })),
       { href: '/services/cyber-insurance-readiness', key: 'cyberReadiness' },
-      { href: `/services#${SERVICE_ANCHORS.g3}`, key: 'webDev' },
-      { href: '/industries', key: 'industries' },
-      { href: '/service-area', key: 'serviceArea' },
+      { href: BUILD_LINK, key: 'build' },
+      { href: '/platform', key: 'platform' },
     ],
   },
   {
@@ -31,6 +30,8 @@ const GROUPS: { heading: string; items: Item[] }[] = [
       { href: '/about', key: 'about' },
       { href: '/how-we-work', key: 'howWeWork' },
       { href: '/work', key: 'work' },
+      { href: '/industries', key: 'industries' },
+      { href: '/service-area', key: 'serviceArea' },
       { href: '/capabilities', key: 'capabilities' },
       { href: '/faq', key: 'faq' },
       { href: '/contact', key: 'contactCol' },
@@ -56,9 +57,9 @@ const GROUPS: { heading: string; items: Item[] }[] = [
   },
 ];
 
-// A full-height tap target on a phone (the links are 32px tall there, 24px
-// is the WCAG 2.2 floor) without spreading the desktop columns apart.
-const LINK = 'inline-block py-1.5 text-ink-muted transition-colors hover:text-ink md:py-1';
+// A thumb-sized row on a phone (44px; the links were 32px there) without
+// spreading the desktop columns apart.
+const LINK = 'inline-flex min-h-11 items-center text-ink-muted transition-colors hover:text-ink md:min-h-0 md:py-1';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -69,8 +70,8 @@ export function Footer() {
           <Wordmark className="block font-extrabold text-ink" />
           <p className="mt-2">{t('tagline')}</p>
           <p className="mt-5">{t('city')} · {t('region')}</p>
-          <CallLink withIcon={false} className="mt-1 inline-block py-1.5 font-bold text-ink md:py-1" />
-          <a href={`mailto:${t('email')}`} className="block py-1.5 text-link [overflow-wrap:anywhere] md:py-1">{t('email')}</a>
+          <CallLink withIcon={false} className="mt-1 inline-flex min-h-11 items-center font-bold text-ink md:min-h-0 md:py-1" />
+          <a href={`mailto:${t('email')}`} className="flex min-h-11 items-center text-link [overflow-wrap:anywhere] md:min-h-0 md:py-1">{t('email')}</a>
         </div>
         <nav aria-label={t('navLabel')} className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {GROUPS.map((group) => (

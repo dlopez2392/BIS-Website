@@ -18,15 +18,35 @@
     "closeMenu": "Cerrar menú",
     "call": "Llámenos",
     "callAria": "Llame a BIS al {phone}",
-    "platform": "Plataforma"
+    "platform": "Plataforma",
+    "mainLabel": "Principal",
+    "book": "Agende una evaluación gratuita",
+    "bookShort": "Evaluación gratuita",
+    "build": "Sitios web y aplicaciones",
+    "servicesAll": "Todos los servicios",
+    "pillars": {
+      "ai": {
+        "title": "Soluciones de IA",
+        "line": "Asistentes que contestan, leen y redactan."
+      },
+      "automation": {
+        "title": "Automatización",
+        "line": "Lo repetitivo se hace solo."
+      },
+      "it": {
+        "title": "Servicios de TI",
+        "line": "TI atendida, mes con mes."
+      },
+      "security": {
+        "title": "Ciberseguridad",
+        "line": "Puertas cerradas, y las pruebas."
+      }
+    }
   },
   "footer": {
     "tagline": "Su Solución Inteligente",
     "company": "Empresa",
     "contactCol": "Contacto",
-    "aiStrategy": "Estrategia de IA",
-    "infrastructure": "Infraestructura",
-    "webDev": "Desarrollo Web",
     "howWeWork": "Cómo Trabajamos",
     "work": "Nuestro Trabajo",
     "capabilities": "Capacidades",
@@ -51,12 +71,17 @@
     "freeTools": "Herramientas gratis",
     "legal": "Legal",
     "navLabel": "Sitio",
-    "cyberReadiness": "Preparación para seguros cibernéticos"
+    "cyberReadiness": "Preparación para seguros cibernéticos",
+    "ai": "Soluciones de IA",
+    "automation": "Automatización",
+    "it": "Servicios de TI",
+    "security": "Ciberseguridad",
+    "build": "Sitios web y aplicaciones"
   },
   "home": {
     "heroTitle": "La tecnología que mueve su negocio.",
     "heroCta2": "Agende una evaluación gratuita",
-    "heroBody": "IA, TI, aplicaciones, sitios web y seguridad, con un solo equipo bilingüe del Valle.",
+    "heroBody": "IA, automatización, TI y ciberseguridad, con un solo equipo bilingüe del Valle.",
     "quote": "La tecnología de las grandes firmas nunca ha estado fuera del alcance de los negocios del Valle — simplemente nunca se construyó para ellos. Bespoke significa que empezamos con su flujo de trabajo, sus clientes, sus dos idiomas.",
     "quoteName": "Dan Lopez",
     "quoteRole": "Fundador, BIS",
@@ -68,10 +93,6 @@
     "platformTitle": "El software es nuestro. Nosotros trabajamos con él todos los días.",
     "platformBody": "Las llamadas, los clientes potenciales, las citas, el correo del lunes por la mañana — un solo sistema que construimos y mantenemos, no una licencia que le revendimos. Así se ve por dentro.",
     "platformLink": "Vea la plataforma por dentro",
-    "prismKicker": "También hecho por BIS",
-    "prismTitle": "Prism, una app de finanzas personales que cualquiera puede usar.",
-    "prismBody": "Quienes construyen la plataforma también hicieron esto: todas sus cuentas en una sola imagen, lo que puede gastar antes del día de pago y su saldo a 60 días. Abra la demo en vivo; no necesita registrarse. Por ahora está solo en inglés.",
-    "prismDemo": "Ver la demo en vivo",
     "statusLine": "Sofía está contestando el {phone} ahora mismo",
     "call": {
       "label": "Una llamada de muestra fuera de horario, atendida por Sofía",
@@ -91,7 +112,7 @@
       "mondayK": "Correo del lunes",
       "mondayCalls": "llamadas atendidas",
       "mondayDelta": "4 más que la semana anterior",
-      "note": "Llamada de muestra en nuestra cuenta demo. La vuelve a ver en el tablero de abajo.",
+      "note": "Una llamada de muestra en nuestra cuenta de demostración, no de un cliente.",
       "replay": "Repetir",
       "langLabel": "Idioma de la llamada de muestra",
       "caller": "Verónica"
@@ -100,29 +121,18 @@
     "proof1": "Sofía contesta nuestra propia línea, de día y de noche",
     "proof2": "en la misma llamada, a media frase si hace falta",
     "proof3": "un solo contacto, no un centro de llamadas",
-    "spots": {
-      "hint": "Cuenta de muestra — empresa y datos inventados. Toque los números.",
-      "s1t": "Llamadas atendidas en los últimos 7 días",
-      "s1b": "Con el cambio contra la semana pasada a la vista, para que una semana tranquila nunca parezca una falla.",
-      "s2t": "Fuera de horario, igual atendidas",
-      "s2b": "Llamadas que llegaron después del cierre — como la de las 9:15 PM al inicio de la página. Sofía contestó cada una, en español cuando así empezó.",
-      "s3t": "Cada cita, al momento",
-      "s3b": "Lo que Sofía agenda llega aquí y al calendario. Nada se queda en un papelito.",
-      "open": "Explicar el punto {n}"
-    },
     "kDelivered": "Entregado",
     "kEveryBuild": "Cada proyecto",
-    "svcMore": "Todo lo que hacemos",
     "orbIdle": "Esperando su voz",
     "orbTalk": "Sofía está hablando",
     "orbLive": "Conectada",
-    "checklistLine": "¿Todavía no quiere hablar?",
     "insightsMore": "Todos los artículos",
     "heroTalk": "Hable con Sofía",
-    "prismNewTab": "se abre en una pestaña nueva",
     "focus": {
-      "title": "Cinco cosas, un solo equipo.",
-      "intro": "La mayoría de los negocios terminan con un proveedor para el sitio web, otro para las computadoras y nadie para lo demás. Nosotros hacemos las cinco, así las piezas encajan y una sola persona responde por ellas.",
+      "title": "Cuatro cosas, un solo equipo.",
+      "intro": "La mayoría de los negocios terminan con un proveedor para las computadoras, otro para el software y nadie para lo demás. Nosotros hacemos las cuatro, así las piezas encajan y una sola persona responde por ellas.",
+      "also": "También hacemos sitios web y aplicaciones: 956 Woodworks y RLC Lumber son dos clientes a quienes les hicimos el sitio.",
+      "alsoLink": "Ver el trabajo",
       "tabsLabel": "Vea un ejemplo de cada una",
       "owner": "Dueño",
       "us": "BIS",
@@ -130,18 +140,54 @@
       "ai": {
         "tab": "IA",
         "title": "Soluciones de IA",
-        "body": "IA que contesta el teléfono, lee el papeleo y escribe el seguimiento, hecha alrededor de cómo ya trabaja su negocio. Una persona sigue a cargo de todo lo que importa.",
+        "body": "Asistentes que contestan el teléfono, leen el papeleo y redactan la respuesta, hechos alrededor de cómo ya trabaja su negocio. Una persona sigue a cargo de todo lo que importa.",
         "proofK": "Funcionando hoy",
         "proof": "Sofía, nuestra recepcionista de IA, contesta nuestra propia línea en español y en inglés y agenda en un calendario real.",
-        "link": "Hable con Sofía"
+        "link": "Qué incluye"
+      },
+      "automation": {
+        "tab": "Automatización",
+        "title": "Automatización",
+        "body": "Las herramientas que ya paga, conectadas: un formulario se vuelve un registro, un registro se vuelve un recordatorio, y nadie vuelve a capturar nada. En Microsoft 365 o en nuestra propia plataforma.",
+        "proofK": "Funcionando hoy",
+        "proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM, y el seguimiento se envía solo.",
+        "head": "Revisión de automatización",
+        "lines": [
+          "Capturamos cada cliente potencial en tres lugares.",
+          "Captúrelo una vez. Lo demás se llena solo."
+        ],
+        "recTitle": "Lo que pone en marcha un formulario",
+        "record": [
+          {
+            "k": "Registro",
+            "v": "Creado desde el formulario"
+          },
+          {
+            "k": "Respuesta",
+            "v": "Enviada al cliente de inmediato"
+          },
+          {
+            "k": "Tarea",
+            "v": "Asignada, con hora"
+          },
+          {
+            "k": "Reporte",
+            "v": "Contado en el correo del lunes"
+          }
+        ],
+        "stripK": "Funciona en",
+        "strip": "Microsoft 365 o la BIS Platform.",
+        "link": "Qué incluye",
+        "meta": "Ejemplo · primera conversación",
+        "status": "Ejemplo"
       },
       "it": {
         "tab": "TI",
-        "title": "Consultoría de TI",
-        "body": "Una respuesta clara sobre lo que tiene, lo que le cuesta y qué arreglar primero. Cuentas a su nombre, respaldos que sí se restauran y una entrega por escrito que usted conserva.",
+        "title": "Servicios de TI",
+        "body": "Computadoras, cuentas, correo y respaldos atendidos con un plan mensual, y proyectos con alcance fijo. Las cuentas a su nombre y una entrega por escrito que usted conserva.",
         "proofK": "En cada proyecto",
         "proof": "Un reporte de una página, en lenguaje claro, antes de proponer cualquier trabajo.",
-        "link": "Cómo trabajamos",
+        "link": "Qué incluye",
         "head": "Revisión de TI",
         "meta": "Ejemplo · primera conversación",
         "status": "Ejemplo",
@@ -171,85 +217,13 @@
         "stripK": "En cada proyecto",
         "strip": "Una entrega por escrito que usted conserva, contrate a quien contrate después."
       },
-      "apps": {
-        "tab": "Apps",
-        "title": "Desarrollo de aplicaciones",
-        "body": "Para cuando tres hojas de cálculo ya no alcanzan: aplicaciones web y móviles hechas para la forma en que de verdad trabajan su cuadrilla, su oficina o sus clientes.",
-        "proofK": "En línea hoy",
-        "proof": "Prism, una app de finanzas personales que cualquiera puede abrir, y la BIS Platform que usan nuestros clientes.",
-        "link": "Ver la plataforma",
-        "head": "Desarrollo de una aplicación",
-        "meta": "Ejemplo · primera conversación",
-        "status": "Ejemplo",
-        "lines": [
-          "Llevamos los trabajos en tres hojas de cálculo.",
-          "Muéstrenos un martes normal y construimos alrededor de eso."
-        ],
-        "recTitle": "Lo que ya tenemos en línea",
-        "record": [
-          {
-            "k": "Prism",
-            "v": "App de finanzas personales, en línea"
-          },
-          {
-            "k": "BIS Platform",
-            "v": "El CRM que usan nuestros clientes"
-          },
-          {
-            "k": "Sofía",
-            "v": "Recepcionista de IA en nuestra línea"
-          },
-          {
-            "k": "Hospedaje",
-            "v": "En sus cuentas, no en las nuestras"
-          }
-        ],
-        "stripK": "En línea hoy",
-        "strip": "Abra la demo de Prism. Sin registrarse."
-      },
-      "web": {
-        "tab": "Web",
-        "title": "Sitios web",
-        "body": "Sitios rápidos y modernos, en español y en inglés, que traen llamadas y citas. El dominio, el hospedaje y el código quedan a su nombre.",
-        "proofK": "En línea hoy",
-        "proof": "956 Woodworks y RLC Lumber, dos clientes a quienes les hicimos el sitio.",
-        "link": "Ver el trabajo",
-        "head": "Desarrollo de un sitio web",
-        "meta": "Ejemplo · primera conversación",
-        "status": "Ejemplo",
-        "lines": [
-          "El sitio se ve bien. Nada más no trae llamadas.",
-          "Entonces lo hacemos para que lo encuentren y le llamen desde ahí."
-        ],
-        "recTitle": "En cada sitio que hacemos",
-        "record": [
-          {
-            "k": "Idiomas",
-            "v": "Español e inglés"
-          },
-          {
-            "k": "Velocidad",
-            "v": "Hecho para cargar rápido en un celular"
-          },
-          {
-            "k": "Propiedad",
-            "v": "Dominio, hospedaje y código a su nombre"
-          },
-          {
-            "k": "Citas",
-            "v": "Calendario y formularios integrados"
-          }
-        ],
-        "stripK": "En línea hoy",
-        "strip": "956 Woodworks y RLC Lumber."
-      },
       "security": {
         "tab": "Seguridad",
         "title": "Ciberseguridad",
-        "body": "Encontramos lo que un extraño ya puede ver, lo cerramos y nos quedamos vigilando: correo que no se puede falsificar, accesos de dos pasos y personal que sabe reconocer un enlace malo.",
+        "body": "Encontramos lo que alguien de afuera ya puede ver, lo cerramos y seguimos vigilando: inicio de sesión en dos pasos, equipos y correo protegidos, respaldos probados, capacitación del personal y las pruebas que pide su aseguradora.",
         "proofK": "Herramienta gratuita",
         "proof": "Nuestra revisión de seguridad lee los registros públicos de su dominio y le dice qué arreglar primero.",
-        "link": "Revise su sitio",
+        "link": "Qué incluye",
         "head": "Revisión de seguridad",
         "meta": "Ejemplo · primera conversación",
         "status": "Ejemplo",
@@ -366,44 +340,167 @@
           "alt": "Un concepto de reporte de un simulacro de phishing: 12 correos de prueba, 9 reportados, 2 clics, sobre una foto hecha con IA de una encargada de oficina frente a una laptop"
         }
       },
-      "conceptNote": "En los conceptos, la pantalla es diseño nuestro con datos de muestra, y la foto de fondo se hizo con IA."
+      "conceptNote": "En los conceptos, la pantalla es diseño nuestro con datos de muestra, y la foto de fondo se hizo con IA.",
+      "build": "Sitios web y aplicaciones",
+      "showAll": "Ver los {count}"
+    },
+    "start": {
+      "title": "Empiece por lo que le duele.",
+      "intro": "Elija la frase que suena a su semana. Le mostramos qué haríamos y un primer paso gratis.",
+      "label": "Problemas que escuchamos",
+      "items": {
+        "phones": {
+          "say": "El teléfono suena mientras estamos en un trabajo.",
+          "title": "Un asistente contesta, en español o en inglés.",
+          "answer": "Atiende la llamada, agenda la cita y deja por escrito lo que se dijo, para que el cliente potencial lo esté esperando en lugar de haberse ido. Una persona sigue a cargo de todo lo que importa.",
+          "step": "Hable con la nuestra ahora"
+        },
+        "retype": {
+          "say": "Capturamos lo mismo en tres lugares.",
+          "title": "El formulario llena el registro solo.",
+          "answer": "Conectamos las herramientas que ya paga, para que lo que un cliente escribe una vez llegue a donde debe: sin copiar del correo a la hoja de cálculo y al calendario.",
+          "step": "Calcule las horas que recuperaría"
+        },
+        "followup": {
+          "say": "Llegan clientes potenciales y nadie les da seguimiento.",
+          "title": "El seguimiento se envía solo.",
+          "answer": "Cada llamada, formulario y cita recibe una respuesta y un recordatorio sin que nadie tenga que acordarse, y usted ve cuáles se atendieron.",
+          "step": "Vea cómo lo hace la plataforma"
+        },
+        "itgone": {
+          "say": "Nuestro encargado de TI dejó de contestar.",
+          "title": "Averiguamos quién tiene cada contraseña.",
+          "answer": "Las cuentas pasan a su nombre, los respaldos se prueban, cada equipo queda en una lista, y usted recibe una página en lenguaje claro antes de que se proponga cualquier trabajo. Después podemos atenderlo mes con mes.",
+          "step": "Agende una evaluación gratuita"
+        },
+        "insurance": {
+          "say": "El formulario del seguro pregunta por MFA y respaldos.",
+          "title": "Lo dejamos listo, y guardamos las pruebas.",
+          "answer": "Revisamos el cuestionario con usted, corregimos lo que la aseguradora marcaría y le dejamos la evidencia para mostrar en la renovación.",
+          "step": "Vea el programa de preparación"
+        },
+        "exposed": {
+          "say": "No sé si estamos expuestos.",
+          "title": "Empiece por lo que un extraño ya puede ver.",
+          "answer": "Nuestra revisión gratuita lee los registros públicos de su dominio y le dice, en palabras claras, si su correo se puede falsificar y qué arreglar primero. No se inicia sesión en nada.",
+          "step": "Haga la revisión de seguridad gratuita"
+        }
+      }
+    },
+    "flows": {
+      "title": "Cómo se ve la automatización en un día normal.",
+      "intro": "Tres trabajos de todos los días, a mano y después automatizados.",
+      "pick": "Elija un trabajo",
+      "before": "A mano",
+      "after": "Automatizado",
+      "note": "Ejemplos del tipo de trabajo que hacemos, en Microsoft 365 o en la BIS Platform. No son cifras de un cliente.",
+      "items": {
+        "lead": {
+          "tab": "Un cliente potencial nuevo",
+          "before": [
+            "El formulario llega a un buzón compartido.",
+            "Alguien copia el nombre y el número a una hoja de cálculo.",
+            "Una nota adhesiva dice que hay que devolver la llamada.",
+            "El viernes, nadie sabe quién dio seguimiento."
+          ],
+          "after": [
+            "El formulario crea el registro del cliente solo.",
+            "Sale un mensaje de texto de inmediato: recibimos su solicitud.",
+            "La tarea le llega a la persona indicada, con hora.",
+            "El reporte del lunes dice cuántos se atendieron."
+          ]
+        },
+        "paper": {
+          "tab": "Un formulario en papel",
+          "before": [
+            "Un cliente llena un formulario a mano.",
+            "Alguien lo vuelve a capturar, cuando tiene un minuto.",
+            "Un dígito equivocado en el teléfono pasa sin que nadie lo note.",
+            "El original se va a una carpeta donde nadie puede buscar."
+          ],
+          "after": [
+            "Llega una foto o un escaneo del formulario.",
+            "La IA lo lee y lo pasa a campos, y marca lo que no tiene claro.",
+            "Una persona lo confirma en unos segundos.",
+            "El registro y el original se archivan juntos."
+          ]
+        },
+        "approval": {
+          "tab": "Una aprobación",
+          "before": [
+            "La solicitud sale por correo.",
+            "Queda debajo de otros cuarenta correos.",
+            "Alguien pregunta por ella en el pasillo.",
+            "Nadie puede decir quién aprobó qué, ni cuándo."
+          ],
+          "after": [
+            "La solicitud empieza con un formulario corto.",
+            "Quien aprueba la recibe en Teams y responde con un toque.",
+            "A quien la pidió se le avisa en cuanto se decide.",
+            "Cada decisión queda guardada con su fecha."
+          ]
+        }
+      }
+    },
+    "tools": {
+      "title": "Cuatro cosas gratis que puede hacer ahora mismo.",
+      "intro": "Sin llamada. Las dos herramientas funcionan aquí mismo en la página.",
+      "open": "Abrir",
+      "items": {
+        "security": {
+          "title": "Revisión de seguridad gratuita",
+          "body": "Escriba su dirección web y vea si su correo se puede falsificar.",
+          "meta": "Cerca de un minuto"
+        },
+        "hours": {
+          "title": "Calculadora de horas",
+          "body": "Cuatro preguntas sobre una semana normal y un estimado de las horas que podría recuperar.",
+          "meta": "Sin correo"
+        },
+        "aiChecklist": {
+          "title": "Lista de preparación para IA",
+          "body": "Una autoevaluación corta: ¿su negocio está listo para poner la IA a trabajar?",
+          "meta": "Guía gratuita"
+        },
+        "cyberGuide": {
+          "title": "Guía de ciberseguridad para negocios pequeños",
+          "body": "Los pocos ajustes que detienen la mayoría de los ataques, en lenguaje claro.",
+          "meta": "Guía gratuita"
+        }
+      }
     }
   },
   "services": {
     "title": "Qué hacemos.",
-    "intro": "IA que le quita horas a su semana, IT que lo mantiene seguro y sitios web que son suyos — con un solo contacto. Detrás está la Plataforma BIS, el CRM que construimos para los negocios del Valle y con el que operamos el nuestro.",
-    "g1Title": "IA y Automatización",
-    "g1Body": "IA que le quita horas reales a su semana, no demos que juntan polvo. La integramos a las herramientas y al equipo que ya tiene.",
+    "intro": "IA que hace trabajo de verdad, automatizaciones que acaban con la doble captura, TI que alguien atiende y seguridad que puede comprobar — con un solo punto de contacto. También hacemos sitios web y aplicaciones, y operamos la BIS Platform, el CRM que construimos para los negocios del Valle.",
+    "g1Title": "Soluciones de IA",
+    "g1Body": "Asistentes que contestan, leen y redactan, hechos alrededor de cómo ya trabaja su negocio. Empezamos por dónde la IA ahorra horas reales, y decimos con claridad dónde no.",
     "g1Proof": "Construimos resúmenes de admisión de casos con IA para un bufete con varias oficinas — respuestas de viabilidad en minutos, no en días.",
     "g1Bullets": [
       "Evaluaciones de preparación para IA",
-      "Automatización de flujos (Power Automate, Claude API)",
-      "Asistentes de IA bilingües a la medida",
-      "Procesamiento de documentos",
-      "Costos de IA bajo control",
+      "Asistentes bilingües a la medida",
+      "Lectura y resumen de documentos",
+      "Control de los costos de IA",
       "Capacitación del personal"
     ],
-    "g2Title": "Consultoría IT y Seguridad",
-    "g2Body": "Veinte años manejando IT para organizaciones grandes, ahora para la suya. Arreglamos lo que está mal y lo dejamos listo para que siga funcionando mientras crece — entre oficinas, y de ambos lados de la frontera si lo necesita.",
-    "g2Proof": "Dirigimos la modernización totalmente en la nube de una firma de 150 usuarios en tres oficinas y dos países.",
+    "g2Title": "Automatización",
+    "g2Body": "Conectamos las herramientas que ya paga para que la información se mueva sola: un formulario se vuelve un registro, un registro se vuelve un recordatorio, y nadie vuelve a capturar nada.",
+    "g2Proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM, y los recordatorios y el seguimiento se envían solos.",
     "g2Bullets": [
-      "Microsoft 365 / Nube (Entra ID, Intune)",
-      "MFA resistente a phishing",
-      "Protección de endpoints (Defender)",
-      "Modernización de red",
-      "Supervisión de su proveedor de IT (MSP)",
-      "Respuesta a incidentes de seguridad",
-      "Administración de teléfonos y laptops (MDM)"
+      "Flujos de trabajo en Microsoft 365 (Power Automate)",
+      "Seguimiento a clientes potenciales",
+      "Captura de documentos y datos"
     ],
-    "g3Title": "Diseño Web",
-    "g3Body": "Sitios rápidos y modernos que de verdad son suyos — sin ataduras y sin cajas negras. Hechos para traerle llamadas y clientes, en inglés y en español.",
-    "g3Proof": "Cada proyecto se entrega con las llaves: su hosting, sus cuentas, su propiedad.",
+    "g3Title": "Servicios de TI",
+    "g3Body": "Veinte años manejando TI para organizaciones grandes, ahora para la suya. Arreglamos lo que está mal y lo dejamos listo para que siga funcionando mientras crece — entre oficinas, y de ambos lados de la frontera si lo necesita.",
+    "g3Proof": "Dirigimos la modernización totalmente en la nube de una firma de 150 usuarios en tres oficinas y dos países.",
     "g3Bullets": [
-      "Diseño y desarrollo a la medida",
-      "Escrito en ambos idiomas, no traducido",
-      "SEO local para el RGV",
-      "Paneles de analítica (Power BI)",
-      "Entrega limpia"
+      "TI administrada, plan mensual",
+      "Microsoft 365 / nube (Entra ID, Intune)",
+      "Proyectos y migraciones",
+      "Administración de teléfonos y laptops (MDM)",
+      "Modernización de redes",
+      "Supervisión de su proveedor de TI (MSP)"
     ],
     "ctaTitle": "Vea cómo se vería esto en su negocio.",
     "ctaBody": "Empiece con una evaluación gratuita y sin presión de venta, y descubra la primera automatización que se paga sola.",
@@ -411,8 +508,8 @@
     "sofiaTitle": "El primero ya contesta nuestro teléfono",
     "sofiaBlurb": "Todo lo anterior es más fácil de creer si puede comprobar una parte. Sofía es la nuestra — presione el botón y pregúntele qué hacemos.",
     "pageKicker": "Servicios",
-    "pageTitle": "Un solo aliado para IA, TI y su sitio web.",
-    "pageIntro": "IA que le devuelve horas, TI que lo mantiene seguro, sitios web que son suyos y la plataforma que contesta su teléfono — con un solo punto de contacto en el Valle.",
+    "pageTitle": "IA, automatización, TI y ciberseguridad, con un solo equipo.",
+    "pageIntro": "IA que hace trabajo de verdad, automatizaciones que acaban con la doble captura, TI que alguien atiende y seguridad que puede comprobar — con un solo punto de contacto en el Valle.",
     "heroCta": "Agende una evaluación gratuita",
     "heroSecondary": "Cómo trabajamos",
     "indexLabel": "Cuatro formas en que ayudamos",
@@ -423,77 +520,95 @@
     "proofLive": "En vivo",
     "detail": {
       "g1": {
-        "outcome": "Horas de vuelta cada semana, con las herramientas que ya usa.",
+        "outcome": "IA que hace trabajo de verdad, con una persona a cargo.",
         "needIf": [
-          "Su equipo captura la misma información en dos sistemas.",
-          "Documentos, formularios de admisión o correos se acumulan esperando que alguien los lea.",
+          "Las llamadas y los mensajes llegan más rápido de lo que alguien puede contestarlos.",
+          "Sus clientes hacen las mismas diez preguntas, en dos idiomas.",
           "Ya probó una herramienta de IA, pero nadie sabe si ahorra tiempo — ni cuánto cuesta."
         ],
         "get": [
           "Una evaluación de dónde la IA ahorra horas reales — y dónde no",
-          "Automatizaciones dentro de Microsoft 365 y las aplicaciones que ya paga",
-          "Asistentes que contestan en inglés y en español",
+          "Asistentes que contestan el teléfono, el chat o el correo en inglés y en español",
           "Lectura y resúmenes de documentos, revisados por una persona antes de que importen",
           "Un costo mensual de IA que puede ver y limitar",
           "Capacitación para que su equipo la use — y confíe en ella"
         ],
         "tools": [
-          "Microsoft 365",
-          "Power Automate",
-          "Claude API"
+          "Claude API",
+          "OpenAI API"
         ],
-        "firstStep": "Calcule las horas que recuperaría",
+        "firstStep": "Hable con Sofía ahora mismo",
         "cta": "Hablemos de IA para su negocio"
       },
       "g2": {
-        "outcome": "TI segura y administrada que sigue funcionando mientras crece.",
+        "outcome": "Lo repetitivo se hace solo.",
         "needIf": [
-          "Una contraseña es lo único entre un extraño y su correo.",
-          "Nadie puede decir con certeza qué laptops y teléfonos tienen sus datos.",
-          "Le paga a un proveedor de TI pero no sabe qué está recibiendo."
+          "Su equipo captura la misma información en dos sistemas.",
+          "Llegan clientes potenciales, y el seguimiento depende de que alguien se acuerde.",
+          "Las aprobaciones y el papeleo esperan en un buzón."
         ],
         "get": [
+          "Flujos de trabajo en Microsoft 365: aprobaciones, envío de documentos y avisos en Power Automate, SharePoint, Teams y Outlook",
+          "Seguimiento a clientes potenciales que se envía solo después de una llamada, un formulario o una cita",
+          "Formularios, escaneos y correos convertidos en registros, sin volver a capturar",
+          "Cada automatización por escrito, para que usted sepa qué corre y por qué",
+          "Una persona sigue en el proceso donde un error importaría"
+        ],
+        "tools": [
+          "Power Automate",
+          "SharePoint",
+          "Teams",
+          "BIS Platform"
+        ],
+        "firstStep": "Calcule las horas que recuperaría",
+        "cta": "Hablemos de automatizar su trabajo"
+      },
+      "g3": {
+        "outcome": "TI que alguien atiende, mes con mes.",
+        "needIf": [
+          "Nadie puede decir con certeza qué laptops y teléfonos tienen sus datos.",
+          "Le paga a un proveedor de TI pero no sabe qué está recibiendo.",
+          "Viene una mudanza, una oficina nueva o un sistema nuevo, y nadie está a cargo."
+        ],
+        "get": [
+          "TI administrada con un plan mensual: computadoras, cuentas, correo y respaldos atendidos",
           "Microsoft 365 bien configurado: cuentas, correo, archivos y permisos",
-          "Protección al iniciar sesión que detiene contraseñas robadas y phishing",
+          "Proyectos con alcance fijo: migraciones, oficinas nuevas, redes y traslados a la nube",
           "Cada laptop y teléfono administrado — y borrado a distancia si se pierde",
-          "Protección en cada computadora, vigilada contra amenazas",
           "Redes para una oficina o varias, de los dos lados de la frontera si hace falta",
-          "Una mirada independiente sobre su proveedor de TI actual",
-          "Un plan — y alguien que responda primero — si algo sale mal"
+          "Una mirada independiente sobre su proveedor de TI actual"
         ],
         "tools": [
           "Microsoft 365",
           "Entra ID",
-          "Intune",
+          "Intune"
+        ],
+        "firstStep": "Vea cómo es trabajar con nosotros",
+        "cta": "Hablemos de su TI"
+      },
+      "g4": {
+        "outcome": "Puertas cerradas, y la prueba de que lo están.",
+        "needIf": [
+          "Una contraseña es lo único entre un extraño y su correo.",
+          "El cuestionario de su aseguradora pregunta por MFA, respaldos y capacitación.",
+          "No sabría si alguien ya entró."
+        ],
+        "get": [
+          "Inicio de sesión en dos pasos que detiene contraseñas robadas y phishing",
+          "Protección en cada computadora y teléfono, vigilada contra amenazas",
+          "Correo que nadie puede falsificar a su nombre",
+          "Respaldos que se prueban restaurándolos",
+          "Capacitación contra phishing que su personal sí termina",
+          "Preparación para el seguro cibernético: el cuestionario revisado, las fallas corregidas, la evidencia guardada",
+          "Un plan — y alguien que responda primero — si algo sale mal"
+        ],
+        "tools": [
+          "Entra ID",
           "Defender",
           "MFA resistente a phishing"
         ],
         "firstStep": "Haga la revisión de seguridad gratuita",
-        "cta": "Hablemos de su TI"
-      },
-      "g3": {
-        "outcome": "Un sitio bilingüe y rápido que es suyo, hecho para traer llamadas.",
-        "needIf": [
-          "Su sitio se ve anticuado en el teléfono — o no tiene uno.",
-          "Sus clientes buscan en español y encuentran a alguien más.",
-          "No controla su propio dominio, hosting ni contraseñas."
-        ],
-        "get": [
-          "Diseño a la medida, escrito para sus clientes en inglés y en español — no traducido por máquina",
-          "Páginas rápidas que funcionan en cualquier teléfono",
-          "Búsqueda local configurada para el Valle, para que los clientes cercanos lo encuentren",
-          "Formularios de contacto y de citas que le mandan los clientes potenciales directamente",
-          "Tableros sencillos que muestran qué hacen sus visitantes",
-          "Cada cuenta a su nombre, con las llaves en sus manos"
-        ],
-        "tools": [
-          "Next.js",
-          "Vercel",
-          "Google Search Console",
-          "Power BI"
-        ],
-        "firstStep": "Vea cuánto le cuestan las llamadas perdidas",
-        "cta": "Hablemos de su sitio web"
+        "cta": "Hablemos de su seguridad"
       }
     },
     "platform": {
@@ -527,26 +642,69 @@
       "title": "Preparación para seguros cibernéticos",
       "body": "Pase el cuestionario del seguro con las pruebas que ahora pide la aseguradora.",
       "link": "Ver el programa"
-    }
+    },
+    "alsoKicker": "También de BIS",
+    "alsoTitle": "También hacemos sitios web, aplicaciones y nuestra propia plataforma.",
+    "alsoBody": "No es una de las cuatro, pero lo hace el mismo equipo y con la misma regla: es suyo, a su nombre.",
+    "build": {
+      "title": "Sitios web y aplicaciones",
+      "outcome": "Sitios bilingües rápidos y aplicaciones a la medida que son suyos.",
+      "body": "Sitios rápidos y modernos que de verdad son suyos, y aplicaciones web o móviles para cuando tres hojas de cálculo ya no alcanzan. Sin ataduras y sin cajas negras, en inglés y en español.",
+      "needIf": [
+        "Su sitio se ve anticuado en el teléfono — o no tiene uno.",
+        "Sus clientes buscan en español y encuentran a alguien más.",
+        "No controla su propio dominio, hosting ni contraseñas."
+      ],
+      "get": [
+        "Diseño a la medida, escrito para sus clientes en inglés y en español — no traducido por máquina",
+        "Páginas rápidas que funcionan en cualquier teléfono",
+        "Búsqueda local configurada para el Valle, para que los clientes cercanos lo encuentren",
+        "Formularios de contacto y de citas que le mandan los clientes potenciales directamente",
+        "Tableros sencillos que muestran qué hacen sus visitantes",
+        "Cada cuenta a su nombre, con las llaves en sus manos",
+        "Aplicaciones web y móviles hechas para la forma en que trabaja su cuadrilla, su oficina o sus clientes"
+      ],
+      "tools": [
+        "Next.js",
+        "Vercel",
+        "Google Search Console",
+        "Power BI"
+      ],
+      "proof": "Cada proyecto se entrega con las llaves: su hosting, sus cuentas, su propiedad.",
+      "firstStep": "Vea trabajo que puede abrir",
+      "cta": "Hablemos de su sitio o su aplicación"
+    },
+    "g4Title": "Ciberseguridad",
+    "g4Body": "Encontramos lo que alguien de afuera ya puede ver, lo cerramos y seguimos vigilando: inicio de sesión en dos pasos, equipos y correo protegidos, respaldos que se restauran y un personal que reconoce un enlace malo.",
+    "g4Proof": "La revisión de seguridad gratuita de este sitio lee los registros públicos de su dominio y le dice qué arreglar primero.",
+    "g4Bullets": [
+      "MFA resistente al phishing",
+      "Protección de equipos (Defender)",
+      "Protección del correo",
+      "Respaldos probados",
+      "Capacitación contra phishing",
+      "Preparación para el seguro cibernético",
+      "Primera respuesta a un incidente de seguridad"
+    ]
   },
   "industries": {
     "title": "Hecho para el Valle.",
-    "intro": "Ingeniería de IA de alto rendimiento hecha específicamente para los pilares económicos del Valle del Río Grande. Sistemas modernos diseñados para escalar a la velocidad de la frontera.",
+    "intro": "Los mismos cuatro servicios, ajustados al trabajo que de verdad hacen los negocios del Valle. Elija el suyo.",
     "legalLabel": "Legal",
-    "legalTitle": "Admisión que nunca duerme.",
-    "legalBody": "La admisión legal con IA evalúa a posibles clientes las 24 horas, entregando datos de casos formateados y priorizados antes del primer café.",
+    "legalTitle": "Cada llamada recibe respuesta.",
+    "legalBody": "Los clientes nuevos reciben respuesta y quedan por escrito a cualquier hora, en español o en inglés, y los formularios de admisión se vuelven registros sin volver a capturar. El trabajo confidencial se queda con su personal.",
     "medLabel": "Médico y Dental",
-    "medTitle": "Menos administración, más pacientes.",
-    "medBody": "Automatice agendas, recordatorios y la admisión bilingüe de pacientes para que su equipo dedique el tiempo al cuidado, no al papeleo.",
+    "medTitle": "Menos papeleo en la recepción.",
+    "medBody": "Citas, recordatorios y formularios de pacientes atendidos en los dos idiomas, para que su personal dedique el día a los pacientes.",
     "logLabel": "Logística y Transporte",
-    "logTitle": "Una ventaja en el corredor.",
-    "logBody": "Sistemas predictivos y documentación automatizada mantienen la carga en movimiento a través de la frontera a la velocidad que sus clientes esperan.",
+    "logTitle": "Papeleo que les sigue el paso a los camiones.",
+    "logBody": "Confirmaciones de tarifa, documentos de entrega y correos capturados una vez en lugar de tres, y un teléfono que se contesta en los dos idiomas.",
     "tradesLabel": "Oficios Especializados",
-    "tradesTitle": "Estimados, citas y cobros.",
-    "tradesBody": "Sitios modernos y automatizaciones que capturan clientes, agendan trabajos y dan seguimiento — en los dos idiomas que hablan sus clientes.",
+    "tradesTitle": "Contestar, agendar, dar seguimiento.",
+    "tradesBody": "Cada llamada atendida mientras usted está en el trabajo, la cita agendada y el seguimiento enviado sin que nadie tenga que acordarse.",
     "agLabel": "Agricultura",
-    "agTitle": "Con datos, del campo a la factura.",
-    "agBody": "Conecte operaciones, inventario y reportes con IA práctica hecha para la realidad de la agricultura del Valle.",
+    "agTitle": "Del campo a la oficina, capturado una sola vez.",
+    "agBody": "Boletas, pedidos y reportes capturados una vez y compartidos, sobre una red y unos respaldos que aguantan toda la temporada.",
     "ctaTitle": "¿No ve su industria?",
     "ctaBody": "Si su negocio funciona con trabajo repetitivo, probablemente podamos automatizar una parte. Averigüémoslo gratis.",
     "shared": {
@@ -897,7 +1055,7 @@
     },
     "otherLabel": "Otro giro",
     "otherTitle": "¿Ninguno de estos cinco?",
-    "otherBody": "La plataforma se hizo para cualquier negocio que vive del teléfono. Cuéntenos qué hace el suyo y le mostramos cómo funcionaría."
+    "otherBody": "Si su negocio vive de llamadas, papeleo o computadoras, aplican los mismos cuatro servicios. Cuéntenos qué hace el suyo y le mostramos por dónde empezaríamos."
   },
   "about": {
     "kicker": "Fundada en 2024 / Harlingen, TX",
@@ -925,20 +1083,20 @@
     "cred8Title": "Con raíces en Harlingen",
     "cred8Body": "Con base en Harlingen, trabajando en todo el Valle.",
     "methodKicker": "Cómo trabajamos",
-    "m1Title": "Evaluar",
-    "m1Body": "Vemos cómo funciona su negocio hoy y encontramos dónde se pierde tiempo y dinero — y dónde la IA de verdad ayudaría.",
-    "m2Title": "Planear",
-    "m2Body": "Ponemos el trabajo en orden: lo que se paga solo primero y lo que puede esperar, para que nada se rompa mientras cambia.",
-    "m3Title": "Construir",
-    "m3Body": "Construimos las integraciones y automatizaciones alrededor de cómo ya trabaja su equipo.",
-    "m4Title": "Entregar",
-    "m4Body": "El resultado es suyo: la documentación, la capacitación y las cuentas, más un plan para lo que sigue.",
+    "m1Title": "Evaluación gratuita",
+    "m1Body": "Empezamos por entender cómo funciona de verdad su negocio — sus flujos de trabajo, sus herramientas, sus dos idiomas. Sin presión de venta, sin compromiso. Usted se va sabiendo cuál es la primera mejora que se pagaría sola.",
+    "m2Title": "Propuesta de precio fijo",
+    "m2Body": "Antes de empezar cualquier trabajo, recibe una propuesta clara: qué construiremos, cuánto cuesta y cuánto tardará. Usted aprueba el alcance y el precio por adelantado, así que no hay facturas sorpresa.",
+    "m3Title": "Desarrollo",
+    "m3Body": "Lo construimos y le mantenemos al tanto — comunicándonos en los momentos clave en lugar de desaparecer. Usted ve el progreso, no una caja negra.",
+    "m4Title": "Entrega",
+    "m4Body": "Cuando está listo, recibe las llaves: sus cuentas, su código, sus datos. Sin ataduras propietarias y nada que no pueda entregar a otra persona. Lo que construimos es suyo.",
     "ctaTitle": "Encontremos su primera hora libre.",
     "ctaBody": "Empiece con una evaluación gratuita y sin presión de venta. Le mostraremos la primera automatización que se paga sola."
   },
   "contact": {
     "title": "Encontremos su primera hora recuperada.",
-    "intro": "Nuestra evaluación Bespoke es un diagnóstico de alta precisión que identifica las fugas operativas y las oportunidades de automatización inmediatas dentro de su stack actual.",
+    "intro": "Una revisión gratuita de 20 minutos de cómo trabaja hoy su negocio: a dónde se van las horas, qué podría hacerse solo y qué arreglar primero. Sin discurso de ventas.",
     "b1": "Recorrido por sus flujos de trabajo",
     "b2": "Una automatización identificada",
     "b3": "Diagnóstico de seguridad",
@@ -959,13 +1117,13 @@
     "sofiaBlurb": "Le responde qué hacemos y cómo trabajamos. Desde aquí no puede agendarle una cita — para eso está el calendario de abajo."
   },
   "meta": {
-    "title": "Bespoke Intelligent Solutions: IA e IT, Valle del Río Grande",
+    "title": "Bespoke Intelligent Solutions: IA y TI, Valle del Río Grande",
     "description": "BIS crea su propio CRM para negocios del Valle del Río Grande y el IT detrás — adopción de IA, seguridad, web moderna. Bilingüe, un solo punto de contacto.",
     "notFound": "Página no encontrada",
     "notFoundCta": "Volver al inicio",
-    "homeDescription": "Soluciones de IA, consultoría de TI, aplicaciones a la medida, sitios web y ciberseguridad para negocios del Valle, con un equipo bilingüe en Harlingen.",
-    "servicesTitle": "Servicios — IA, Seguridad IT y Diseño Web",
-    "servicesDescription": "IA y automatización, IT y seguridad, y sitios web bilingües para negocios del Valle del Río Grande — un solo contacto, con la Plataforma BIS.",
+    "homeDescription": "IA, automatización, TI administrada y ciberseguridad para negocios del Valle del Río Grande, con un equipo bilingüe en Harlingen. También sitios web.",
+    "servicesTitle": "Servicios — IA, automatización, TI y ciberseguridad",
+    "servicesDescription": "IA, automatización, TI administrada y ciberseguridad para negocios del Valle del Río Grande — un solo contacto, más sitios web y la BIS Platform.",
     "industriesTitle": "Industrias — Hecho para el Valle",
     "industriesDescription": "Soluciones de IA e IT a la medida para negocios legales, médicos, de logística, oficios y agricultura del Valle del Río Grande.",
     "aboutTitle": "Nosotros — Quiénes Somos",
@@ -1100,9 +1258,8 @@
   "capabilities": {
     "title": "Capacidades",
     "metaTitle": "Capacidades y plataformas con las que trabajamos",
-    "intro": "Las plataformas, herramientas y disciplinas detrás de BIS — dos décadas de experiencia práctica en IT e IA, al servicio de los negocios del Valle del Río Grande.",
+    "intro": "Dos décadas de trabajo práctico, agrupadas por lo que hace cada herramienta. Busque una que usted use, o abra un grupo.",
     "metaDescription": "Las plataformas, herramientas y disciplinas con las que trabaja BIS — nube, seguridad, redes, respaldo, IA y más — para negocios del Valle.",
-    "indexLabel": "Ir a",
     "expertiseHeading": "Áreas de Especialización",
     "viewAll": "Ver todas nuestras tecnologías",
     "ctaTitle": "¿Necesita esta experiencia de su lado?",
@@ -1155,6 +1312,28 @@
       "assessments": "Evaluaciones Tecnológicas",
       "helpdesk": "Gestión de Mesa de Ayuda",
       "sysadmin": "Administración de Sistemas"
+    },
+    "search": "Busque una herramienta o plataforma",
+    "placeholder": "Pruebe Fortinet, Intune o Power BI",
+    "clear": "Borrar la búsqueda",
+    "idle": "{total} herramientas en {groups} grupos",
+    "count": "{shown} de {total} herramientas",
+    "none": "No hay nada con ese nombre aquí. Esta lista no es todo con lo que hemos trabajado.",
+    "noneLink": "Pregúntenos",
+    "familyLink": "Qué hacemos con esto",
+    "families": {
+      "data": {
+        "title": "IA, automatización y datos",
+        "blurb": "Los modelos, el código y los sistemas de negocio que conectamos y sobre los que construimos."
+      },
+      "it": {
+        "title": "Servicios de TI",
+        "blurb": "Las plataformas, redes y equipos que instalamos y atendemos."
+      },
+      "security": {
+        "title": "Ciberseguridad",
+        "blurb": "Lo que usamos para proteger inicios de sesión, equipos, correo y datos."
+      }
     }
   },
   "serviceArea": {
@@ -1871,25 +2050,6 @@
     "filmTitle": "Todo el sistema, de principio a fin.",
     "filmBody": "Una llamada a las 9:15 de la noche, atendida en inglés o en español, anotada y en el tablero antes de la mañana, y el equipo de IT detrás de todo. Dele play para la versión de medio minuto; el recorrido de abajo es la versión larga.",
     "filmLabel": "Reproducir el video de 30 segundos de BIS"
-  },
-  "missedCalls": {
-    "title": "Lo que valen las llamadas que no contesta",
-    "body": "Tres números de su semana. No se envía nada; la cuenta se hace aquí mismo, en la página.",
-    "callsLabel": "Llamadas de clientes por semana",
-    "callsHelp": "Solo clientes de verdad. Sin contar las llamadas automáticas.",
-    "missedLabel": "Cuántas no contesta",
-    "missedHelp": "En un trabajo, fuera de horario, en la otra línea.",
-    "jobLabel": "Su trabajo promedio",
-    "jobHelp": "Lo que deja un trabajo típico. Este número no lo adivinamos por usted.",
-    "missedLine": "{n, plural, one {# llamada al mes se queda sin contestar} other {# llamadas al mes se quedan sin contestar}}",
-    "jobsLine": "Unos {n} trabajos al mes se van con quien sí contestó",
-    "lostLine": "{amount} al mes que se van con quien sí contestó",
-    "recoverLine": "Sofía contesta cerca del {rate}% de las llamadas que perderías: unos {amount} al mes de vuelta.",
-    "setJob": "Agregue su trabajo promedio para ver cuánto vale.",
-    "empty": "Indique cuántas llamadas no contesta para ver cuánto valen.",
-    "assumption": "Contamos solo 1 de cada {share} llamadas perdidas como un trabajo que habría ganado. La mayoría de los dueños diría que son más.",
-    "cta": "Agende una evaluación gratuita",
-    "more": "El cálculo completo, con horas de vuelta"
   },
   "cyberReadiness": {
     "metaTitle": "Preparación para seguros cibernéticos",

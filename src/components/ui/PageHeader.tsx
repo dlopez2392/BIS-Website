@@ -2,7 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { artPosition, artProps, type ArtSlotName } from '@/lib/art';
 
-const WIDTHS = { '4xl': 'max-w-4xl', '6xl': 'max-w-6xl' } as const;
+const WIDTHS = { '3xl': 'max-w-3xl', '4xl': 'max-w-4xl', '5xl': 'max-w-5xl', '6xl': 'max-w-6xl' } as const;
 
 /**
  * The opening band of an inner page: kicker, headline and intro on the
@@ -16,8 +16,10 @@ const WIDTHS = { '4xl': 'max-w-4xl', '6xl': 'max-w-6xl' } as const;
  * phone, cropped at the anchor its slot names. The type column is held
  * narrow enough to stay on the plain ground at every width.
  *
- * With no plate on disk the band still renders, lit by the ground's own two
- * glows, so a page never waits on its art. `width` matches the column the
+ * With no plate the band still renders, lit by the ground's own two glows,
+ * and is shorter: that is how the pages with no art of their own (FAQ, the
+ * tools, Capabilities and the rest) open, so every page starts the same way
+ * instead of some with a band and some with a bare heading on the page. `width` matches the column the
  * rest of the page uses, so the headline lines up with the content below.
  */
 export function PageHeader({
@@ -45,7 +47,7 @@ export function PageHeader({
           style={{ objectPosition: artPosition(art) }}
         />
       )}
-      <div className={`relative mx-auto ${WIDTHS[width]} px-6 pt-20 ${plate ? 'pb-56' : 'pb-20'} md:py-24`}>
+      <div className={`relative mx-auto ${WIDTHS[width]} px-6 ${plate ? 'pt-20 pb-56 md:py-24' : 'py-14 md:py-16'}`}>
         {kicker && <p className="ground-accent text-xs font-bold uppercase tracking-widest">{kicker}</p>}
         <h1 className={`ground-text max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl${kicker ? ' mt-3' : ''}`}>{title}</h1>
         {intro && <p className="ground-muted mt-4 max-w-xl text-lg">{intro}</p>}

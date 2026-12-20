@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { resources } from '@/lib/resources';
 import { Arrow } from '@/components/ui/Arrow';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,9 +18,9 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
   const t = await getTranslations({ locale, namespace: 'resources' });
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-20">
-      <h1 className="text-4xl font-extrabold tracking-tight text-ink">{t('libraryTitle')}</h1>
-      <p className="mt-3 text-lg text-ink-muted">{t('libraryIntro')}</p>
+    <main>
+      <PageHeader title={t('libraryTitle')} intro={t('libraryIntro')} width="4xl" />
+      <div className="mx-auto max-w-4xl px-6 py-14">
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {resources.map((r) => (
           <Link key={r.slug} href={`/resources/${r.slug}`} className="group block rounded-xl border border-hairline bg-surface-alt p-6 transition hover:border-primary">
@@ -28,6 +29,7 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
             <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">{t('getLabel')} <Arrow /></p>
           </Link>
         ))}
+      </div>
       </div>
     </main>
   );

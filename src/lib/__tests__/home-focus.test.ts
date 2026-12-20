@@ -11,7 +11,11 @@ const read = (f: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 
 const locales = { en: read('en.json'), es: read('es.json') } as const;
 const pub = (p: string) => path.join(process.cwd(), 'public', p);
 
-describe('the home page’s five areas', () => {
+describe('the home page’s four pillars', () => {
+  it('are AI, automation, IT and cybersecurity, in that order', () => {
+    expect([...FOCUS_IDS]).toEqual(['ai', 'automation', 'it', 'security']);
+  });
+
   it('has every area’s copy in both languages', () => {
     for (const [locale, m] of Object.entries(locales)) {
       for (const id of FOCUS_IDS) {
@@ -60,7 +64,7 @@ describe('the home page’s work examples', () => {
     }
   });
 
-  it('shows at least one example for each of the five areas', () => {
+  it('shows at least one example for each of the four pillars', () => {
     for (const id of FOCUS_IDS) expect(examples.some((x) => x.area === id), id).toBe(true);
   });
 

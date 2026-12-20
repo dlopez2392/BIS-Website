@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { SecurityCheckForm } from '@/components/scan/SecurityCheckForm';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,10 +16,11 @@ export default async function SecurityCheckPage({ params }: { params: Promise<{ 
   const t = await getTranslations({ locale, namespace: 'securityCheck' });
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20">
-      <h1 className="text-4xl font-extrabold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-3 text-lg text-ink-muted">{t('intro')}</p>
+    <main>
+      <PageHeader title={t('title')} intro={t('intro')} width="3xl" />
+      <div className="mx-auto max-w-3xl px-6 py-14">
       <SecurityCheckForm />
+      </div>
     </main>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { InlineBooking } from '@/components/platform/InlineBooking';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -16,10 +17,9 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ loca
   const steps = [1, 2, 3, 4] as const;
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-20">
-      <h1 className="text-4xl font-extrabold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-ink-muted">{t('intro')}</p>
-
+    <main>
+      <PageHeader title={t('title')} intro={t('intro')} width="4xl" />
+      <div className="mx-auto max-w-4xl px-6 py-14">
       <section className="mt-12">
         <h2 className="text-xs font-bold uppercase tracking-widest text-accent">{t('stepsHeading')}</h2>
         <ol className="mt-6 space-y-8">
@@ -50,6 +50,7 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ loca
         <p className="mt-2 text-ink-muted">{t('ctaBody')}</p>
         <InlineBooking className="mt-6 max-w-3xl" />
       </section>
+      </div>
     </main>
   );
 }

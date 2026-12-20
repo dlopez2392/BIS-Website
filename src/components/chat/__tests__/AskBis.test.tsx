@@ -13,7 +13,7 @@ vi.mock('@/components/sofia/TalkToSofia', () => ({
   TalkToSofia: ({ placement }: { placement?: string }) => <div data-testid="talk" data-placement={placement} />,
 }));
 
-import { AskBis } from '../AskBis';
+import { AskBis, ARM_AFTER_MS, forgetVisitor } from '../AskBis';
 
 function ui(locale: 'en' | 'es' = 'en') {
   const messages = locale === 'es' ? es : en;
@@ -26,12 +26,15 @@ function ui(locale: 'en' | 'es' = 'en') {
 
 const frame = () => document.querySelector<HTMLIFrameElement>('iframe');
 const launcher = () => document.querySelector<HTMLButtonElement>('.ask-launch')!;
+/** A visitor showing they are there: the chat loads at the first pointer, key, scroll or touch. */
+const arm = () => { fireEvent.pointerMove(window); };
 const panel = () => screen.queryByRole('dialog', { name: 'Ask BIS' });
 
 describe('AskBis', () => {
   const original = process.env.NEXT_PUBLIC_AI_ENABLED;
   beforeEach(() => {
     theme = 'dark';
+    forgetVisitor();
     process.env.NEXT_PUBLIC_AI_ENABLED = 'true';
   });
   afterEach(() => {
@@ -45,8 +48,12 @@ describe('AskBis', () => {
     expect(container.innerHTML).toBe('');
   });
 
-  it('preloads the chat, hidden, before anyone opens it — so a fast first message is not refused', () => {
+  it('preloads the chat, hidden, at the first sign of a visitor — so a fast first message is not refused', () => {
     render(ui('es'));
+    // Not with the page: it was 17 requests on every view, for a panel most
+    // visitors never open.
+    expect(frame()).toBeNull();
+    arm();
     const src = new URL(frame()!.src);
     expect(`${src.origin}${src.pathname}`).toBe('https://app.bis-rgv.com/c/b2swbbu52be8');
     expect(src.searchParams.get('locale')).toBe('es');
@@ -54,6 +61,32 @@ describe('AskBis', () => {
     // The panel draws its own header and close; the chat must not stack its own.
     expect(src.searchParams.get('chrome')).toBe('bare');
     expect(screen.queryByRole('dialog')).toBeNull(); // hidden until opened
+  });
+
+  it('preloads the chat anyway after a few quiet seconds, for a visitor who only reads', () => {
+    vi.useFakeTimers();
+    render(ui());
+    act(() => { vi.advanceTimersByTime(ARM_AFTER_MS - 1); });
+    expect(frame()).toBeNull();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(frame()).not.toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('does not make a visitor wait again when the panel remounts, as a language switch does', () => {
+    const first = render(ui());
+    arm();
+    expect(frame()).not.toBeNull();
+    first.unmount();
+    render(ui('es'));
+    expect(frame()).not.toBeNull();
+  });
+
+  it('loads the chat at once when the panel is opened before anything else', () => {
+    render(ui());
+    expect(frame()).toBeNull();
+    fireEvent.click(launcher());
+    expect(frame()).not.toBeNull();
   });
 
   it('waits for the theme to resolve rather than loading the chat in the wrong colours', () => {
@@ -97,7 +130,9 @@ describe('AskBis', () => {
   it('reloads a frame older than 25 minutes before showing it, ahead of the token\'s expiry', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     render(ui());
+    arm();
     const first = frame();
+    expect(first).not.toBeNull();
     vi.setSystemTime(Date.now() + 26 * 60 * 1000);
     fireEvent.click(launcher());
     expect(frame()).not.toBe(first);
@@ -105,7 +140,9 @@ describe('AskBis', () => {
 
   it('does not reload a fresh frame', () => {
     render(ui());
+    arm();
     const first = frame();
+    expect(first).not.toBeNull();
     fireEvent.click(launcher());
     expect(frame()).toBe(first);
   });
