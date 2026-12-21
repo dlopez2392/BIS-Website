@@ -282,9 +282,9 @@ a.hm-twin:hover { color: var(--color-ink); }
 .hm-stat { display: inline-flex; align-items: center; gap: 7px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-muted); }
 .hm-stat i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); }
 /* A client's site is live too: the same green, ringed, so the word is not the only difference. */
-.hm-ex[data-status="client"] .hm-stat i { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-ok); }
-.hm-ex[data-status="demo"] .hm-stat i { background: var(--color-accent); }
-.hm-ex[data-status="concept"] .hm-stat i { background: var(--color-link); }
+:is(.hm-ex, .wk-key)[data-status="client"] .hm-stat i { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-ok); }
+:is(.hm-ex, .wk-key)[data-status="demo"] .hm-stat i { background: var(--color-accent); }
+:is(.hm-ex, .wk-key)[data-status="concept"] .hm-stat i { background: var(--color-link); }
 .hm-work-note { margin: 22px 0 0; font-size: 13.5px; color: var(--color-ink-muted); max-width: 62ch; }
 /* The concept pictures are composed to their centre, not to a screenshot's top left. */
 .hm-ex[data-status="concept"] .hm-ex-img img { object-position: center; }
@@ -385,6 +385,20 @@ a.hm-twin:hover { color: var(--color-ink); }
 /* The work gallery's "Show all", and on a phone one row that swipes: twelve
    stacked cards were six thousand pixels of scrolling there. */
 .hm-work-all { margin: 28px 0 0; }
+/* /work files the cards by area, a few to a section, so they stack: a row
+   that swipes is for twelve cards, not for one. One card alone lies on its
+   side, picture beside text, instead of a third of a row beside nothing. */
+.hm-work[data-count="1"] { grid-template-columns: 1fr; }
+.hm-work[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 761px) {
+  .hm-work[data-count="1"] .hm-ex { grid-template-rows: none; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+  .hm-work[data-count="1"] .hm-ex-img { border-bottom: 0; border-right: 1px solid var(--color-hairline); }
+  .hm-work[data-count="1"] .hm-ex-body { align-content: center; padding: 28px 32px; }
+}
+@media (max-width: 620px) {
+  .hm-work[data-layout="stack"] { display: grid; grid-template-columns: 1fr; overflow: visible; scroll-snap-type: none; gap: 18px; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
+  .hm-work[data-layout="stack"] > li { flex: initial; }
+}
 @media (max-width: 620px) {
   .hm-work { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding-inline: clamp(16px, 4vw, 40px); scroll-padding-inline: clamp(16px, 4vw, 40px); padding-bottom: 6px; }
   .hm-work > li { flex: 0 0 84%; scroll-snap-align: start; }

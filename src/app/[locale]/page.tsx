@@ -8,6 +8,7 @@ import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
 import { ProblemPicker } from '@/components/home/ProblemPicker';
 import { PillarIcon } from '@/components/marketing/PillarIcon';
+import { TrackedLink } from '@/components/marketing/TrackedLink';
 import { BookOpen, Calculator, ListChecks, ShieldCheck } from 'lucide-react';
 import { FlowShowcase } from '@/components/home/FlowShowcase';
 import { SofiaSection } from '@/components/home/SofiaSection';
@@ -96,7 +97,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
             <p className="hm-lede">{t('heroBody')}</p>
             <div className="hm-ctas">
-              <Link href="/contact" className="hm-btn hm-btn-primary">{t('heroCta2')}</Link>
+              <TrackedLink href="/contact" cta="hero" className="hm-btn hm-btn-primary">{t('heroCta2')}</TrackedLink>
               <a href="#talk-to-sofia" className="hm-btn hm-btn-ghost">{t('heroTalk')}</a>
             </div>
             <p className="hm-status">
@@ -232,13 +233,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <ul className="hm-tools" data-free-tools>
             {FREE_TOOLS.map((tool) => (
               <li key={tool.id}>
-                <Link href={tool.href} className="hm-tool">
+                <TrackedLink href={tool.href} cta="tool" service={tool.id} className="hm-tool">
                   <span className="pillar-ic" aria-hidden="true">{TOOL_ICONS[tool.id]}</span>
                   <span className="hm-k">{t(`tools.items.${tool.id}.meta`)}</span>
                   <strong>{t(`tools.items.${tool.id}.title`)}</strong>
                   <span>{t(`tools.items.${tool.id}.body`)}</span>
                   <span className="hm-more" aria-hidden="true">{t('tools.open')} →</span>
-                </Link>
+                </TrackedLink>
               </li>
             ))}
           </ul>

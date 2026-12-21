@@ -10,8 +10,9 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 import { TrackedLink } from '../TrackedLink';
+import { forgetCta, lastCta } from '@/lib/funnel';
 
-beforeEach(() => track.mockReset());
+beforeEach(() => { track.mockReset(); forgetCta(); });
 
 describe('TrackedLink', () => {
   it('reports cta_click with what it is, its service and the page', () => {
@@ -29,5 +30,22 @@ describe('TrackedLink', () => {
   it('is still an ordinary link to its href', () => {
     const { container } = render(<TrackedLink href="/tools/security-check" cta="first_step">Check</TrackedLink>);
     expect(container.querySelector('a')?.getAttribute('href')).toBe('/tools/security-check');
+  });
+
+  it('remembers itself as the last button pressed, with its service and page', () => {
+    expect(lastCta()).toBe('direct');
+    const { container } = render(<TrackedLink href="/contact" cta="problem" service="it">Talk</TrackedLink>);
+    fireEvent.click(container.querySelector('a')!);
+    expect(lastCta()).toBe('problem:it@/es/services');
+  });
+
+  it('runs its own onClick after counting, and passes data attributes through', () => {
+    const close = vi.fn();
+    const { container } = render(<TrackedLink href="/contact" cta="menu" onClick={close} data-header-book>Book</TrackedLink>);
+    const a = container.querySelector('a')!;
+    expect(a.hasAttribute('data-header-book')).toBe(true);
+    fireEvent.click(a);
+    expect(track).toHaveBeenCalledWith('cta_click', { cta: 'menu', path: '/es/services' });
+    expect(close).toHaveBeenCalledTimes(1);
   });
 });

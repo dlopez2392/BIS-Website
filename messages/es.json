@@ -150,7 +150,7 @@
         "title": "Automatización",
         "body": "Las herramientas que ya paga, conectadas: un formulario se vuelve un registro, un registro se vuelve un recordatorio, y nadie vuelve a capturar nada. En Microsoft 365 o en nuestra propia plataforma.",
         "proofK": "Funcionando hoy",
-        "proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM, y el seguimiento se envía solo.",
+        "proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM y le envía una confirmación por correo. Nadie lo vuelve a escribir.",
         "head": "Revisión de automatización",
         "lines": [
           "Capturamos cada cliente potencial en tres lugares.",
@@ -485,7 +485,7 @@
     ],
     "g2Title": "Automatización",
     "g2Body": "Conectamos las herramientas que ya paga para que la información se mueva sola: un formulario se vuelve un registro, un registro se vuelve un recordatorio, y nadie vuelve a capturar nada.",
-    "g2Proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM, y los recordatorios y el seguimiento se envían solos.",
+    "g2Proof": "Nuestro propio formulario de contacto registra cada cliente potencial en nuestro CRM, nos avisa y le envía una confirmación por correo. Nadie vuelve a escribir nada.",
     "g2Bullets": [
       "Flujos de trabajo en Microsoft 365 (Power Automate)",
       "Seguimiento a clientes potenciales",
@@ -1495,9 +1495,59 @@
   },
   "work": {
     "title": "Nuestro Trabajo",
-    "metaTitle": "Nuestro trabajo: lo que ya opera hoy",
-    "metaDescription": "Lo que BIS ya tiene funcionando: Sofía, la recepcionista de IA bilingüe de nuestra línea, y Prism, una app de finanzas personales. Pruébelas.",
-    "intro": "Preferimos mostrarle a decirle. Todo lo que está en esta página está funcionando en producción ahora mismo, y lo describimos solo con datos que puede comprobar usted mismo: nuestra propia recepción, a la que puede llamar en este momento; la plataforma que usan nuestros clientes, mostrada en una empresa de demostración que inventamos y lo decimos; y Prism, una app de finanzas personales que puede abrir sin registrarse.",
+    "metaTitle": "Nuestro trabajo: ejemplos de IA, TI y seguridad",
+    "metaDescription": "Lo que BIS ha construido, por servicio: una recepcionista de IA a la que puede llamar, nuestra plataforma, sitios de clientes y ejemplos de TI y seguridad.",
+    "intro": "Ordenado por las cuatro cosas que hacemos. Cada ejemplo dice si está en línea, si se hizo para un cliente, si es una demostración o un concepto, para que usted no tenga que adivinar.",
+    "jumpLabel": "Ir a un área",
+    "moreLabel": "Más en esta área",
+    "legend": {
+      "title": "Cómo leer esta página",
+      "count": "{count} en esta página",
+      "live": "Nuestro y funcionando ahora. El enlace lo abre.",
+      "client": "Hecho para un cliente que nombramos, con su permiso.",
+      "demo": "Un trabajo completo para un negocio que inventamos. Lo dice en sus propias pantallas.",
+      "concept": "Nuestro diseño con datos de muestra, sobre una foto hecha con IA. No es trabajo entregado."
+    },
+    "areas": {
+      "ai": {
+        "title": "Una recepcionista de IA en una línea telefónica real.",
+        "lead": "Sofía contesta nuestro propio número publicado, en inglés y en español. Llámela, o hable con ella desde su navegador.",
+        "serviceLink": "Qué incluye Soluciones de IA",
+        "links": {}
+      },
+      "automation": {
+        "title": "Clientes potenciales, citas y seguimiento, capturados una sola vez.",
+        "lead": "La BIS Platform es donde llegan los clientes potenciales de este mismo sitio. Las pantallas de abajo son de una empresa de demostración que inventamos, porque los clientes de un cliente no son nuestros para mostrar.",
+        "serviceLink": "Qué incluye Automatización",
+        "links": {
+          "hours": "Estime las horas que podría recuperar"
+        }
+      },
+      "it": {
+        "title": "El trabajo de TI no cabe en una captura de pantalla.",
+        "lead": "Las cuentas, los equipos y los respaldos de una oficina son privados, así que no publicamos los de nadie. Lo que mostramos es el tipo de informe que deja una primera semana, hecho con datos de muestra.",
+        "serviceLink": "Qué incluye Servicios de TI",
+        "links": {
+          "capabilities": "Las herramientas con las que trabajamos",
+          "process": "Cómo se lleva un proyecto"
+        }
+      },
+      "security": {
+        "title": "Una revisión de seguridad que puede hacer en su propio dominio.",
+        "lead": "La revisión gratuita lee los registros públicos que su sitio web y su correo ya muestran y le dice qué arreglar primero, en cerca de un minuto. El simulacro de abajo es un concepto con números de muestra.",
+        "serviceLink": "Qué incluye Ciberseguridad",
+        "links": {
+          "check": "Haga la revisión de seguridad gratuita",
+          "readiness": "Programa de preparación para el seguro cibernético"
+        }
+      },
+      "build": {
+        "title": "Sitios web y aplicaciones, cuando el trabajo lo pide.",
+        "lead": "Sitios de clientes, demostraciones hechas para mostrar lo que es posible y una aplicación que operamos nosotros mismos.",
+        "serviceLink": "Qué incluye Sitios web y aplicaciones",
+        "links": {}
+      }
+    },
     "cases": {
       "sofia": {
         "label": "Bespoke Intelligent Solutions — nuestra propia recepción",
@@ -1595,7 +1645,7 @@
     },
     "nextHeading": "Qué sigue en esta página",
     "nextBody": "Esta página crece conforme el trabajo entra en operación. Los proyectos de clientes aparecen aquí solo con su permiso y descritos con hechos que ellos y nosotros podemos sostener — sin números inventados ni logotipos prestados.",
-    "ctaTitle": "¿Quiere una así contestando su teléfono?",
+    "ctaTitle": "¿Quiere ver cómo se vería esto en su negocio?",
     "ctaBody": "Empiece con una evaluación gratuita. Le diremos con honestidad si esto le sirve a su negocio — y si no, también se lo decimos."
   },
   "photos": {

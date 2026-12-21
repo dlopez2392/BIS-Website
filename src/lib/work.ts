@@ -18,6 +18,7 @@
 // so they are cached as immutable and a new cut is a new URL.
 
 import { heroShot, shotSrc, tourShot, type ShotSlot } from './platform-tour';
+import type { ExampleStatus } from './home/examples';
 
 export interface VideoSlot {
   /** Paths under public/, both encodes of the same cut. */
@@ -109,15 +110,21 @@ export function resacaMedia(locale: string): WorkMedia {
 
 export const RESACA_MEDIA: WorkMedia = resacaMedia('en');
 
+/**
+ * `status` is what the case IS, in the gallery's own four words (see
+ * `ExampleStatus`). The Resaca Air case is a demo, not live: the software is
+ * running, but the company on the screens is invented, and the page counts it
+ * that way.
+ */
 export type WorkCase =
-  | { id: 'sofia'; cta: 'call'; media?: undefined }
-  | { id: 'prism'; cta: 'visit'; href: string; media: WorkMedia }
-  | { id: 'resaca'; cta: 'tour'; media: WorkMedia };
+  | { id: 'sofia'; status: ExampleStatus; cta: 'call'; media?: undefined }
+  | { id: 'prism'; status: ExampleStatus; cta: 'visit'; href: string; media: WorkMedia }
+  | { id: 'resaca'; status: ExampleStatus; cta: 'tour'; media: WorkMedia };
 
 export const workCases: readonly WorkCase[] = [
-  { id: 'sofia', cta: 'call' },
-  { id: 'resaca', cta: 'tour', media: RESACA_MEDIA },
-  { id: 'prism', cta: 'visit', href: PRISM_URL, media: PRISM_MEDIA },
+  { id: 'sofia', status: 'live', cta: 'call' },
+  { id: 'resaca', status: 'demo', cta: 'tour', media: RESACA_MEDIA },
+  { id: 'prism', status: 'live', cta: 'visit', href: PRISM_URL, media: PRISM_MEDIA },
 ];
 
 export type WorkCaseId = WorkCase['id'];
