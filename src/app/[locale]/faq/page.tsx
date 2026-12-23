@@ -4,6 +4,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { faqCategories } from '@/lib/faq';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { CTASection } from '@/components/ui/CTASection';
+import { ServiceScene } from '@/components/marketing/ServiceScene';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -30,8 +32,8 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
 
   return (
     <main>
-      <PageHeader title={t('title')} intro={t('intro')} width="3xl" />
-      <div className="mx-auto max-w-3xl px-6 py-14">
+      <PageHeader title={t('title')} intro={t('intro')} width="5xl" scene={<ServiceScene kind="chat" />} />
+      <div className="mx-auto max-w-5xl px-6 pt-2 pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {faqCategories.map((c) => (
         <section key={c.id} className="mt-12">
@@ -56,6 +58,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         </section>
       ))}
       </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }

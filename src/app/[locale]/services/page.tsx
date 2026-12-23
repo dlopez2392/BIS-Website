@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import Image from 'next/image';
 import { Globe, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ServiceSection } from '@/components/marketing/ServiceSection';
-import { ServiceScene } from '@/components/marketing/ServiceScene';
+import { ServiceScene, type SceneKind } from '@/components/marketing/ServiceScene';
 import { TrackedLink } from '@/components/marketing/TrackedLink';
 import { TourShot } from '@/components/marketing/TourShot';
 import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { TalkToSofia } from '@/components/sofia/TalkToSofia';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { MotionControl } from '@/components/home/MotionControl';
+import { PillarGlyph } from '@/components/marketing/PillarGlyph';
 import { PILLAR_ICONS } from '@/components/marketing/PillarIcon';
 import type { FocusId } from '@/lib/home/focus';
 import { BUILD_ANCHOR, SERVICE_ANCHORS } from '@/lib/service-groups';
 import { SERVICES_FAQ } from '@/lib/faq';
-import { shotSrc, tourSections, tourShot } from '@/lib/platform-tour';
+import { tourSections } from '@/lib/platform-tour';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: '/services', title: t('servicesTitle'), description: t('servicesDescription') });
 }
 
-/** The pillar's own mark, at the size this page's index and headings use. */
+/** The pillar's own mark, at the size this page's section headings use. */
 function PillarMark({ id }: { id: FocusId }) {
   const Icon = PILLAR_ICONS[id];
   return <Icon size={16} />;
@@ -54,27 +54,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const tFaq = await getTranslations('faq');
   const tPlatform = await getTranslations('platform');
 
-  const call = tourShot('spanish');
-  // What each pillar shows above its proof. AI shows the real thing, a call
-  // Sofía took in Spanish; automation shows paperwork coming out done; IT
-  // shows the one-page report (a concept, and labelled as one); security
-  // shows the shield.
-  const visuals: Record<string, ReactNode> = {
-    g1: (
-      <figure className="m-0">
-        <Image src={shotSrc(call, locale)} alt={tHome('examples.items.sofia.alt')} width={call.width} height={call.height} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full rounded-xl border border-hairline" />
-        <figcaption className="mt-2 text-xs text-ink-muted">{tPlatform('sampleCaption')}</figcaption>
-      </figure>
-    ),
-    g2: <ServiceScene kind="ai" />,
-    g3: (
-      <figure className="m-0">
-        <Image src="/work/examples/concept-it-report.2.webp" alt={tHome('examples.items.conceptIt.alt')} width={1600} height={1000} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full rounded-xl border border-hairline" />
-        <figcaption className="mt-2 text-xs text-ink-muted">{tHome('examples.conceptNote')}</figcaption>
-      </figure>
-    ),
-    g4: <ServiceScene kind="infra" />,
-  };
+  // Each pillar opens on its own scene (ServiceScene.tsx says what each shows).
+  const scenes: Record<string, SceneKind> = { g1: 'assistant', g2: 'ai', g3: 'it', g4: 'infra' };
 
   const groups = [
     { key: 'g1', anchor: SERVICE_ANCHORS.g1, icon: <PillarMark id="ai" />, proofLabel: tHome('kDelivered'), firstStepHref: '/#talk-to-sofia' },
@@ -85,8 +66,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   // The index is the four pillars and nothing else. Websites, apps and the
   // platform follow them further down, under their own heading.
-  const index: { href: string; icon: ReactNode; title: string; outcome: string }[] =
-    groups.map((g) => ({ href: `#${g.anchor}`, icon: g.icon, title: t(`${g.key}Title`), outcome: t(`detail.${g.key}.outcome`) }));
+  const index: { href: string; pillar: FocusId; title: string; outcome: string }[] =
+    groups.map((g) => ({ href: `#${g.anchor}`, pillar: g.anchor, title: t(`${g.key}Title`), outcome: t(`detail.${g.key}.outcome`) }));
 
   const booking = tourSections.find((s) => s.id === 'booking');
   const steps = [1, 2, 3, 4].map((n) => ({ title: tHow(`step${n}Title`), body: tHow(`step${n}Body`) }));
@@ -104,12 +85,13 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <PageHeader kicker={t('pageKicker')} title={t('pageTitle')} intro={t('pageIntro')}>
+      <PageHeader art="indLogistics" kicker={t('pageKicker')} title={t('pageTitle')} intro={t('pageIntro')}>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <TrackedLink href="/contact" cta="assessment" className="ground-btn inline-flex items-center rounded-lg px-6 py-3 font-bold">
             {t('heroCta')}
           </TrackedLink>
           <Link href="/how-we-work" className="ground-link font-semibold">{t('heroSecondary')}</Link>
+          <MotionControl />
         </div>
       </PageHeader>
 
@@ -124,7 +106,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 href={item.href}
                 className="flex h-full flex-col rounded-xl border border-hairline bg-surface-alt p-5 hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-safe:transition"
               >
-                <span aria-hidden="true" className="text-link">{item.icon}</span>
+                <PillarGlyph id={item.pillar} />
                 <span className="mt-3 font-bold text-ink">{item.title}</span>
                 <span className="mt-1 text-sm text-ink-muted">{item.outcome}</span>
               </a>
@@ -154,7 +136,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             firstStepLabel={t('firstStepLabel')}
             firstStep={{ href: g.firstStepHref, label: t(`detail.${g.key}.firstStep`) }}
             cta={{ href: '/contact', label: t(`detail.${g.key}.cta`) }}
-            visual={visuals[g.key]}
+            visual={<ServiceScene kind={scenes[g.key]} />}
           >
             {/* The cyber-insurance readiness program is part of cybersecurity,
                 so it is announced here, under the section it belongs to,
@@ -175,7 +157,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
         {/* Sold and shown, but not among the four: websites and apps, and
             the platform. One heading sets them apart from the pillars. */}
-        <div className="border-t border-hairline pt-14">
+        <div className="border-t border-hairline py-14">
           <p className="text-xs font-bold uppercase tracking-widest text-accent">{t('alsoKicker')}</p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink">{t('alsoTitle')}</h2>
           <p className="mt-3 max-w-2xl text-ink-muted">{t('alsoBody')}</p>
@@ -183,7 +165,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
         <ServiceSection
           id={BUILD_ANCHOR}
-          index={5}
           icon={<Globe size={16} />}
           title={t('build.title')}
           outcome={t('build.outcome')}
@@ -204,7 +185,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
         <ServiceSection
           id={PLATFORM_ANCHOR}
-          index={6}
           icon={<PhoneCall size={16} />}
           title={t('platform.title')}
           outcome={t('platform.outcome')}
@@ -218,6 +198,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           firstStepLabel={t('firstStepLabel')}
           firstStep={{ href: '/platform', label: t('platform.firstStep') }}
           cta={{ href: '/contact', label: t('platform.cta') }}
+          visualFirst={false}
           visual={booking && 'phone' in booking ? (
             <TourShot
               slot={booking.shot}

@@ -4,6 +4,9 @@ import { InsightCard } from '@/components/marketing/InsightCard';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { listPosts, formatDate } from '@/lib/insights';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { CTASection } from '@/components/ui/CTASection';
+import { artProps } from '@/lib/art';
+import { INSIGHT_ART } from '@/lib/insights/art';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,8 +23,8 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
 
   return (
     <main>
-      <PageHeader title={t('heading')} intro={t('subheading')} width="6xl" />
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <PageHeader art="notFoundWide" title={t('heading')} intro={t('subheading')} width="6xl" />
+      <div className="mx-auto max-w-6xl px-6 pt-4 pb-20">
       {posts.length === 0 ? (
         <p className="mt-10 text-ink-muted">{t('emptyState')}</p>
       ) : (
@@ -34,11 +37,13 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
               title={p.title}
               date={formatDate(loc, p.date)}
               minReadLabel={t('minRead', { minutes: p.readingMinutes })}
+              plate={artProps(INSIGHT_ART[p.slug])}
             />
           ))}
         </div>
       )}
       </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }

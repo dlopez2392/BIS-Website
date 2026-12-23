@@ -8,7 +8,7 @@ export type IndustryKind = IndustryId;
  * A short looping 3D scene for one industry card on /industries, from the same
  * kit as the service scenes (ServiceScene.tsx, globals.css "Service scenes"):
  * the page's violet and cyan on a lit dark stage, transform and opacity only,
- * still under reduced motion, stopped off screen. The Señal plates these
+ * playing until the visitor pauses it, stopped off screen. The Señal plates these
  * replace were light with no subject; each of these is the trade's own
  * object, so a reader finds their industry before reading its label:
  *

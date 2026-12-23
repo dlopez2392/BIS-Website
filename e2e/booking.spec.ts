@@ -25,11 +25,14 @@ test('the Spanish contact page asks the scheduler for Spanish', async ({ page })
 for (const path of [
   '/en', '/en/services', '/en/platform', '/en/industries', '/en/industries/trades', '/en/about',
   '/en/capabilities', '/en/how-we-work', '/en/service-area', '/en/service-area/mcallen', '/en/work',
+  '/en/contact', '/en/faq', '/en/insights', '/en/insights/the-paperwork-tax',
 ]) {
   test(`${path} lets a visitor book on the page`, async ({ page }) => {
     await page.goto(path);
     const booking = page.locator('[data-cta-booking]');
     await expect(booking).toHaveCount(1);
+    // The same purple band everywhere but the home page, which has its own look.
+    await expect(page.locator('[data-cta-band]')).toHaveCount(path === '/en' ? 0 : 1);
     await booking.scrollIntoViewIfNeeded();
     await expect(booking.getByTitle('Book a free assessment')).toHaveAttribute('src', /\/b\/[a-z0-9]+\?locale=en&/);
     await expect(page.locator('main a[href="/en/contact"]', { hasText: /Book your assessment/i })).toHaveCount(0);

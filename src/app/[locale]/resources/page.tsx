@@ -19,8 +19,8 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
 
   return (
     <main>
-      <PageHeader title={t('libraryTitle')} intro={t('libraryIntro')} width="4xl" />
-      <div className="mx-auto max-w-4xl px-6 py-14">
+      <PageHeader art="indAgriculture" title={t('libraryTitle')} intro={t('libraryIntro')} width="5xl" />
+      <div className="mx-auto max-w-5xl px-6 pt-4 pb-16">
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {resources.map((r) => (
           <Link key={r.slug} href={`/resources/${r.slug}`} className="group block rounded-xl border border-hairline bg-surface-alt p-6 transition hover:border-primary">

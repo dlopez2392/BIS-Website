@@ -3,12 +3,12 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { FounderPortrait } from '@/components/marketing/FounderPortrait';
 import { InlineBooking } from '@/components/platform/InlineBooking';
-import { MotionToggle } from '@/components/home/MotionToggle';
+import { MotionControl } from '@/components/home/MotionControl';
 import { RiverBackground } from '@/components/home/RiverBackground';
 import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
 import { ProblemPicker } from '@/components/home/ProblemPicker';
-import { PillarIcon } from '@/components/marketing/PillarIcon';
+import { PillarGlyph } from '@/components/marketing/PillarGlyph';
 import { BookOpen, Calculator, ListChecks, ShieldCheck } from 'lucide-react';
 import { FlowShowcase } from '@/components/home/FlowShowcase';
 import { SofiaSection } from '@/components/home/SofiaSection';
@@ -104,7 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span className="hm-dot" aria-hidden="true" />
               <span>{t('statusLine', { phone })}</span>
             </p>
-            <MotionToggle play={t('motionPlay')} pause={t('motionPause')} />
+            <MotionControl />
           </div>
           <FocusPanel
             strings={{
@@ -174,7 +174,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {FOCUS_IDS.map((id) => (
               <article key={id} id={`focus-${id}`} className="hm-row">
                 <div className="hm-row-head">
-                  <PillarIcon id={id} size={20} />
+                  <PillarGlyph id={id} />
                   <div>
                     <h3>{t(`focus.${id}.title`)}</h3>
                     <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />

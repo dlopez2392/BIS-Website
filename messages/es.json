@@ -94,8 +94,8 @@
     "platformBody": "Las llamadas, los clientes potenciales, las citas, el correo del lunes por la mañana — un solo sistema que construimos y mantenemos, no una licencia que le revendimos. Así se ve por dentro.",
     "platformLink": "Vea la plataforma por dentro",
     "statusLine": "Sofía está contestando el {phone} ahora mismo",
-    "motionPlay": "Animar el fondo",
-    "motionPause": "Pausar el fondo",
+    "motionPlay": "Reproducir animaciones",
+    "motionPause": "Pausar animaciones",
     "call": {
       "label": "Una llamada de muestra fuera de horario, atendida por Sofía",
       "business": "Resaca Air Conditioning & Heating",
@@ -1098,7 +1098,7 @@
   },
   "contact": {
     "title": "Encontremos su primera hora recuperada.",
-    "intro": "Una revisión gratuita de 20 minutos de cómo trabaja hoy su negocio: a dónde se van las horas, qué podría hacerse solo y qué arreglar primero. Sin discurso de ventas.",
+    "intro": "Una revisión gratuita de 30 minutos de cómo trabaja hoy su negocio: a dónde se van las horas, qué podría hacerse solo y qué arreglar primero. Sin discurso de ventas.",
     "b1": "Recorrido por sus flujos de trabajo",
     "b2": "Una automatización identificada",
     "b3": "Diagnóstico de seguridad",
@@ -1108,7 +1108,7 @@
     "callHeading": "¿Quiere hablar ahora?",
     "callBody": "Llámenos y seguimos desde ahí.",
     "bookHeading": "O agende una llamada.",
-    "bookSubtext": "Agende un espacio gratuito de 20 minutos que le funcione — sin presión de venta, solo un vistazo a dónde la IA o la automatización pueden ayudar a su negocio.",
+    "bookSubtext": "Agende un espacio gratuito de 30 minutos que le funcione — sin presión de venta, solo un vistazo a dónde la IA o la automatización pueden ayudar a su negocio.",
     "bookFallback": "Abrir la página para agendar",
     "formTitle": "Formulario de contacto",
     "formFallback": "Abrir el formulario en una pestaña nueva",
@@ -1189,7 +1189,9 @@
       "Culture": "Cultura",
       "AI": "IA"
     },
-    "metaDescription": "Notas claras sobre IA, seguridad de IT y sitios web para negocios del Valle del Río Grande: cuánto cuesta, qué preguntar y qué debe ser suyo."
+    "metaDescription": "Notas claras sobre IA, seguridad de IT y sitios web para negocios del Valle del Río Grande: cuánto cuesta, qué preguntar y qué debe ser suyo.",
+    "ctaTitle": "¿Quiere ver cómo aplica a su negocio?",
+    "ctaBody": "Elija un horario para una evaluación gratuita de 30 minutos. Vemos cómo trabaja hoy y le decimos qué haríamos primero."
   },
   "faq": {
     "title": "Preguntas Frecuentes",
@@ -1255,7 +1257,9 @@
         "q": "¿Tengo que cambiar a mi compañía de TI actual?",
         "a": "No. Muchos clientes conservan a su proveedor. Podemos trabajar junto a ellos — marcando el rumbo, revisando el trabajo y entrando en proyectos o seguridad — para que por fin sepa qué está pagando."
       }
-    }
+    },
+    "ctaTitle": "¿No encontró su pregunta?",
+    "ctaBody": "Tráigala a una evaluación gratuita de 30 minutos. Recibe una respuesta directa y un primer paso, trabajemos juntos o no."
   },
   "capabilities": {
     "title": "Capacidades",
@@ -1899,7 +1903,7 @@
     "practicesHeading": "Qué hacemos",
     "practice1": "Primero el teclado. Todos los controles se pueden alcanzar y usar sin ratón, y el indicador de foco se ve en lugar de quitarse por estética.",
     "practice2": "El estado nunca es solo color. Cuando este sitio reporta un resultado, sea un hallazgo de seguridad o un error de formulario, lleva un icono y una palabra además del color.",
-    "practice3": "El movimiento respeta la configuración del sistema. Las animaciones se detienen para quien pidió a su dispositivo reducir el movimiento. La única excepción es el fondo de la página de inicio, que se mueve hasta que usted presiona Pausar el fondo; su navegador recuerda esa elección.",
+    "practice3": "Las ilustraciones en movimiento se reproducen solas: el fondo de la página de inicio, las pequeñas escenas y los íconos de los servicios. Cada página que las tiene lleva un botón Pausar animaciones. Al presionarlo una vez se detienen en todo el sitio, y su navegador recuerda esa elección. El resto del sitio, como los paneles que se deslizan y el texto que aparece, se queda quieto para quien pidió a su dispositivo reducir el movimiento.",
     "practice4": "Los dos idiomas, de forma nativa. Las páginas declaran su idioma para que un lector de pantalla las pronuncie bien, y el español está escrito, no traducido.",
     "practice5": "Texto real y estructura real. Los encabezados describen la página en vez de darle estilo, las imágenes con significado llevan descripción y lo decorativo se oculta a la tecnología de asistencia en lugar de leerse en voz alta.",
     "problemHeading": "Si algo no le funciona",

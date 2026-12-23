@@ -94,8 +94,8 @@
     "platformBody": "The calls, the leads, the bookings, the Monday morning email — one system we build and keep running, not a licence we resold you. This is what it looks like from the inside.",
     "platformLink": "Look inside the platform",
     "statusLine": "Sofía is answering {phone} right now",
-    "motionPlay": "Play background",
-    "motionPause": "Pause background",
+    "motionPlay": "Play animations",
+    "motionPause": "Pause animations",
     "call": {
       "label": "A sample after-hours call, answered by Sofía",
       "business": "Resaca Air Conditioning & Heating",
@@ -1098,7 +1098,7 @@
   },
   "contact": {
     "title": "Let's find your first hour back.",
-    "intro": "A free 20-minute look at how your business runs today: where the hours go, what could run itself, and what to fix first. No pitch.",
+    "intro": "A free 30-minute look at how your business runs today: where the hours go, what could run itself, and what to fix first. No pitch.",
     "b1": "Workflows walkthrough",
     "b2": "One automation identified",
     "b3": "Security snapshot",
@@ -1108,7 +1108,7 @@
     "callHeading": "Want to talk now?",
     "callBody": "Call us and we'll take it from there.",
     "bookHeading": "Or book a call.",
-    "bookSubtext": "Grab a free 20-minute assessment slot that works for you — no pitch, just a look at where AI or automation can help your business.",
+    "bookSubtext": "Grab a free 30-minute assessment slot that works for you — no pitch, just a look at where AI or automation can help your business.",
     "bookFallback": "Open the booking page",
     "formTitle": "Contact form",
     "formFallback": "Open the form in a new tab",
@@ -1189,7 +1189,9 @@
       "Culture": "Culture",
       "AI": "AI"
     },
-    "metaDescription": "Plain-English notes on AI, IT security and websites for Rio Grande Valley businesses: what things cost, what to ask, and what to own."
+    "metaDescription": "Plain-English notes on AI, IT security and websites for Rio Grande Valley businesses: what things cost, what to ask, and what to own.",
+    "ctaTitle": "Want this worked out for your business?",
+    "ctaBody": "Pick a time for a free 30-minute assessment. We look at how you work today and tell you what we would do first."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -1255,7 +1257,9 @@
         "q": "Do I have to replace my current IT company?",
         "a": "No. Many clients keep the provider they have. We can work alongside them — setting direction, checking the work and stepping in on projects or security — so you finally know what you're paying for."
       }
-    }
+    },
+    "ctaTitle": "Did not find your question?",
+    "ctaBody": "Bring it to a free 30-minute assessment. You get a straight answer and a first step, whether or not we work together."
   },
   "capabilities": {
     "title": "Capabilities",
@@ -1899,7 +1903,7 @@
     "practicesHeading": "What we do",
     "practice1": "Keyboard first. Every control can be reached and operated without a mouse, and the focus ring is visible rather than removed for looks.",
     "practice2": "Status is never colour alone. Where this site reports a result — a security finding, a form error — it carries an icon and a word as well as a colour.",
-    "practice3": "Motion respects the system setting. Animations stop for a visitor who has asked their device to reduce motion. The one exception is the home page background, which plays until you press Pause background; your browser remembers that choice.",
+    "practice3": "Moving artwork plays by itself: the background of the home page, the small scenes and the service icons. Every page that has any of it carries a Pause animations button. One press stops it across the whole site, and your browser remembers that choice. The rest of the site, such as panels that slide and text that appears, keeps still for a visitor who has asked their device to reduce motion.",
     "practice4": "Both languages, natively. Pages declare their language so a screen reader pronounces them correctly, and Spanish is written rather than translated.",
     "practice5": "Real text, real structure. Headings describe the page rather than style it, images that carry meaning are described, and decoration is hidden from assistive technology instead of read aloud.",
     "problemHeading": "If something does not work for you",

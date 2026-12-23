@@ -16,7 +16,10 @@ import { test, expect, type Page } from '@playwright/test';
  * Thresholds are WCAG AA: 3:1 for the headline (large text), 4.5:1 for the
  * intro.
  */
-const PAGES = ['/en/work', '/en/industries', '/en/service-area', '/en/service-area/brownsville', '/en/service-area/edinburg'];
+const PAGES = ['/en/work', '/en/industries', '/en/service-area', '/en/service-area/brownsville', '/en/service-area/edinburg',
+  '/en/services', '/en/capabilities', '/en/resources', '/en/insights',
+  // The longest headline over the busiest plates among the articles.
+  '/en/insights/before-you-buy-an-ai-scheduler', '/en/insights/hiring-it-support-in-the-valley', '/en/insights/who-holds-the-keys'];
 const WIDTHS = [390, 1440];
 
 async function worstContrast(page: Page, selector: string): Promise<number> {

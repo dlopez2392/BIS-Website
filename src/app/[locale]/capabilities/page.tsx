@@ -23,7 +23,7 @@ export default async function CapabilitiesPage({ params }: { params: Promise<{ l
 
   return (
     <main>
-      <PageHeader title={t('title')} intro={t('intro')} width="6xl" />
+      <PageHeader art="indMedical" title={t('title')} intro={t('intro')} width="6xl" />
       <div className="mx-auto max-w-6xl px-6 py-14">
       <CapabilityExplorer
         labels={{
@@ -51,10 +51,8 @@ export default async function CapabilitiesPage({ params }: { params: Promise<{ l
       />
       </div>
 
-      <div className="mt-16">
-        <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
       </div>
-      </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }

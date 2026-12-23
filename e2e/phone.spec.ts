@@ -15,16 +15,16 @@ test('header exposes a tap-to-call link in both locales', async ({ page }) => {
 
 test('contact page offers calling alongside the form and the scheduler', async ({ page }) => {
   await page.goto('/en/contact');
-  await expect(page.getByText('Want to talk now?')).toBeVisible();
-  await expect(page.locator('main').locator(`a[href="${TEL}"]`)).toBeVisible();
+  await expect(page.locator('[data-page-header]').getByText('Want to talk now?')).toBeVisible();
+  await expect(page.locator('[data-page-header]').locator(`a[href="${TEL}"]`)).toBeVisible();
   // The three paths coexist: call, write, book.
   await expect(page.getByRole('heading', { name: /Or book a call\./ })).toBeVisible();
 });
 
 test('contact page call block is localized', async ({ page }) => {
   await page.goto('/es/contact');
-  await expect(page.getByText('¿Quiere hablar ahora?')).toBeVisible();
-  await expect(page.locator('main').locator(`a[href="${TEL}"]`)).toBeVisible();
+  await expect(page.locator('[data-page-header]').getByText('¿Quiere hablar ahora?')).toBeVisible();
+  await expect(page.locator('[data-page-header]').locator(`a[href="${TEL}"]`)).toBeVisible();
 });
 
 test('the placeholder number is gone from structured data', async ({ page }) => {
