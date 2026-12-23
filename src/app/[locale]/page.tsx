@@ -3,7 +3,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { FounderPortrait } from '@/components/marketing/FounderPortrait';
 import { InlineBooking } from '@/components/platform/InlineBooking';
-import { SignalRibbon } from '@/components/home/SignalRibbon';
+import { MotionToggle } from '@/components/home/MotionToggle';
+import { RiverBackground } from '@/components/home/RiverBackground';
 import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
 import { ProblemPicker } from '@/components/home/ProblemPicker';
@@ -85,7 +86,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="hm">
-      <SignalRibbon />
+      <RiverBackground />
 
       <section id="hero" data-ask-section="top" className="hm-hero">
         <div className="hm-wrap">
@@ -103,6 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span className="hm-dot" aria-hidden="true" />
               <span>{t('statusLine', { phone })}</span>
             </p>
+            <MotionToggle play={t('motionPlay')} pause={t('motionPause')} />
           </div>
           <FocusPanel
             strings={{

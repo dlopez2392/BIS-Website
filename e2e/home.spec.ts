@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 /**
  * The home page: the headline and its twin, the live call, the annotated
@@ -71,3 +71,33 @@ test('the close lists the three newest insights, each resolving', async ({ page 
   }
 });
 
+
+test.describe('the river behind the page', () => {
+  /** Two looks at the canvas, far enough apart for several frames. */
+  const changes = async (page: Page) => {
+    const look = () => page.locator('canvas.hm-river').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+    const before = await look();
+    await page.waitForTimeout(500);
+    return (await look()) !== before;
+  };
+
+  test('it moves, and the visitor can pause it for good', async ({ page }) => {
+    await page.goto('/en');
+    await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
+    await page.getByRole('button', { name: 'Pause background' }).click();
+    expect(await changes(page)).toBe(false);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play background' })).toBeVisible();
+    expect(await changes(page)).toBe(false);
+  });
+
+  test('it plays by itself even where the device asks for less motion, and pause still holds', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/es');
+    await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
+    await page.getByRole('button', { name: 'Pausar el fondo' }).click();
+    expect(await changes(page)).toBe(false);
+    await page.getByRole('button', { name: 'Animar el fondo' }).click();
+    expect(await changes(page)).toBe(true);
+  });
+});

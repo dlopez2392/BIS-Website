@@ -94,6 +94,8 @@
     "platformBody": "The calls, the leads, the bookings, the Monday morning email — one system we build and keep running, not a licence we resold you. This is what it looks like from the inside.",
     "platformLink": "Look inside the platform",
     "statusLine": "Sofía is answering {phone} right now",
+    "motionPlay": "Play background",
+    "motionPause": "Pause background",
     "call": {
       "label": "A sample after-hours call, answered by Sofía",
       "business": "Resaca Air Conditioning & Heating",
@@ -1897,7 +1899,7 @@
     "practicesHeading": "What we do",
     "practice1": "Keyboard first. Every control can be reached and operated without a mouse, and the focus ring is visible rather than removed for looks.",
     "practice2": "Status is never colour alone. Where this site reports a result — a security finding, a form error — it carries an icon and a word as well as a colour.",
-    "practice3": "Motion respects the system setting. Everything that animates stops for a visitor who has asked their device to reduce motion.",
+    "practice3": "Motion respects the system setting. Animations stop for a visitor who has asked their device to reduce motion. The one exception is the home page background, which plays until you press Pause background; your browser remembers that choice.",
     "practice4": "Both languages, natively. Pages declare their language so a screen reader pronounces them correctly, and Spanish is written rather than translated.",
     "practice5": "Real text, real structure. Headings describe the page rather than style it, images that carry meaning are described, and decoration is hidden from assistive technology instead of read aloud.",
     "problemHeading": "If something does not work for you",
