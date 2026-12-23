@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MotionToggle } from '../MotionToggle';
 import { MOTION_KEY, isMoving, resetMotion } from '@/lib/home/motion';
 
-const show = () => render(<MotionToggle play="Play background" pause="Pause background" />);
+const show = () => render(<MotionToggle play="Play animations" pause="Pause animations" />);
 
 describe('MotionToggle', () => {
   beforeEach(() => { localStorage.clear(); resetMotion(); });
@@ -13,16 +13,16 @@ describe('MotionToggle', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
     show();
     expect(isMoving()).toBe(true);
-    expect(screen.getByRole('button', { name: 'Pause background' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Pause animations' })).toBeTruthy();
   });
 
   it('a press pauses it and is remembered, and another plays it again', () => {
     show();
-    fireEvent.click(screen.getByRole('button', { name: 'Pause background' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause animations' }));
     expect(localStorage.getItem(MOTION_KEY)).toBe('off');
     resetMotion(); // as on the next visit
     expect(isMoving()).toBe(false);
-    fireEvent.click(screen.getByRole('button', { name: 'Play background' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play animations' }));
     resetMotion();
     expect(isMoving()).toBe(true);
   });
@@ -31,7 +31,7 @@ describe('MotionToggle', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
     show();
-    fireEvent.click(screen.getByRole('button', { name: 'Pause background' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause animations' }));
     expect(isMoving()).toBe(false);
   });
 });

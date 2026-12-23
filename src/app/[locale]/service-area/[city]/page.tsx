@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { CallLink } from '@/components/layout/CallLink';
 import { cityPages, getCity, type CitySector } from '@/lib/cities';
 import { Arrow } from '@/components/ui/Arrow';
-import { InlineBooking } from '@/components/platform/InlineBooking';
+import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { artFor } from '@/lib/art';
 
@@ -107,12 +107,6 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        <section className="mt-14">
-          <h2 className="text-2xl font-extrabold text-ink">{t('shared.ctaTitle', { city: entry.name })}</h2>
-          <p className="mt-2 text-ink-muted">{t('shared.ctaBody')}</p>
-          <InlineBooking className="mt-6 max-w-3xl" />
-        </section>
-
         <nav className="mt-16 border-t border-hairline pt-8">
           <h2 className="text-xs font-bold uppercase tracking-widest text-ink-muted">{t('shared.otherCitiesHeading')}</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -132,6 +126,7 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
           </Link>
         </nav>
       </div>
+      <CTASection title={t('shared.ctaTitle', { city: entry.name })} body={t('shared.ctaBody')} />
     </main>
   );
 }

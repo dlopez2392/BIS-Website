@@ -214,6 +214,8 @@ a.hm-twin:hover { color: var(--color-ink); }
   font: inherit; font-size: 14px; font-weight: 600; color: var(--color-ink-muted);
 }
 .hm-motion:hover { color: var(--color-ink); }
+.ground .hm-motion { margin-block: 0; color: var(--ground-muted); }
+.ground .hm-motion:hover { color: var(--ground-text); }
 @media (max-width: 960px) { .hm-hero > .hm-wrap { grid-template-columns: 1fr; } }
 
 /* the live call — an object, so it gets a surface */
@@ -342,9 +344,11 @@ a.hm-twin:hover { color: var(--color-ink); }
 
 /* services as rows, not cards */
 .hm-rows { border-top: 1px solid var(--color-hairline); }
-.hm-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 40px; padding-block: 30px; border-bottom: 1px solid var(--color-hairline); align-items: baseline; }
+.hm-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 40px; padding-block: 30px; border-bottom: 1px solid var(--color-hairline); align-items: start; }
 .hm-row h3 { margin: 0; font-size: clamp(1.45rem, 2.3vw, 1.9rem); letter-spacing: -.025em; line-height: 1.15; font-weight: 700; color: var(--color-ink); }
 .hm-row p { margin: 0; color: var(--color-ink-muted); }
+/* The columns start level with the title beside the glyph, not its top edge. */
+.hm-row > p, .hm-row > .hm-done { padding-top: 5px; }
 /* One mark per pillar, in a small lit tile: the two brand colours as a
    hairline around the surface the cards use. Shared by the home rows, the
    services menu, the problem picker and the free tools. */
@@ -784,9 +788,10 @@ a.hm-twin:hover { color: var(--color-ink); }
    lit object reads on dark, and one set of colours serves both themes. `--u`
    is 1/320 of the stage's width (it is the size container), so a scene is
    one object at any size, as `.phone` is. Every loop is transform and
-   opacity only, stops off screen (`data-paused`, ScenePlayer.tsx), and holds
-   a composed still under reduced motion: the resting transforms below ARE
-   that still, and the animations only move away from them. */
+   opacity only, and stops off screen (`data-paused`, ScenePlayer.tsx). Scenes
+   play for everyone, whatever the device asks (owner's decision, 2026-12-23):
+   what stops them is the visitor's own Pause animations button, which puts
+   `data-motion="off"` on <html> (MotionSwitch.tsx). */
 .scene {
   position: relative; isolation: isolate; overflow: hidden;
   width: 100%; max-width: 28rem; aspect-ratio: 16 / 11;
@@ -798,10 +803,13 @@ a.hm-twin:hover { color: var(--color-ink); }
   container-type: inline-size;
   perspective: calc(100cqw * 2.4);
 }
+/* In a page's dark band the object needs no box of its own: it stands in the
+   band's light, the same in both themes. */
+.ground .scene { border: 0; border-radius: 0; overflow: visible; background: radial-gradient(56% 58% at 50% 50%, rgba(124, 58, 237, 0.32), transparent 72%); }
 .scene-stage, .scene-floor { --u: calc(100cqw / 320); }
 .scene-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
 .scene-stage * { transform-style: preserve-3d; }
-.scene[data-paused] *, .scene[data-paused] *::before, .scene[data-paused] *::after { animation-play-state: paused; }
+:is(.scene[data-paused], .glyph[data-paused], [data-motion="off"] .scene, [data-motion="off"] .glyph) *, :is(.scene[data-paused], .glyph[data-paused], [data-motion="off"] .scene, [data-motion="off"] .glyph) *::before, :is(.scene[data-paused], .glyph[data-paused], [data-motion="off"] .scene, [data-motion="off"] .glyph) *::after { animation-play-state: paused !important; }
 .scene-floor {
   position: absolute; left: -50%; width: 200%; top: 62%; height: 90%;
   transform-origin: top; transform: rotateX(76deg);
@@ -989,15 +997,278 @@ a.hm-twin:hover { color: var(--color-ink); }
 @keyframes sc-spin { to { transform: rotate(360deg); } }
 @keyframes sc-pulse { 0%, 100% { opacity: 0.65; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.05); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .scene *, .scene *::before, .scene *::after { animation: none !important; }
-  /* The still: two documents through the gate and done, the page whole and
-     ready to call. */
-  .sc-ai-doc:nth-child(n + 6) { border-color: rgb(34 211 238); background: rgba(34, 211, 238, 0.14); }
-  .sc-ai-doc:nth-child(n + 6) .sc-ai-check { opacity: 1; }
-  .sc-ai-doc:nth-child(5) { opacity: 0; }
-  .sc-web-button { opacity: 1; box-shadow: 0 0 calc(16 * var(--u)) rgba(34, 211, 238, 0.85); }
+/* AI: a voice comes in; what was said goes out as written lines. */
+.sc-as { transform: rotateX(-8deg) rotateY(-20deg); }
+.sc-as-orb {
+  width: calc(92 * var(--u)); height: calc(92 * var(--u));
+  margin: calc(-46 * var(--u)) 0 0 calc(-46 * var(--u)); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: calc(4 * var(--u));
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5), transparent 34%),
+    radial-gradient(circle at 60% 72%, rgba(34, 211, 238, 0.85), transparent 62%),
+    rgb(109 40 217);
+  box-shadow: 0 0 calc(34 * var(--u)) rgba(124, 58, 237, 0.75), inset 0 0 calc(16 * var(--u)) rgba(255, 255, 255, 0.25);
+  transform: translateX(calc(-74 * var(--u)));
 }
+.sc-as-bar {
+  width: calc(4.5 * var(--u)); height: calc(var(--h) * var(--u)); border-radius: 999px; background: #ffffff;
+  animation: sc-as-speak 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.37s);
+}
+.sc-as-ring {
+  width: calc(96 * var(--u)); height: calc(96 * var(--u));
+  margin: calc(-48 * var(--u)) 0 0 calc(-48 * var(--u)); border-radius: 50%;
+  border: calc(1.5 * var(--u)) solid rgba(34, 211, 238, 0.8);
+  transform: translateX(calc(-74 * var(--u))); opacity: 0;
+  animation: sc-as-ring 3.6s linear infinite; animation-delay: calc(var(--i) * -1.2s);
+}
+.sc-as-card {
+  --at: translate3d(calc((62 + var(--i) * 8) * var(--u)), calc((var(--i) - 1) * 52 * var(--u)), calc(var(--i) * 16 * var(--u)));
+  width: calc(132 * var(--u)); height: calc(42 * var(--u));
+  margin: calc(-21 * var(--u)) 0 0 calc(-66 * var(--u)); padding: 0 calc(10 * var(--u));
+  display: flex; align-items: center; gap: calc(9 * var(--u));
+  border-radius: calc(9 * var(--u)); border: calc(1.2 * var(--u)) solid rgba(167, 139, 250, 0.6);
+  background: rgba(38, 30, 84, 0.92);
+  transform: var(--at);
+  animation: sc-as-card 7s ease-in-out infinite both; animation-delay: calc(var(--i) * 1s - 7s);
+}
+.sc-as-dot { flex: none; width: calc(16 * var(--u)); height: calc(16 * var(--u)); border-radius: 50%; background: linear-gradient(135deg, rgb(167 139 250), rgb(34 211 238)); }
+.sc-as-lines { flex: 1; display: grid; gap: calc(6 * var(--u)); }
+.sc-as-lines i, .sc-ch i { display: block; height: calc(4.5 * var(--u)); border-radius: 999px; background: rgba(243, 240, 255, 0.8); }
+.sc-as-lines i {
+  transform-origin: 0 50%; animation: sc-as-write 7s ease-in-out infinite both; animation-delay: calc(var(--i) * 1s - 7s);
+}
+.sc-as-lines .sc-as-short { width: 62%; background: rgba(185, 178, 214, 0.6); }
+.sc-as-check, .sc-it-ok {
+  flex: none; display: grid; place-items: center; width: calc(15 * var(--u)); height: calc(15 * var(--u)); border-radius: 50%;
+  background: rgb(34 211 238); box-shadow: 0 0 calc(10 * var(--u)) rgba(34, 211, 238, 0.7);
+}
+.sc-as-check { animation: sc-as-tick 7s ease-in-out infinite both; animation-delay: calc(var(--i) * 1s - 7s); }
+.sc-as-check svg, .sc-it-ok svg, .sc-cal-pick svg, .sc-ch svg { width: 70%; height: 70%; fill: none; stroke: #0b0a18; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes sc-as-speak { from { transform: scaleY(0.25); } to { transform: scaleY(1.15); } }
+@keyframes sc-as-ring {
+  from { transform: translateX(calc(-74 * var(--u))) scale(0.95); opacity: 0.85; }
+  to { transform: translateX(calc(-74 * var(--u))) scale(2.1); opacity: 0; }
+}
+@keyframes sc-as-card {
+  0% { transform: translate3d(calc(-40 * var(--u)), 0, calc(-20 * var(--u))) scale(0.2); opacity: 0; }
+  14%, 82% { transform: var(--at); opacity: 1; }
+  94%, 100% { transform: var(--at) translateX(calc(26 * var(--u))); opacity: 0; }
+}
+@keyframes sc-as-write { 0%, 14% { transform: scaleX(0); } 36%, 100% { transform: scaleX(1); } }
+@keyframes sc-as-tick { 0%, 38% { transform: scale(0); } 46%, 100% { transform: scale(1); } }
+
+/* IT: a rack feeds three screens, and each one checks in. */
+.sc-it { transform: translate(calc(-4 * var(--u)), calc(18 * var(--u))) rotateX(62deg) rotateZ(-34deg); }
+.sc-it-floor {
+  width: calc(250 * var(--u)); height: calc(190 * var(--u));
+  margin: calc(-95 * var(--u)) 0 0 calc(-125 * var(--u)); border-radius: calc(14 * var(--u));
+  border: calc(1 * var(--u)) solid rgba(167, 139, 250, 0.4); background: rgba(42, 28, 104, 0.45);
+}
+.sc-it-rack { transform: translate(calc(-78 * var(--u)), calc(-34 * var(--u))); }
+.sc-it-rack .bx-top { background: linear-gradient(135deg, rgb(139 92 246), rgb(76 29 149)); }
+.sc-it-rack .bx-n, .sc-it-rack .bx-w { background: #1e1548; }
+.sc-it-rack .bx-s, .sc-it-rack .bx-e {
+  display: flex; box-sizing: border-box; padding: calc(6 * var(--u)); gap: calc(5 * var(--u));
+  background: #1e1548; border: calc(1 * var(--u)) solid rgba(167, 139, 250, 0.5);
+}
+.sc-it-rack .bx-s { flex-direction: column; }
+.sc-it-rack .bx-e { background: #171038; }
+.sc-it-rack b { position: relative; flex: 1; border-radius: calc(2 * var(--u)); background: rgba(167, 139, 250, 0.22); }
+.sc-it-rack b::after {
+  content: ""; position: absolute; left: calc(4 * var(--u)); top: calc(4 * var(--u)); width: calc(4.5 * var(--u)); height: calc(4.5 * var(--u));
+  border-radius: 50%; background: rgb(34 211 238); box-shadow: 0 0 calc(6 * var(--u)) rgb(34 211 238);
+  animation: sc-it-blink 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.43s);
+}
+.sc-it-wire {
+  width: calc(var(--len) * var(--u)); height: calc(3 * var(--u)); margin: calc(-1.5 * var(--u)) 0 0 0; border-radius: 999px;
+  transform-origin: 0 50%; transform: translate(calc(-78 * var(--u)), calc(-34 * var(--u))) rotate(var(--turn));
+  background: rgba(34, 211, 238, 0.35); overflow: hidden;
+}
+.sc-it-wire:nth-of-type(2) { --len: 150; --turn: -9deg; }
+.sc-it-wire:nth-of-type(3) { --len: 184; --turn: 30deg; }
+.sc-it-wire:nth-of-type(4) { --len: 114; --turn: 63deg; }
+.sc-it-wire i {
+  position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #ffffff, rgb(34 211 238), transparent) 0 0 / 40% 100% no-repeat;
+  animation: sc-it-flow 2.7s linear infinite; animation-delay: calc(var(--i) * -0.9s);
+}
+/* Undoes the stage's own turn, less a few degrees, so a screen faces the reader. */
+.sc-it-seat { width: 0; height: 0; transform: translate(var(--x), var(--y)) rotateX(-90deg) rotateY(-22deg); }
+.sc-it-seat:nth-of-type(2) { --x: calc(70 * var(--u)); --y: calc(-58 * var(--u)); }
+.sc-it-seat:nth-of-type(3) { --x: calc(82 * var(--u)); --y: calc(58 * var(--u)); }
+.sc-it-seat:nth-of-type(4) { --x: calc(-26 * var(--u)); --y: calc(68 * var(--u)); }
+.sc-it-screen {
+  position: absolute; left: calc(-36 * var(--u)); bottom: calc(14 * var(--u)); box-sizing: border-box;
+  width: calc(72 * var(--u)); height: calc(48 * var(--u)); padding: calc(10 * var(--u)) calc(9 * var(--u));
+  display: flex; flex-direction: column; gap: calc(6 * var(--u)); border-radius: calc(6 * var(--u));
+  border: calc(2 * var(--u)) solid rgb(167 139 250); background: linear-gradient(150deg, #33227a, #15102f);
+  box-shadow: 0 0 calc(18 * var(--u)) rgba(124, 58, 237, 0.55);
+}
+.sc-it-line { width: 74%; height: calc(4.5 * var(--u)); border-radius: 999px; background: rgba(243, 240, 255, 0.7); }
+.sc-it-line-short { width: 44%; background: rgba(185, 178, 214, 0.55); }
+.sc-it-ok {
+  position: absolute; right: calc(6 * var(--u)); bottom: calc(6 * var(--u));
+  animation: sc-it-ok 5.4s ease-in-out infinite; animation-delay: calc(var(--i) * 1.1s - 5.4s);
+}
+.sc-it-stand { position: absolute; left: calc(-4 * var(--u)); bottom: 0; width: calc(8 * var(--u)); height: calc(15 * var(--u)); background: rgb(109 40 217); }
+@keyframes sc-it-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes sc-it-flow { from { transform: translateX(-45%); } to { transform: translateX(105%); } }
+@keyframes sc-it-ok { 0%, 12% { transform: scale(0); } 22% { transform: scale(1.25); } 28%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
+
+/* Contact: one open day on the month lights up and is taken. */
+.sc-cal { transform: rotateX(-10deg) rotateY(-24deg); }
+.sc-cal-page {
+  width: calc(190 * var(--u)); height: calc(156 * var(--u));
+  margin: calc(-78 * var(--u)) 0 0 calc(-95 * var(--u)); animation: sc-cal-sway 9s ease-in-out infinite alternate;
+}
+.sc-cal-page::before, .sc-cal-back, .sc-cal-page::after { content: ""; position: absolute; inset: 0; border-radius: calc(12 * var(--u)); }
+.sc-cal-page::before { background: #15102f; border: calc(1 * var(--u)) solid rgba(167, 139, 250, 0.35); transform: translateZ(calc(-16 * var(--u))) translate(calc(5 * var(--u)), calc(6 * var(--u))); }
+.sc-cal-page::after { background: rgba(43, 29, 99, 0.96); border: calc(1.2 * var(--u)) solid rgba(167, 139, 250, 0.7); box-shadow: 0 0 calc(34 * var(--u)) rgba(124, 58, 237, 0.5); }
+.sc-cal-back { background: #1e1548; border: calc(1 * var(--u)) solid rgba(167, 139, 250, 0.45); transform: translateZ(calc(-8 * var(--u))) translate(calc(2.5 * var(--u)), calc(3 * var(--u))); }
+.sc-cal-head {
+  position: absolute; inset: 0 0 auto; height: calc(30 * var(--u)); border-radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 0;
+  background: linear-gradient(100deg, rgb(124 58 237), rgb(34 211 238)); transform: translateZ(calc(2 * var(--u)));
+}
+.sc-cal-head i { position: absolute; top: calc(-7 * var(--u)); left: calc(36 * var(--u)); width: calc(6 * var(--u)); height: calc(18 * var(--u)); border-radius: 999px; background: #ffffff; }
+.sc-cal-head i + i { left: auto; right: calc(36 * var(--u)); }
+.sc-cal-days {
+  position: absolute; inset: calc(41 * var(--u)) calc(13 * var(--u)) calc(13 * var(--u)); transform: translateZ(calc(3 * var(--u)));
+  display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(4, 1fr); gap: calc(5 * var(--u));
+}
+.sc-cal-days span { border-radius: calc(4 * var(--u)); background: rgba(243, 240, 255, 0.2); }
+.sc-cal-days .sc-cal-taken { background: rgba(167, 139, 250, 0.6); }
+.sc-cal-days .sc-cal-pick {
+  display: grid; place-items: center; background: rgb(34 211 238); box-shadow: 0 0 calc(18 * var(--u)) rgba(34, 211, 238, 0.85);
+  animation: sc-cal-pick 5s ease-in-out infinite;
+}
+.sc-cal-ripple {
+  /* Centred on the picked day: column 4, row 3 of the grid above. */
+  position: absolute; left: 50%; top: calc(104.5 * var(--u)); width: calc(34 * var(--u)); height: calc(34 * var(--u));
+  margin: calc(-17 * var(--u)) 0 0 calc(-17 * var(--u)); border-radius: 50%; border: calc(2 * var(--u)) solid rgb(34 211 238);
+  opacity: 0; transform: translateZ(calc(8 * var(--u))); animation: sc-cal-ripple 5s ease-out infinite;
+}
+@keyframes sc-cal-sway { from { transform: rotateY(-7deg) rotateX(3deg); } to { transform: rotateY(11deg) rotateX(-3deg); } }
+@keyframes sc-cal-pick {
+  0%, 8% { transform: translateZ(0) scale(0.55); }
+  24% { transform: translateZ(calc(22 * var(--u))) scale(1.5); }
+  34%, 88% { transform: translateZ(calc(14 * var(--u))) scale(1.25); }
+  100% { transform: translateZ(0) scale(0.55); }
+}
+@keyframes sc-cal-ripple {
+  0%, 18% { opacity: 0; transform: translateZ(calc(8 * var(--u))) scale(0.6); }
+  24% { opacity: 1; }
+  52%, 100% { opacity: 0; transform: translateZ(calc(8 * var(--u))) scale(3.2); }
+}
+
+/* How We Work: four steps light in order as a marker climbs them. */
+.sc-st { transform: translate(calc(0 * var(--u)), calc(44 * var(--u))) rotateX(64deg) rotateZ(-30deg); }
+.sc-st-block { transform: translateX(calc((var(--i) - 1.5) * 54 * var(--u))); }
+.sc-st-block .bx-top { background: rgb(109 40 217); overflow: hidden; }
+.sc-st-block .bx-top b { position: absolute; inset: 0; background: linear-gradient(135deg, #ffffff, rgb(34 211 238) 45%); animation: sc-st-lit 6s linear infinite; animation-delay: calc(var(--i) * 1.2s - 6s); }
+.sc-st-block .bx-n, .sc-st-block .bx-s { background: linear-gradient(rgb(76 29 149), rgb(124 58 237)); }
+.sc-st-block .bx-e, .sc-st-block .bx-w { background: linear-gradient(90deg, #1e1548, rgb(76 29 149)); }
+.sc-st-ball {
+  /* Stood up off the floor plane, so it is a ball and not a disc on it. */
+  --stand: rotateZ(30deg) rotateX(-64deg);
+  width: calc(26 * var(--u)); height: calc(26 * var(--u)); margin: calc(-13 * var(--u)) 0 0 calc(-13 * var(--u)); border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffffff, rgb(34 211 238) 48%, rgb(14 116 144));
+  box-shadow: 0 0 calc(18 * var(--u)) rgba(34, 211, 238, 0.8);
+  animation: sc-st-climb 6s ease-in-out infinite;
+}
+@keyframes sc-st-lit { 0%, 3% { opacity: 0; } 7% { opacity: 1; } 24% { opacity: 0.35; } 70% { opacity: 0.2; } 90%, 100% { opacity: 0; } }
+@keyframes sc-st-climb {
+  0% { transform: translate3d(calc(-81 * var(--u)), 0, calc(90 * var(--u))) var(--stand) scale(0.01); }
+  4%, 16% { transform: translate3d(calc(-81 * var(--u)), 0, calc(38 * var(--u))) var(--stand) scale(1); }
+  20% { transform: translate3d(calc(-54 * var(--u)), 0, calc(92 * var(--u))) var(--stand); }
+  24%, 36% { transform: translate3d(calc(-27 * var(--u)), 0, calc(62 * var(--u))) var(--stand); }
+  40% { transform: translate3d(0, 0, calc(116 * var(--u))) var(--stand); }
+  44%, 56% { transform: translate3d(calc(27 * var(--u)), 0, calc(86 * var(--u))) var(--stand); }
+  60% { transform: translate3d(calc(54 * var(--u)), 0, calc(140 * var(--u))) var(--stand); }
+  64%, 92% { transform: translate3d(calc(81 * var(--u)), 0, calc(110 * var(--u))) var(--stand) scale(1); }
+  100% { transform: translate3d(calc(81 * var(--u)), 0, calc(150 * var(--u))) var(--stand) scale(0.01); }
+}
+
+/* First Hour Back: an hour is swept back off the dial. */
+.sc-ck { transform: rotateX(-12deg) rotateY(-26deg); }
+.sc-ck-dial {
+  width: calc(164 * var(--u)); height: calc(164 * var(--u)); margin: calc(-82 * var(--u)) 0 0 calc(-82 * var(--u));
+  animation: sc-cal-sway 10s ease-in-out infinite alternate;
+}
+.sc-ck-dial > * { position: absolute; }
+.sc-ck-depth { inset: 0; border-radius: 50%; background: #2b1d63; border: calc(1 * var(--u)) solid rgba(167, 139, 250, 0.45); transform: translateZ(calc((var(--i) - 6) * 3 * var(--u))); }
+.sc-ck-face {
+  inset: 0; border-radius: 50%; border: calc(5 * var(--u)) solid rgb(139 92 246);
+  background: radial-gradient(circle at 40% 30%, #33227a, #15102f 75%); box-shadow: 0 0 calc(36 * var(--u)) rgba(124, 58, 237, 0.6);
+}
+.sc-ck-hour {
+  inset: calc(12 * var(--u)); border-radius: 50%; transform: translateZ(calc(1 * var(--u)));
+  background: conic-gradient(rgba(34, 211, 238, 0.95) 0 30deg, transparent 30deg);
+  animation: sc-ck-hour 6s ease-in-out infinite;
+}
+.sc-ck-tick { left: 50%; top: 50%; width: calc(3 * var(--u)); height: calc(9 * var(--u)); margin: calc(-4.5 * var(--u)) 0 0 calc(-1.5 * var(--u)); border-radius: 999px; background: rgba(243, 240, 255, 0.8); transform: translateZ(calc(2 * var(--u))) rotate(calc(var(--i) * 30deg)) translateY(calc(-65 * var(--u))); }
+.sc-ck-hand { left: 50%; bottom: 50%; border-radius: 999px; background: #ffffff; transform-origin: 50% 100%; }
+.sc-ck-hand-h { width: calc(6 * var(--u)); height: calc(36 * var(--u)); margin-left: calc(-3 * var(--u)); transform: translateZ(calc(5 * var(--u))) rotate(30deg); animation: sc-ck-back-h 6s ease-in-out infinite; }
+.sc-ck-hand-m { width: calc(4 * var(--u)); height: calc(56 * var(--u)); margin-left: calc(-2 * var(--u)); background: rgb(34 211 238); transform: translateZ(calc(8 * var(--u))); animation: sc-ck-back-m 6s ease-in-out infinite; }
+.sc-ck-pin { left: 50%; top: 50%; width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin: calc(-6 * var(--u)) 0 0 calc(-6 * var(--u)); border-radius: 50%; background: #ffffff; transform: translateZ(calc(10 * var(--u))); }
+@keyframes sc-ck-back-m { 0%, 14% { transform: translateZ(calc(8 * var(--u))) rotate(0deg); } 68%, 100% { transform: translateZ(calc(8 * var(--u))) rotate(-360deg); } }
+@keyframes sc-ck-back-h { 0%, 14% { transform: translateZ(calc(5 * var(--u))) rotate(30deg); } 68%, 90% { transform: translateZ(calc(5 * var(--u))) rotate(0deg); } 100% { transform: translateZ(calc(5 * var(--u))) rotate(30deg); } }
+@keyframes sc-ck-hour { 0%, 40% { opacity: 0.25; } 68%, 88% { opacity: 1; } 100% { opacity: 0.25; } }
+
+/* FAQ: a question, and its answer. */
+.sc-ch { transform: rotateX(-10deg) rotateY(-24deg); }
+.sc-ch-q, .sc-ch-a {
+  box-sizing: border-box; display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(14 * var(--u));
+  border-radius: calc(16 * var(--u)); border: calc(1.3 * var(--u)) solid rgba(167, 139, 250, 0.7);
+}
+.sc-ch-q {
+  --at: translate3d(calc(-34 * var(--u)), calc(-40 * var(--u)), 0);
+  width: calc(172 * var(--u)); height: calc(62 * var(--u)); margin: calc(-31 * var(--u)) 0 0 calc(-86 * var(--u));
+  border-bottom-left-radius: calc(3 * var(--u)); background: rgba(43, 29, 99, 0.95); box-shadow: 0 0 calc(24 * var(--u)) rgba(124, 58, 237, 0.45);
+  animation: sc-ch-in 7s ease-in-out infinite both; animation-delay: -6.6s;
+}
+.sc-ch-a {
+  --at: translate3d(calc(30 * var(--u)), calc(38 * var(--u)), calc(30 * var(--u)));
+  width: calc(188 * var(--u)); height: calc(76 * var(--u)); margin: calc(-38 * var(--u)) 0 0 calc(-94 * var(--u));
+  border-color: rgb(34 211 238); border-bottom-right-radius: calc(3 * var(--u));
+  background: linear-gradient(120deg, rgb(91 33 182), rgb(14 90 124)); box-shadow: 0 0 calc(28 * var(--u)) rgba(34, 211, 238, 0.4);
+  animation: sc-ch-in 7s ease-in-out infinite both; animation-delay: -5.4s;
+}
+.sc-ch span { flex: 1; display: grid; gap: calc(8 * var(--u)); }
+.sc-ch .sc-ch-short { width: 58%; }
+.sc-ch b {
+  flex: none; display: grid; place-items: center; width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%;
+  background: rgb(139 92 246); color: #ffffff; font-size: calc(20 * var(--u)); line-height: 1;
+}
+.sc-ch-a b { background: rgb(34 211 238); }
+@keyframes sc-ch-in {
+  0% { transform: var(--at) translateY(calc(30 * var(--u))) scale(0.5); opacity: 0; }
+  12%, 80% { transform: var(--at); opacity: 1; }
+  92%, 100% { transform: var(--at) translateY(calc(-16 * var(--u))); opacity: 0; }
+}
+
+/* --- Pillar glyphs (PillarGlyph.tsx): the pillar's mark, big enough to move -
+   One idea each, on the tile the small marks use. Paused with the scenes. */
+.glyph { width: 60px; height: 60px; border-radius: 17px; }
+.glyph svg { width: 36px; height: 36px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.glyph svg * { transform-box: fill-box; transform-origin: center; }
+.glyph .gl-fill { fill: currentColor; stroke: none; }
+.glyph .gl-lit { stroke: var(--color-accent); }
+.glyph .gl-lit-fill { fill: var(--color-accent); stroke: none; }
+.gl-star { animation: gl-star 3.6s ease-in-out infinite; }
+.gl-twinkle { animation: gl-twinkle 1.8s ease-in-out infinite; }
+.gl-twinkle-b { animation-delay: -0.9s; }
+.gl-ride { animation: gl-ride 3.2s ease-in-out infinite; }
+.gl-node { animation: gl-node 3.2s ease-in-out infinite; }
+.gl-node-b { animation-delay: -1.6s; }
+.gl-beat { stroke-dasharray: 24 76; animation: gl-beat 2.6s linear infinite; }
+.gl-shield { animation: gl-shield 3.6s ease-in-out infinite; }
+.gl-draw { stroke-dasharray: 100; animation: gl-draw 3.6s ease-in-out infinite; }
+@keyframes gl-star { 0%, 100% { transform: rotate(0) scale(0.9); } 50% { transform: rotate(45deg) scale(1.08); } }
+@keyframes gl-twinkle { 0%, 100% { transform: scale(0.3); opacity: 0.4; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes gl-ride { 0%, 8% { transform: translate(0, 0); } 42% { transform: translate(0, 18px); } 80%, 92% { transform: translate(18px, 18px); } 100% { transform: translate(18px, 18px) scale(0); } }
+@keyframes gl-node { 0%, 60%, 100% { transform: scale(1); } 80% { transform: scale(1.18); } }
+@keyframes gl-beat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes gl-shield { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.05); } }
+@keyframes gl-draw { 0%, 10% { stroke-dashoffset: 100; } 45%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
 
 /* --- Industry scenes (IndustryScene.tsx): the same kit, one object per trade -
    `.scene-band` is a card's 16:9 header: edge to edge, the card clips it. A

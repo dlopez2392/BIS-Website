@@ -12,6 +12,7 @@ import {
   type IndustryWorkflow, type IndustryQuestion, type IndustryArtifact as Artifact,
 } from '@/lib/industries';
 import { IndustryArtifact } from '@/components/marketing/IndustryArtifact';
+import { MotionControl } from '@/components/home/MotionControl';
 import { IndustryScene } from '@/components/marketing/IndustryScene';
 import { cityPages } from '@/lib/cities';
 import { PlatformProof } from '@/components/marketing/PlatformProof';
@@ -101,7 +102,10 @@ export default async function IndustryPage(
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink">{t(`pages.${industry}.heading`)}</h1>
           <p className="mt-4 text-lg text-ink-muted">{t(`pages.${industry}.intro`)}</p>
         </div>
-        <IndustryScene kind={entry.id} band={false} />
+        <div>
+          <IndustryScene kind={entry.id} band={false} />
+          <div className="mt-3"><MotionControl /></div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 pt-14">
@@ -193,7 +197,7 @@ export default async function IndustryPage(
         </ul>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 pt-14">
+      <section className="mx-auto max-w-4xl px-6 pt-14 pb-20">
         <h2 className="text-xs font-bold uppercase tracking-widest text-accent">{t('shared.citiesHeading')}</h2>
         <p className="mt-3 text-ink-muted">{t('shared.citiesBody')}</p>
         <ul className="mt-4 flex flex-wrap gap-3">

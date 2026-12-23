@@ -1,30 +1,66 @@
+import type { CSSProperties, ReactNode } from 'react';
 import { ScenePlayer } from './ScenePlayer';
 
-export type SceneKind = 'ai' | 'infra' | 'web';
+export type SceneKind = 'assistant' | 'ai' | 'it' | 'infra' | 'web' | 'calendar' | 'steps' | 'clock' | 'chat';
 
 /**
- * A short looping 3D scene for one service on /services, drawn in CSS (see
- * globals.css "Service scenes"), in place of the Señal plate the section used
- * to carry. The plates were mood; these say what the service does:
+ * A short looping 3D scene for one idea, drawn in CSS (see globals.css
+ * "Service scenes"). The four pillars on /services each have one, so do
+ * websites, and so do the plain pages that used to be type on a dark ground:
  *
- * - ai:    paperwork rides a line through a spinning gate and comes out done.
- * - infra: a solid shield turns while a scan ring sweeps it and the devices
- *          it protects orbit beneath.
- * - web:   a site's layers lift apart and settle back into one page, and its
- *          call button lights once the page is whole.
+ * - assistant: a voice comes in, and what was said goes out as written lines.
+ *              AI Solutions.
+ * - ai:        paperwork rides a line through a spinning gate and comes out
+ *              done. Automation (the name predates the four pillars).
+ * - it:        a rack feeds three screens, and each one checks in. IT services.
+ * - infra:     a solid shield turns while a scan ring sweeps it and the
+ *              devices it protects orbit beneath. Cybersecurity.
+ * - web:       a site's layers lift apart and settle back into one page.
+ * - calendar:  one open day on a month lights up and is taken. Contact.
+ * - steps:     four steps light in order as a marker climbs them. How We Work.
+ * - clock:     an hour is swept back off the dial. First Hour Back.
+ * - chat:      a question, and its answer. FAQ.
  *
  * Built from the page's own violet and cyan rather than rendered as video, so
- * there is nothing to download, nothing to re-render when the accent moves,
- * and it is sharp at any size. Decorative: what the section says, it says in
- * text, so the scene is hidden from assistive technology. It holds a still,
- * composed pose under `prefers-reduced-motion`, and stops while off screen.
+ * there is nothing to download and it is sharp at any size. Decorative: what
+ * the section says, it says in text, so a scene is hidden from assistive
+ * technology. It plays for everyone until the visitor presses Pause
+ * animations (lib/home/motion.ts), and stops while off screen. A page that
+ * carries one must carry the button: use `MotionControl`.
  */
-export function ServiceScene({ kind }: { kind: SceneKind }) {
+export function ServiceScene({ kind, band = false }: { kind: SceneKind; band?: boolean }) {
+  const Scene = SCENES[kind];
   return (
-    <ScenePlayer kind={kind}>
+    <ScenePlayer kind={kind} band={band}>
       <div className="scene-floor" />
-      {kind === 'ai' ? <AiScene /> : kind === 'infra' ? <InfraScene /> : <WebScene />}
+      <Scene />
     </ScenePlayer>
+  );
+}
+
+const v = (vars: Record<string, string | number>) => vars as CSSProperties;
+
+function Check() {
+  return <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+}
+
+function AssistantScene() {
+  return (
+    <div className="scene-stage sc-as">
+      {[0, 1, 2].map((i) => <span key={i} className="sc-as-ring" style={v({ '--i': i })} />)}
+      <div className="sc-as-orb">
+        {[10, 22, 34, 44, 30, 20, 12].map((h, i) => (
+          <span key={i} className="sc-as-bar" style={v({ '--i': i, '--h': h })} />
+        ))}
+      </div>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="sc-as-card" style={v({ '--i': i })}>
+          <span className="sc-as-dot" />
+          <span className="sc-as-lines"><i /><i className="sc-as-short" /></span>
+          <span className="sc-as-check"><Check /></span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -111,3 +147,96 @@ function WebScene() {
     </div>
   );
 }
+
+/** A rack on the floor and three screens it looks after. */
+function ItScene() {
+  return (
+    <div className="scene-stage sc-it">
+      <span className="sc-it-floor" />
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="sc-it-wire" style={v({ '--i': i })}><i /></span>
+      ))}
+      <div className="in-box sc-it-rack" style={v({ '--w': 46, '--d': 46, '--h': 104 })}>
+        <i className="bx-top" /><i className="bx-n" /><i className="bx-w" />
+        <i className="bx-s">{[0, 1, 2, 3, 4].map((r) => <b key={r} style={v({ '--i': r })} />)}</i>
+        <i className="bx-e">{[0, 1, 2, 3, 4].map((r) => <b key={r} style={v({ '--i': r + 2 })} />)}</i>
+      </div>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="sc-it-seat" style={v({ '--i': i })}>
+          <div className="sc-it-screen">
+            <span className="sc-it-line" /><span className="sc-it-line sc-it-line-short" />
+            <span className="sc-it-ok"><Check /></span>
+          </div>
+          <span className="sc-it-stand" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const DAYS = Array.from({ length: 28 }, (_, i) => i);
+/** Days already spoken for: the open one has to look open. */
+const TAKEN = new Set([1, 4, 5, 9, 10, 13, 15, 19, 20, 22, 27]);
+const PICK = 17;
+
+function CalendarScene() {
+  return (
+    <div className="scene-stage sc-cal">
+      <div className="sc-cal-page">
+        <span className="sc-cal-back" />
+        <span className="sc-cal-head"><i /><i /></span>
+        <div className="sc-cal-days">
+          {DAYS.map((d) => (
+            <span key={d} className={d === PICK ? 'sc-cal-pick' : TAKEN.has(d) ? 'sc-cal-taken' : undefined}>
+              {d === PICK && <Check />}
+            </span>
+          ))}
+        </div>
+        <span className="sc-cal-ripple" />
+      </div>
+    </div>
+  );
+}
+
+function StepsScene() {
+  return (
+    <div className="scene-stage sc-st">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="in-box sc-st-block" style={v({ '--w': 50, '--d': 62, '--h': 24 + i * 24, '--i': i })}>
+          <i className="bx-top"><b /></i><i className="bx-n" /><i className="bx-s" /><i className="bx-e" /><i className="bx-w" />
+        </div>
+      ))}
+      <span className="sc-st-ball" />
+    </div>
+  );
+}
+
+function ClockScene() {
+  return (
+    <div className="scene-stage sc-ck">
+      <div className="sc-ck-dial">
+        {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="sc-ck-depth" style={v({ '--i': i })} />)}
+        <span className="sc-ck-face" />
+        <span className="sc-ck-hour" />
+        {Array.from({ length: 12 }, (_, i) => <span key={i} className="sc-ck-tick" style={v({ '--i': i })} />)}
+        <span className="sc-ck-hand sc-ck-hand-h" />
+        <span className="sc-ck-hand sc-ck-hand-m" />
+        <span className="sc-ck-pin" />
+      </div>
+    </div>
+  );
+}
+
+function ChatScene() {
+  return (
+    <div className="scene-stage sc-ch">
+      <div className="sc-ch-q"><b>?</b><span><i /><i className="sc-ch-short" /></span></div>
+      <div className="sc-ch-a"><span><i /><i /><i className="sc-ch-short" /></span><b><Check /></b></div>
+    </div>
+  );
+}
+
+const SCENES: Record<SceneKind, () => ReactNode> = {
+  assistant: AssistantScene, ai: AiScene, it: ItScene, infra: InfraScene, web: WebScene,
+  calendar: CalendarScene, steps: StepsScene, clock: ClockScene, chat: ChatScene,
+};

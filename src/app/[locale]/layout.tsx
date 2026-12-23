@@ -8,6 +8,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { routing } from '@/i18n/routing';
 import { clientMessages } from '@/i18n/client-namespaces';
 import { hankenGrotesk, instrumentSerif } from '@/lib/fonts';
+import { MotionSwitch } from '@/components/home/MotionSwitch';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -107,6 +108,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
+        <MotionSwitch />
         <ThemeProvider>
           {/* Only the namespaces a client component actually reads. Bare
               <NextIntlClientProvider> inherits the WHOLE catalogue into every

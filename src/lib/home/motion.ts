@@ -1,11 +1,14 @@
 /**
- * Whether the home page's background is moving.
+ * Whether the site's moving artwork is moving: the river behind the home page,
+ * the scenes (ServiceScene, IndustryScene) and the pillar glyphs.
  *
  * It plays by itself for everyone, including a visitor whose device asks for
  * less motion (owner's decision, 2026-12-23). What stops it is the pause
- * button in the hero, and that choice is kept in this browser, so nobody has
- * to press it twice. The accessibility statement says exactly this
- * (`accessibility.practice3`): change one and the other has to follow.
+ * button on every page that has any (`MotionControl`), and that choice is kept
+ * in this browser, so nobody has to press it twice. The accessibility
+ * statement says exactly this (`accessibility.practice3`): change one and the
+ * other has to follow. The key keeps its first name, so a visitor who paused
+ * the river before the scenes joined it stays paused.
  */
 export const MOTION_KEY = 'bis-background-motion';
 

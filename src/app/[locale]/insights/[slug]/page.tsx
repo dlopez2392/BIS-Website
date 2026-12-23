@@ -5,6 +5,9 @@ import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { articleSchema, breadcrumbSchema } from '@/lib/seo/schema';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { CTASection } from '@/components/ui/CTASection';
+import { INSIGHT_ART } from '@/lib/insights/art';
 import { getPost, allSlugs, formatDate } from '@/lib/insights';
 
 export function generateStaticParams() {
@@ -33,7 +36,7 @@ export default async function InsightPostPage(
   const tNav = await getTranslations({ locale, namespace: 'nav' });
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20">
+    <main>
       <JsonLd
         data={articleSchema({
           locale,
@@ -54,15 +57,20 @@ export default async function InsightPostPage(
           ],
         })}
       />
-      <Link href="/insights" className="inline-block py-1.5 text-sm text-link hover:underline">{t('backToInsights')}</Link>
-      <p className="mt-8 text-xs font-bold uppercase tracking-widest text-accent">{t(`categories.${meta.category}`)}</p>
-      <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink">{meta.title}</h1>
-      <p className="mt-3 text-sm text-ink-muted">
-        {formatDate(loc, meta.date)} · {t('minRead', { minutes: meta.readingMinutes })}
-      </p>
-      <article className="mt-8">
-        <Content />
-      </article>
+      <PageHeader
+        art={INSIGHT_ART[slug]}
+        kicker={t(`categories.${meta.category}`)}
+        title={meta.title}
+        meta={`${formatDate(loc, meta.date)} · ${t('minRead', { minutes: meta.readingMinutes })}`}
+        width="5xl"
+      />
+      <div className="mx-auto max-w-5xl px-6 pt-8 pb-20">
+        <Link href="/insights" className="inline-block py-1.5 text-sm text-link hover:underline">{t('backToInsights')}</Link>
+        <article className="mt-6 max-w-3xl">
+          <Content />
+        </article>
+      </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }

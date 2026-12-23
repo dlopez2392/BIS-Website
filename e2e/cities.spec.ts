@@ -56,7 +56,8 @@ test('city pages cross-link to each other and offer the phone test', async ({ pa
     'href',
     '/en/service-area/mcallen'
   );
-  await expect(page.locator('main').locator('a[href="tel:+19565061545"]')).toBeVisible();
+  // The "call us and see" section's own link; the booking band has another.
+  await expect(page.locator('main').locator('a[href="tel:+19565061545"]').first()).toBeVisible();
 });
 
 test('an unknown city 404s instead of rendering an empty page', async ({ page }) => {

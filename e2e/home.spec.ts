@@ -84,10 +84,10 @@ test.describe('the river behind the page', () => {
   test('it moves, and the visitor can pause it for good', async ({ page }) => {
     await page.goto('/en');
     await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
-    await page.getByRole('button', { name: 'Pause background' }).click();
+    await page.getByRole('button', { name: 'Pause animations' }).click();
     expect(await changes(page)).toBe(false);
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Play background' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible();
     expect(await changes(page)).toBe(false);
   });
 
@@ -95,9 +95,9 @@ test.describe('the river behind the page', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/es');
     await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
-    await page.getByRole('button', { name: 'Pausar el fondo' }).click();
+    await page.getByRole('button', { name: 'Pausar animaciones' }).click();
     expect(await changes(page)).toBe(false);
-    await page.getByRole('button', { name: 'Animar el fondo' }).click();
+    await page.getByRole('button', { name: 'Reproducir animaciones' }).click();
     expect(await changes(page)).toBe(true);
   });
 });

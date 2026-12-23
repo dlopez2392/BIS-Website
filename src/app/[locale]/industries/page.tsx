@@ -4,6 +4,8 @@ import { IndustryCard } from '@/components/marketing/IndustryCard';
 import { industryPages } from '@/lib/industries';
 import { IndustryScene } from '@/components/marketing/IndustryScene';
 import { CTASection } from '@/components/ui/CTASection';
+import { ServiceScene } from '@/components/marketing/ServiceScene';
+import { MotionControl } from '@/components/home/MotionControl';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { pageMetadata } from '@/lib/seo/metadata';
 
@@ -35,14 +37,16 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
   }));
   return (
     <main>
-      <PageHeader art="headerIndustries" title={t('title')} intro={t('intro')} />
+      <PageHeader art="headerIndustries" title={t('title')} intro={t('intro')}>
+        <div className="mt-4"><MotionControl /></div>
+      </PageHeader>
       <section className="mx-auto max-w-6xl px-6 pt-12 pb-16">
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((c2) => <IndustryCard key={c2.label} {...c2} />)}
           {/* Five industries in a three-column grid left a sixth cell empty,
               and the page reading as unfinished. The sixth is the honest
               answer to everyone the five do not name. */}
-          <IndustryCard label={t('otherLabel')} title={t('otherTitle')} body={t('otherBody')} href="/contact" />
+          <IndustryCard label={t('otherLabel')} title={t('otherTitle')} body={t('otherBody')} href="/contact" visual={<ServiceScene kind="chat" band />} />
         </div>
       </section>
       <CTASection title={t('ctaTitle')} body={t('ctaBody')} />

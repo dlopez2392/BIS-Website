@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { Check } from 'lucide-react';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { CTASection } from '@/components/ui/CTASection';
+import { ServiceScene } from '@/components/marketing/ServiceScene';
 import { PlatformEmbed } from '@/components/platform/PlatformEmbed';
 import { CallLink } from '@/components/layout/CallLink';
 import { WhatsAppLink } from '@/components/layout/WhatsAppLink';
@@ -21,23 +25,32 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const bullets = [t('b1'), t('b2'), t('b3'), t('b4')];
   const whatsapp = whatsappNumber();
   return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
-      <div className="grid gap-12 md:grid-cols-2">
+    <main>
+      <PageHeader title={t('title')} intro={t('intro')} scene={<ServiceScene kind="calendar" />}>
+        <p className="ground-muted mt-8 text-sm">{t('callHeading')}</p>
+        <CallLink className="ground-link mt-1 inline-flex items-center gap-2 py-1.5 text-2xl font-extrabold" />
+      </PageHeader>
+
+      {/* The form first, on every screen: it is what the page is for. What
+          the assessment covers, and the other ways to reach us, sit beside
+          it, and follow it on a phone. */}
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:py-16">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink">{t('title')}</h1>
-          <p className="mt-4 text-ink-muted">{t('intro')}</p>
-          <ul className="mt-6 space-y-2">
-            {bullets.map((b) => <li key={b} className="flex items-center gap-2 text-ink"><span className="h-2 w-2 rounded-full bg-accent" />{b}</li>)}
+          <PlatformEmbed kind="form" />
+          <p className="mt-4 text-xs text-ink-muted">{t('poweredBy')}</p>
+        </div>
+        <div className="space-y-6">
+          <ul className="space-y-3 rounded-xl border border-hairline bg-surface-alt p-6">
+            {bullets.map((b) => (
+              <li key={b} className="flex gap-3 text-ink">
+                <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-link" />{b}
+              </li>
+            ))}
           </ul>
-          <div className="mt-8 text-sm text-ink-muted">
-            <p className="font-bold uppercase">{t('callHeading')}</p>
-            <p>{t('callBody')}</p>
-            <CallLink className="mt-3 inline-flex items-center gap-2 text-xl font-extrabold text-ink hover:text-link" />
-          </div>
           {whatsapp && (
-            <div className="mt-8 text-sm text-ink-muted">
-              <p className="font-bold uppercase">{tWhatsApp('contactHeading')}</p>
-              <p>{tWhatsApp('contactBody')}</p>
+            <div className="rounded-xl border border-hairline p-6 text-sm text-ink-muted">
+              <h2 className="text-base font-bold text-ink">{tWhatsApp('contactHeading')}</h2>
+              <p className="mt-1">{tWhatsApp('contactBody')}</p>
               {/* WhatsApp's own green, deliberately off the site palette: the
                   colour is most of what makes the button recognisable. */}
               <WhatsAppLink
@@ -48,32 +61,26 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               />
             </div>
           )}
-          <div className="mt-8 text-sm text-ink-muted">
-            <p className="font-bold uppercase">{t('localOps')}</p>
-            <p>{t('localOpsValue')}</p>
+          <div className="rounded-xl border border-hairline p-6 text-sm text-ink-muted">
+            <h2 className="text-base font-bold text-ink">{t('localOps')}</h2>
+            <p className="mt-1">{t('localOpsValue')}</p>
           </div>
         </div>
-        <div>
-          <PlatformEmbed kind="form" />
-          <p className="mt-4 text-xs text-ink-muted">{t('poweredBy')}</p>
-        </div>
       </div>
+
       {/* Deliberately above the scheduler, because its copy sends anyone who
           actually wants an appointment down to it. Reversed, the panel would
           be offering an alternative to something already behind them. */}
-      <section className="mt-20 border-t border-hairline pt-16">
-        <h2 className="text-3xl font-extrabold tracking-tight text-ink">{t('sofiaHeading')}</h2>
-        <div className="mt-8 max-w-3xl">
-          <TalkToSofia placement="contact" title={t('sofiaTitle')} blurb={t('sofiaBlurb')} />
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="border-t border-hairline pt-14">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink">{t('sofiaHeading')}</h2>
+          <div className="mt-8 max-w-3xl">
+            <TalkToSofia placement="contact" title={t('sofiaTitle')} blurb={t('sofiaBlurb')} />
+          </div>
         </div>
       </section>
-      <section className="mt-20 border-t border-hairline pt-16">
-        <h2 className="text-3xl font-extrabold tracking-tight text-ink">{t('bookHeading')}</h2>
-        <p className="mt-3 max-w-2xl text-ink-muted">{t('bookSubtext')}</p>
-        <div className="mt-8">
-          <PlatformEmbed kind="booking" />
-        </div>
-      </section>
+
+      <CTASection title={t('bookHeading')} body={t('bookSubtext')} />
     </main>
   );
 }

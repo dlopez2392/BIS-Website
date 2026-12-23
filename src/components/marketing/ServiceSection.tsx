@@ -14,7 +14,9 @@ import { TrackedLink } from './TrackedLink';
  * wide screen and under it on a phone, so the page's strongest sentence is
  * never the smallest, greyest one on it (the old layout set it in italics
  * on a muted box). `visual` is what the section shows above
- * the proof: a looping 3D scene (ServiceScene) or the platform's phone.
+ * the proof on a wide screen: a looping 3D scene (ServiceScene) or the
+ * platform's phone. On a phone a scene opens the section instead, because
+ * under both lists it was the last thing anyone reached.
  *
  * The per-service link is deliberately the bordered secondary style, not the
  * solid button: on this site solid means "book an assessment", and the page
@@ -22,10 +24,11 @@ import { TrackedLink } from './TrackedLink';
  */
 export function ServiceSection({
   id, index, icon, title, outcome, body, needIfLabel, needIf, getLabel, get, toolsLabel, tools,
-  proofLabel, proof, firstStepLabel, firstStep, cta, visual, children,
+  proofLabel, proof, firstStepLabel, firstStep, cta, visual, visualFirst = true, children,
 }: {
   id: string;
-  index: number;
+  /** Its place among the four pillars. Left out for what is sold beside them. */
+  index?: number;
   icon: ReactNode;
   title: string;
   outcome: string;
@@ -42,17 +45,20 @@ export function ServiceSection({
   firstStep: { href: string; label: string };
   cta: { href: string; label: string };
   visual?: ReactNode;
+  /** On a phone, open the section on the visual. Off for a tall screenshot. */
+  visualFirst?: boolean;
   children?: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t border-hairline py-16" data-service={id}>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div>
+      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-y-4">
+        {visual && <div className={`lg:order-none lg:col-start-2 lg:row-start-1${visualFirst ? '' : ' order-1'}`}>{visual}</div>}
+        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-accent">
             <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg border border-hairline bg-surface-alt text-link">
               {icon}
             </span>
-            <span className="tabular-nums">{String(index).padStart(2, '0')}</span>
+            {index !== undefined && <span className="tabular-nums">{String(index).padStart(2, '0')}</span>}
           </p>
           <h2 id={`${id}-h`} className="mt-4 text-3xl font-extrabold tracking-tight text-ink">{title}</h2>
           <p className="mt-2 text-lg font-semibold text-ink">{outcome}</p>
@@ -94,8 +100,7 @@ export function ServiceSection({
           </div>
         </div>
 
-        <aside className="flex flex-col gap-4">
-          {visual}
+        <aside className={`flex flex-col gap-4 lg:order-none lg:col-start-2${visualFirst ? '' : ' order-2'}`}>
           <figure className="m-0 rounded-xl border border-hairline bg-surface-alt p-5" data-service-proof>
             <p className="text-xs font-bold uppercase tracking-widest text-accent">{proofLabel}</p>
             <blockquote className="mt-2 border-l-2 border-accent pl-3 text-base font-semibold leading-snug text-ink">

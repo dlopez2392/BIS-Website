@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { resacaMedia, workCases } from '@/lib/work';
 import { AdFilm } from '@/components/work/AdFilm';
 import { ThemedShot } from '@/components/work/ThemedShot';
-import { InlineBooking } from '@/components/platform/InlineBooking';
+import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -148,13 +148,8 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           <h2 className="text-2xl font-bold text-ink">{t('nextHeading')}</h2>
           <p className="mt-3 text-ink-muted">{t('nextBody')}</p>
         </section>
-
-        <section className="mt-14">
-          <h2 className="text-2xl font-extrabold text-ink">{t('ctaTitle')}</h2>
-          <p className="mt-2 text-ink-muted">{t('ctaBody')}</p>
-          <InlineBooking className="mt-6 max-w-3xl" />
-        </section>
       </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }
