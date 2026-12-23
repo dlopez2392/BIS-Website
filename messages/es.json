@@ -1899,7 +1899,7 @@
     "practicesHeading": "Qué hacemos",
     "practice1": "Primero el teclado. Todos los controles se pueden alcanzar y usar sin ratón, y el indicador de foco se ve en lugar de quitarse por estética.",
     "practice2": "El estado nunca es solo color. Cuando este sitio reporta un resultado, sea un hallazgo de seguridad o un error de formulario, lleva un icono y una palabra además del color.",
-    "practice3": "El movimiento respeta la configuración del sistema. Todo lo que se anima se detiene para quien pidió a su dispositivo reducir el movimiento.",
+    "practice3": "El movimiento respeta la configuración del sistema. Las animaciones se detienen para quien pidió a su dispositivo reducir el movimiento. La única excepción es el fondo de la página de inicio, que se mueve hasta que usted presiona Pausar el fondo; su navegador recuerda esa elección.",
     "practice4": "Los dos idiomas, de forma nativa. Las páginas declaran su idioma para que un lector de pantalla las pronuncie bien, y el español está escrito, no traducido.",
     "practice5": "Texto real y estructura real. Los encabezados describen la página en vez de darle estilo, las imágenes con significado llevan descripción y lo decorativo se oculta a la tecnología de asistencia en lugar de leerse en voz alta.",
     "problemHeading": "Si algo no le funciona",

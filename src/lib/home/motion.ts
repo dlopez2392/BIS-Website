@@ -1,31 +1,24 @@
 /**
  * Whether the home page's background is moving.
  *
- * A visitor's own press of the button outranks their device's reduced-motion
- * setting, in both directions: someone whose device asks for less motion can
- * still choose to see the river move, and anyone can stop it. The choice is
- * kept in this browser only. Until they choose, the device setting decides.
+ * It plays by itself for everyone, including a visitor whose device asks for
+ * less motion (owner's decision, 2026-12-23). What stops it is the pause
+ * button in the hero, and that choice is kept in this browser, so nobody has
+ * to press it twice. The accessibility statement says exactly this
+ * (`accessibility.practice3`): change one and the other has to follow.
  */
 export const MOTION_KEY = 'bis-background-motion';
-const QUERY = '(prefers-reduced-motion: reduce)';
 
 let chosen: boolean | undefined;
 const listeners = new Set<() => void>();
 
-/** A blocked or empty store means "no choice made", never an error. */
-function readChoice(): boolean | null {
-  try {
-    const stored = window.localStorage.getItem(MOTION_KEY);
-    return stored === 'on' ? true : stored === 'off' ? false : null;
-  } catch {
-    return null;
-  }
-}
-
 export function isMoving(): boolean {
-  const choice = chosen ?? readChoice();
-  if (choice !== null) return choice;
-  return !(window.matchMedia?.(QUERY).matches ?? false);
+  if (chosen !== undefined) return chosen;
+  try {
+    return window.localStorage.getItem(MOTION_KEY) !== 'off';
+  } catch {
+    return true; // storage blocked: no choice to honour
+  }
 }
 
 export function setMoving(next: boolean): void {
@@ -41,12 +34,7 @@ export function setMoving(next: boolean): void {
 
 export function subscribeMotion(onChange: () => void): () => void {
   listeners.add(onChange);
-  const media = window.matchMedia?.(QUERY);
-  media?.addEventListener('change', onChange);
-  return () => {
-    listeners.delete(onChange);
-    media?.removeEventListener('change', onChange);
-  };
+  return () => { listeners.delete(onChange); };
 }
 
 /** Tests only: forget the choice held in memory. */

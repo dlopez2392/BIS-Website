@@ -91,18 +91,13 @@ test.describe('the river behind the page', () => {
     expect(await changes(page)).toBe(false);
   });
 
-  test('under reduced motion it is drawn still, until the visitor presses play', async ({ page }) => {
+  test('it plays by itself even where the device asks for less motion, and pause still holds', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/es');
-    const play = page.getByRole('button', { name: 'Animar el fondo' });
-    await expect(play).toBeVisible();
-    // Drawn, not blank: some pixel of the still frame has ink.
-    expect(await page.locator('canvas.hm-river').evaluate((c) => {
-      const cv = c as HTMLCanvasElement;
-      return cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data.some((v) => v > 0);
-    })).toBe(true);
+    await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
+    await page.getByRole('button', { name: 'Pausar el fondo' }).click();
     expect(await changes(page)).toBe(false);
-    await play.click();
+    await page.getByRole('button', { name: 'Animar el fondo' }).click();
     expect(await changes(page)).toBe(true);
   });
 });

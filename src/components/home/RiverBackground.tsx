@@ -11,9 +11,9 @@ import { isMoving, subscribeMotion } from '@/lib/home/motion';
  * water is one curve drawn four times, wide and faint to narrow and bright,
  * with light running along it.
  *
- * Whether it moves is `lib/home/motion.ts`'s decision: the visitor's own
- * choice, then their device's reduced-motion setting. Still means one drawn
- * frame, redrawn only on resize or a theme change. Past the hero it fades back,
+ * It plays by itself, for everyone, until the visitor presses pause
+ * (`lib/home/motion.ts`). Paused means one drawn frame, redrawn only on resize
+ * or a theme change. Past the hero it fades back,
  * because from there on the page is mostly text.
  *
  * Cheap on purpose: ~30 frames a second, a device-pixel ratio capped at 1.5, a
