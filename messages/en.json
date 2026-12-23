@@ -94,6 +94,8 @@
     "platformBody": "The calls, the leads, the bookings, the Monday morning email — one system we build and keep running, not a licence we resold you. This is what it looks like from the inside.",
     "platformLink": "Look inside the platform",
     "statusLine": "Sofía is answering {phone} right now",
+    "motionPlay": "Play background",
+    "motionPause": "Pause background",
     "call": {
       "label": "A sample after-hours call, answered by Sofía",
       "business": "Resaca Air Conditioning & Heating",

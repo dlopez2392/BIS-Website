@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 /**
  * The home page: the headline and its twin, the live call, the annotated
@@ -71,3 +71,38 @@ test('the close lists the three newest insights, each resolving', async ({ page 
   }
 });
 
+
+test.describe('the river behind the page', () => {
+  /** Two looks at the canvas, far enough apart for several frames. */
+  const changes = async (page: Page) => {
+    const look = () => page.locator('canvas.hm-river').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+    const before = await look();
+    await page.waitForTimeout(500);
+    return (await look()) !== before;
+  };
+
+  test('it moves, and the visitor can pause it for good', async ({ page }) => {
+    await page.goto('/en');
+    await expect.poll(() => changes(page), { timeout: 10_000 }).toBe(true);
+    await page.getByRole('button', { name: 'Pause background' }).click();
+    expect(await changes(page)).toBe(false);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play background' })).toBeVisible();
+    expect(await changes(page)).toBe(false);
+  });
+
+  test('under reduced motion it is drawn still, until the visitor presses play', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/es');
+    const play = page.getByRole('button', { name: 'Animar el fondo' });
+    await expect(play).toBeVisible();
+    // Drawn, not blank: some pixel of the still frame has ink.
+    expect(await page.locator('canvas.hm-river').evaluate((c) => {
+      const cv = c as HTMLCanvasElement;
+      return cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data.some((v) => v > 0);
+    })).toBe(true);
+    expect(await changes(page)).toBe(false);
+    await play.click();
+    expect(await changes(page)).toBe(true);
+  });
+});

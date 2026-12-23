@@ -94,6 +94,8 @@
     "platformBody": "Las llamadas, los clientes potenciales, las citas, el correo del lunes por la mañana — un solo sistema que construimos y mantenemos, no una licencia que le revendimos. Así se ve por dentro.",
     "platformLink": "Vea la plataforma por dentro",
     "statusLine": "Sofía está contestando el {phone} ahora mismo",
+    "motionPlay": "Animar el fondo",
+    "motionPause": "Pausar el fondo",
     "call": {
       "label": "Una llamada de muestra fuera de horario, atendida por Sofía",
       "business": "Resaca Air Conditioning & Heating",

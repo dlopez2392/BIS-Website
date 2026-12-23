@@ -19,12 +19,16 @@
      text that size. Pinned by src/lib/__tests__/contrast.test.ts. */
   --color-accent: #0e7490;
   --color-hairline: #e7e3f5;
-  /* The home page's signal ribbon and orb, as rgb triplets for canvas
-     gradients, and the "live" green. Light mode dims the ribbon: lit on a
-     pale ground it would read as a smear, not light. */
+  /* The home page's glows and orb, and the river behind it, as rgb triplets
+     for canvas gradients; then the "live" green. The river's glint is the
+     light running along the water: near-white on the dark ground, deep
+     teal on the pale one, where white would not show. */
   --sig-a: 124, 58, 237;
   --sig-b: 14, 116, 144;
-  --sig-strength: 0.42;
+  --river-a: 109, 40, 217;
+  --river-b: 67, 86, 220;
+  --river-c: 14, 116, 144;
+  --river-glint: 8, 80, 110;
   --color-ok: #047857;
   --font-sans: var(--font-hanken), system-ui, sans-serif;
 }
@@ -48,7 +52,10 @@
   --color-hairline: #262340;
   --sig-a: 124, 58, 237;
   --sig-b: 34, 211, 238;
-  --sig-strength: 1;
+  --river-a: 139, 82, 255;
+  --river-b: 84, 120, 255;
+  --river-c: 34, 211, 238;
+  --river-glint: 225, 250, 255;
   --color-ok: #34d399;
 }
 
@@ -134,10 +141,10 @@ body {
 .ground-link:hover { text-decoration-color: var(--ground-accent); }
 .ground-link:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; border-radius: 4px; }
 
-/* --- Home: one signal of light down the page ----------------------------
+/* --- Home: one river of light behind the page ---------------------------
    Sections separate by space and light, never by boxes. Only two things on
    the page are OBJECTS — the live call and the product frame — so only they
-   get a surface. Everything else sits on the ground the ribbon lights.
+   get a surface. Everything else sits on the ground the river lights.
    Colours are the site tokens above; the few mixes below derive from them,
    so a palette change reaches the home page without a second edit. */
 .hm {
@@ -151,7 +158,7 @@ body {
   isolation: isolate;
   overflow-x: clip;
 }
-.hm-signal { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hm-river { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hm-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 .hm-display { font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.04em; margin: 0; text-wrap: balance; color: var(--color-ink); }
 .hm-h2 { font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; color: var(--color-ink); }
@@ -194,6 +201,19 @@ a.hm-twin:hover { color: var(--color-ink); }
 .hm-hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 88px); }
 .hm-hero > .hm-wrap { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hm-stack { display: grid; gap: 26px; min-width: 0; align-content: start; }
+/* The river runs behind the headline, so the ground closes in a little there:
+   the words stay the brightest thing in the hero. */
+.hm-hero .hm-stack { position: relative; }
+.hm-hero .hm-stack::before {
+  content: ""; position: absolute; inset: -70px -90px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, var(--color-surface) 45%, transparent); opacity: .62;
+}
+.hm-motion {
+  display: inline-flex; align-items: center; gap: 8px; justify-self: start;
+  min-height: 44px; margin-block: -14px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--color-ink-muted);
+}
+.hm-motion:hover { color: var(--color-ink); }
 @media (max-width: 960px) { .hm-hero > .hm-wrap { grid-template-columns: 1fr; } }
 
 /* the live call — an object, so it gets a surface */
