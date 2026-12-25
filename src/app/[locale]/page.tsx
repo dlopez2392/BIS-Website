@@ -3,11 +3,12 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { FounderPortrait } from '@/components/marketing/FounderPortrait';
 import { InlineBooking } from '@/components/platform/InlineBooking';
-import { SignalRibbon } from '@/components/home/SignalRibbon';
+import { MotionControl } from '@/components/home/MotionControl';
+import { RiverBackground } from '@/components/home/RiverBackground';
 import { FocusPanel, type StillPanel } from '@/components/home/FocusPanel';
 import { WorkExamples } from '@/components/home/WorkExamples';
 import { ProblemPicker } from '@/components/home/ProblemPicker';
-import { PillarIcon } from '@/components/marketing/PillarIcon';
+import { PillarGlyph } from '@/components/marketing/PillarGlyph';
 import { TrackedLink } from '@/components/marketing/TrackedLink';
 import { BookOpen, Calculator, ListChecks, ShieldCheck } from 'lucide-react';
 import { FlowShowcase } from '@/components/home/FlowShowcase';
@@ -86,7 +87,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="hm">
-      <SignalRibbon />
+      <RiverBackground />
 
       <section id="hero" data-ask-section="top" className="hm-hero">
         <div className="hm-wrap">
@@ -104,6 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span className="hm-dot" aria-hidden="true" />
               <span>{t('statusLine', { phone })}</span>
             </p>
+            <MotionControl />
           </div>
           <FocusPanel
             strings={{
@@ -173,7 +175,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {FOCUS_IDS.map((id) => (
               <article key={id} id={`focus-${id}`} className="hm-row">
                 <div className="hm-row-head">
-                  <PillarIcon id={id} size={20} />
+                  <PillarGlyph id={id} />
                   <div>
                     <h3>{t(`focus.${id}.title`)}</h3>
                     <Twin text={tx(`focus.${id}.title`)} locale={locale} size="h3" as="text" />

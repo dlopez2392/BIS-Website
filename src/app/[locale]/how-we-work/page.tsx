@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo/metadata';
-import { InlineBooking } from '@/components/platform/InlineBooking';
+import { CTASection } from '@/components/ui/CTASection';
+import { ServiceScene } from '@/components/marketing/ServiceScene';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -18,9 +19,9 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ loca
 
   return (
     <main>
-      <PageHeader title={t('title')} intro={t('intro')} width="4xl" />
-      <div className="mx-auto max-w-4xl px-6 py-14">
-      <section className="mt-12">
+      <PageHeader title={t('title')} intro={t('intro')} width="5xl" scene={<ServiceScene kind="steps" />} />
+      <div className="mx-auto max-w-5xl px-6 pt-14 pb-20">
+      <section>
         <h2 className="text-xs font-bold uppercase tracking-widest text-accent">{t('stepsHeading')}</h2>
         <ol className="mt-6 space-y-8">
           {steps.map((n) => (
@@ -44,13 +45,8 @@ export default async function HowWeWorkPage({ params }: { params: Promise<{ loca
         <h2 className="text-2xl font-bold text-ink">{t('expectHeading')}</h2>
         <p className="mt-3 text-ink-muted">{t('expectBody')}</p>
       </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-extrabold text-ink">{t('ctaTitle')}</h2>
-        <p className="mt-2 text-ink-muted">{t('ctaBody')}</p>
-        <InlineBooking className="mt-6 max-w-3xl" />
-      </section>
       </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }

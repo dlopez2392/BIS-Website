@@ -20,7 +20,8 @@ test('work page renders localized copy (ES)', async ({ page }) => {
 test('the try-it CTA dials the real published number in both locales', async ({ page }) => {
   for (const locale of ['en', 'es']) {
     await page.goto(`/${locale}/work`);
-    const cta = page.locator('main').locator(`a[href="${TEL}"]`);
+    // The front desk's own link; the booking band at the end has another.
+    const cta = page.locator('main').locator(`a[href="${TEL}"]`).first();
     await expect(cta).toBeVisible();
     await expect(cta).toContainText('(956) 506-1545');
   }

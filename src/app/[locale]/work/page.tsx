@@ -13,9 +13,11 @@ import type { FocusId } from '@/lib/home/focus';
 import { AdFilm } from '@/components/work/AdFilm';
 import { ThemedShot } from '@/components/work/ThemedShot';
 import { ExampleCardItem } from '@/components/work/ExampleCard';
-import { InlineBooking } from '@/components/platform/InlineBooking';
+import { CTASection } from '@/components/ui/CTASection';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { PILLAR_ICONS, PillarIcon } from '@/components/marketing/PillarIcon';
+import { PILLAR_ICONS } from '@/components/marketing/PillarIcon';
+import { PillarGlyph } from '@/components/marketing/PillarGlyph';
+import { MotionControl } from '@/components/home/MotionControl';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,12 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const isPillar = (area: WorkArea): area is FocusId => area !== 'build';
 
-/** The area's mark, in the lit tile the rest of the site uses for a pillar. */
+/** The area's mark: the moving glyph the home page and Services give a pillar,
+ *  and a still one the same size for the area that is not a pillar. */
 function AreaMark({ area }: { area: WorkArea }) {
-  if (isPillar(area)) return <PillarIcon id={area} />;
+  if (isPillar(area)) return <PillarGlyph id={area} />;
   return (
-    <span aria-hidden="true" className="pillar-ic">
-      <LayoutTemplate size={18} strokeWidth={1.9} />
+    <span aria-hidden="true" className="pillar-ic glyph">
+      <LayoutTemplate style={{ strokeWidth: 1.65 }} />
     </span>
   );
 }
@@ -190,7 +193,9 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
 
   return (
     <main>
-      <PageHeader art="headerWork" title={t('title')} intro={t('intro')} width="6xl" />
+      <PageHeader art="headerWork" title={t('title')} intro={t('intro')} width="6xl">
+        <div className="mt-6"><MotionControl /></div>
+      </PageHeader>
       {/* `.hm` carries the variables the example cards are drawn with. */}
       <div className="hm mx-auto max-w-6xl px-6 pb-20">
 
@@ -275,13 +280,8 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           <h2 className="text-2xl font-bold text-ink">{t('nextHeading')}</h2>
           <p className="mt-3 text-ink-muted">{t('nextBody')}</p>
         </section>
-
-        <section className="mt-14">
-          <h2 className="text-2xl font-extrabold text-ink">{t('ctaTitle')}</h2>
-          <p className="mt-2 text-ink-muted">{t('ctaBody')}</p>
-          <InlineBooking className="mt-6 max-w-3xl" />
-        </section>
       </div>
+      <CTASection title={t('ctaTitle')} body={t('ctaBody')} />
     </main>
   );
 }
