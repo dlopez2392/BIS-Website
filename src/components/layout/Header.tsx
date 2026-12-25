@@ -9,6 +9,7 @@ import { whatsappNumber } from '@/lib/whatsapp';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { BOOK_HREF, BUILD_LINK, PILLAR_LINKS, PRIMARY_NAV } from '@/lib/nav';
 import { PillarIcon } from '@/components/marketing/PillarIcon';
+import { TrackedLink } from '@/components/marketing/TrackedLink';
 
 export function Header() {
   const t = useTranslations('nav');
@@ -78,9 +79,9 @@ export function Header() {
             className="hidden h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink hover:bg-surface-alt min-[440px]:inline-flex xl:hidden"
           />
           {/* The one solid button in the bar. On this site solid means "book". */}
-          <Link href={BOOK_HREF} className="ground-btn hidden h-11 items-center rounded-lg px-4 text-sm font-bold sm:inline-flex" data-header-book>
+          <TrackedLink href={BOOK_HREF} cta="header" className="ground-btn hidden h-11 items-center rounded-lg px-4 text-sm font-bold sm:inline-flex" data-header-book>
             {t('bookShort')}
-          </Link>
+          </TrackedLink>
           <MobileNav />
         </div>
       </div>

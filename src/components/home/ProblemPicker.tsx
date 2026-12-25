@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { TrackedLink } from '@/components/marketing/TrackedLink';
 import { PillarIcon } from '@/components/marketing/PillarIcon';
 import type { FocusId } from '@/lib/home/focus';
 
@@ -77,7 +78,7 @@ export function ProblemPicker({ items, label }: { items: ProblemCard[]; label: s
           <h3>{x.title}</h3>
           <p>{x.answer}</p>
           <div className="hm-pick-actions">
-            <Link href={x.step.href} className="hm-btn hm-btn-primary">{x.step.label}</Link>
+            <TrackedLink href={x.step.href} cta="problem" service={x.pillarId} className="hm-btn hm-btn-primary">{x.step.label}</TrackedLink>
             <Link href={x.more.href} className="hm-more">{x.more.label} <span aria-hidden="true">→</span></Link>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { CallLink } from './CallLink';
 import { WhatsAppLink } from './WhatsAppLink';
 import { whatsappNumber } from '@/lib/whatsapp';
+import { TrackedLink } from '@/components/marketing/TrackedLink';
 import { BOOK_HREF, BUILD_LINK, PILLAR_LINKS, PRIMARY_NAV, SECONDARY_NAV } from '@/lib/nav';
 
 /**
@@ -54,9 +55,9 @@ export function MobileNav() {
           aria-label={t('mainLabel')}
           className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-hairline bg-surface px-6 pb-10 pt-5"
         >
-          <Link href={BOOK_HREF} onClick={close} className="ground-btn flex h-12 items-center justify-center rounded-lg text-base font-bold">
+          <TrackedLink href={BOOK_HREF} cta="menu" onClick={close} className="ground-btn flex h-12 items-center justify-center rounded-lg text-base font-bold">
             {t('book')}
-          </Link>
+          </TrackedLink>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-hairline pb-4">
             <CallLink withLabel onClick={close} className="flex min-h-11 items-center gap-2 text-sm font-bold text-ink hover:text-link" />
             {/* NEXT_PUBLIC_* is inlined at build time, so a client component

@@ -8,6 +8,7 @@ import {
   embedUrl, parseEmbedMessage, publicPageUrl, PLATFORM_ORIGIN,
   type EmbedKind, type HostTheme, type Locale,
 } from '@/lib/platform';
+import { lastCta } from '@/lib/funnel';
 
 /**
  * Starting heights, in px. The form reports its real height over postMessage
@@ -75,8 +76,11 @@ export function PlatformEmbed({ kind }: { kind: EmbedKind }) {
         // fine" failure the platform's own embed contract warns about.
         // `path` (2026-10-27): which page the visitor booked from, so the
         // pages can be judged by what they convert, not only by visits.
+        // `via` (2026-12-21): the last button they pressed on the way, or
+        // "direct". It took the place of `source`, which was the same word
+        // on every event and so said nothing; three properties, as before.
         track(message.kind === 'form' ? 'lead_submitted' : 'assessment_booked',
-          { locale, source: 'bis-platform', path: window.location.pathname });
+          { locale, path: window.location.pathname, via: lastCta() });
       }
     }
     window.addEventListener('message', onMessage);

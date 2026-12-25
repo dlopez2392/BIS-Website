@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, cleanup } from '@testing-library/react';
 import { PlatformEmbed } from '../PlatformEmbed';
 import { PLATFORM_ORIGIN, FORM_PUBLIC_IDS, BOOKING_PUBLIC_ID } from '@/lib/platform';
+import { forgetCta, rememberCta } from '@/lib/funnel';
 
 let mockLocale = 'en';
 let mockResolvedTheme: string | undefined = 'light';
@@ -28,6 +29,7 @@ beforeEach(() => {
   mockLocale = 'en';
   mockResolvedTheme = 'light';
   track.mockReset();
+  forgetCta();
   document.documentElement.classList.remove('dark');
 });
 
@@ -80,9 +82,16 @@ describe('PlatformEmbed', () => {
   it('counts a submitted form as a lead, and a booking as a booking', () => {
     render(<PlatformEmbed kind="form" />);
     post(frame(), { type: 'bis-form-submitted' });
-    expect(track).toHaveBeenCalledWith('lead_submitted', { locale: 'en', source: 'bis-platform', path: window.location.pathname });
+    expect(track).toHaveBeenCalledWith('lead_submitted', { locale: 'en', path: window.location.pathname, via: 'direct' });
     post(frame(), { type: 'bis-booking-submitted' });
-    expect(track).toHaveBeenCalledWith('assessment_booked', { locale: 'en', source: 'bis-platform', path: window.location.pathname });
+    expect(track).toHaveBeenCalledWith('assessment_booked', { locale: 'en', path: window.location.pathname, via: 'direct' });
+  });
+
+  it('says which button the visitor pressed on the way to the lead', () => {
+    rememberCta('problem:security', '/en');
+    render(<PlatformEmbed kind="form" />);
+    post(frame(), { type: 'bis-booking-submitted' });
+    expect(track).toHaveBeenCalledWith('assessment_booked', { locale: 'en', path: window.location.pathname, via: 'problem:security@/en' });
   });
 
   it('does not count a submitted message from anywhere but its own iframe', () => {

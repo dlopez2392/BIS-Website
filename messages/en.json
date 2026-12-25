@@ -152,7 +152,7 @@
         "title": "Automation",
         "body": "The tools you already pay for, connected: a form becomes a record, a record becomes a reminder, and nobody retypes anything. In Microsoft 365 or on our own platform.",
         "proofK": "Running now",
-        "proof": "Our own contact form writes each lead into our CRM, and the follow-up sends itself.",
+        "proof": "Our own contact form writes every lead into our CRM and emails them a confirmation. Nobody retypes it.",
         "head": "Automation review",
         "lines": [
           "We type every lead into three places.",
@@ -487,7 +487,7 @@
     ],
     "g2Title": "Automation",
     "g2Body": "We connect the tools you already pay for so information moves on its own: a form becomes a record, a record becomes a reminder, and nobody retypes anything.",
-    "g2Proof": "Our own contact form writes each lead into our CRM, and the reminders and follow-ups send themselves.",
+    "g2Proof": "Our own contact form writes every lead into our CRM, alerts us and emails the customer a confirmation. Nobody retypes anything.",
     "g2Bullets": [
       "Microsoft 365 workflows (Power Automate)",
       "Lead follow-up",
@@ -1501,9 +1501,59 @@
   },
   "work": {
     "title": "Our Work",
-    "metaTitle": "Our Work: what we run in production",
-    "metaDescription": "What BIS has shipped: Sofía, the bilingual AI receptionist on our own phone line, and Prism, a personal finance app anyone can use. Try both.",
-    "intro": "We would rather show you than tell you. Everything on this page is running in production right now, and we describe it only in terms you can check yourself: our own front desk, which you can call this minute; the platform our clients run, shown on a demo company we made up and say so; and Prism, a personal finance app you can open without signing up.",
+    "metaTitle": "Our Work: AI, automation, IT and security examples",
+    "metaDescription": "What BIS has built, by service: an AI receptionist you can call, the platform our leads run on, client websites, and sample IT and security reports.",
+    "intro": "Sorted by the four things we do. Every item says whether it is running live, built for a client, a demo or a concept, so you never have to guess.",
+    "jumpLabel": "Jump to an area",
+    "moreLabel": "More in this area",
+    "legend": {
+      "title": "How to read this page",
+      "count": "{count} on this page",
+      "live": "Ours, running now. The link opens it.",
+      "client": "Built for a client we name, with their say-so.",
+      "demo": "A full build for a business we made up. It says so on its own screens.",
+      "concept": "Our design with sample data, over a photo made with AI. Not delivered work."
+    },
+    "areas": {
+      "ai": {
+        "title": "An AI receptionist on a real phone line.",
+        "lead": "Sofía answers our own published number in English and Spanish. Call her, or talk to her in your browser.",
+        "serviceLink": "What’s included in AI Solutions",
+        "links": {}
+      },
+      "automation": {
+        "title": "Leads, bookings and follow-up, entered once.",
+        "lead": "The BIS Platform is where this website’s own leads land. The screens below come from a demo company we invented, because a client’s customers are not ours to show.",
+        "serviceLink": "What’s included in Automation",
+        "links": {
+          "hours": "Estimate the hours you could get back"
+        }
+      },
+      "it": {
+        "title": "IT work does not fit in a screenshot.",
+        "lead": "An office’s accounts, devices and backups are private, so we do not publish anyone’s. What we show instead is the kind of report a first week produces, drawn with sample data.",
+        "serviceLink": "What’s included in IT Services",
+        "links": {
+          "capabilities": "The tools we work with",
+          "process": "How an engagement runs"
+        }
+      },
+      "security": {
+        "title": "A security check you can run on your own domain.",
+        "lead": "The free check reads the public records your website and email already show and says what to fix first, in about a minute. The staff drill below is a concept with sample numbers.",
+        "serviceLink": "What’s included in Cybersecurity",
+        "links": {
+          "check": "Run the free security check",
+          "readiness": "Cyber-insurance readiness program"
+        }
+      },
+      "build": {
+        "title": "Websites and apps, when the work calls for one.",
+        "lead": "Client sites, demos built to show what is possible, and an app we run ourselves.",
+        "serviceLink": "What’s included in Websites & apps",
+        "links": {}
+      }
+    },
     "cases": {
       "sofia": {
         "label": "Bespoke Intelligent Solutions — our own front desk",
@@ -1601,7 +1651,7 @@
     },
     "nextHeading": "What goes here next",
     "nextBody": "This page grows as work goes live. Client projects appear here only with the client's permission, described in facts they and we can both stand behind — no invented numbers, no borrowed logos.",
-    "ctaTitle": "Want one of these answering your phone?",
+    "ctaTitle": "Want to see what this would look like in your business?",
     "ctaBody": "Start with a free assessment. We'll tell you honestly whether this fits your business — and if it doesn't, we'll say so."
   },
   "photos": {
