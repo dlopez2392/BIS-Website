@@ -133,7 +133,7 @@
     "focus": {
       "title": "Cuatro cosas, un solo equipo.",
       "intro": "La mayoría de los negocios terminan con un proveedor para las computadoras, otro para el software y nadie para lo demás. Nosotros hacemos las cuatro, así las piezas encajan y una sola persona responde por ellas.",
-      "also": "También hacemos sitios web y aplicaciones: 956 Woodworks y RLC Lumber son dos clientes a quienes les hicimos el sitio.",
+      "also": "También hacemos sitios web y aplicaciones. Entre nuestras demostraciones hay una casa relojera con configurador 3D en vivo, un despacho de abogados bilingüe y una guardería.",
       "alsoLink": "Ver el trabajo",
       "tabsLabel": "Vea un ejemplo de cada una",
       "owner": "Dueño",
@@ -258,7 +258,7 @@
     },
     "examples": {
       "title": "Trabajo que puede abrir.",
-      "intro": "Productos propios, sitios de clientes, demostraciones y algunos conceptos. Cada uno dice cuál es.",
+      "intro": "Productos propios, sitios de demostración, el sitio de un cliente y algunos conceptos. Cada uno dice cuál es.",
       "filterLabel": "Ver el trabajo por área",
       "all": "Todo",
       "status": {
@@ -287,12 +287,6 @@
           "link": "Abrir la demo",
           "alt": "El resumen de Prism: patrimonio, lo que es seguro gastar y el gasto del mes"
         },
-        "woodworks": {
-          "title": "956 Woodworks",
-          "body": "Hecho para un cliente: la galería de un fabricante de muebles del Valle, su proceso y cómo encargar una pieza.",
-          "link": "Visitar el sitio",
-          "alt": "La página principal de 956 Woodworks: “Made by hand, built to outlast” sobre una pieza de nogal"
-        },
         "rlc": {
           "title": "RLC Lumber",
           "body": "Hecho para un cliente: el sitio de un aserradero portátil, con los precios a la vista y una calculadora de estimados.",
@@ -301,9 +295,13 @@
         },
         "valdarno": {
           "title": "Valdarno",
-          "body": "El sitio de una casa relojera, con un reloj en 3D que se puede desarmar y configurar en el navegador. La marca es ficticia, y el sitio lo dice. Está en inglés.",
+          "body": "Una casa relojera de lujo que inventamos para mostrar hasta dónde puede llegar un sitio web. Mueva el sol sobre cuatro relojes, desarme un mecanismo al desplazarse por la página y arme el suyo en 3D en vivo. La marca es ficticia, y el sitio lo dice. Está en inglés.",
           "link": "Abrir la demo",
-          "alt": "El sitio de demostración Valdarno: un reloj en vista explosionada, pieza por pieza, sobre un dibujo técnico"
+          "alt": "El sitio de demostración Valdarno: el nombre tallado en piedra y un reloj de acero recostado al sol",
+          "shots": {
+            "movement": "El mecanismo de Valdarno se separa por capas al desplazarse por la página",
+            "configure": "El configurador de Valdarno: un reloj en 3D en vivo junto a las opciones de caja, carátula, manecillas y correa"
+          }
         },
         "vela": {
           "title": "Vela & Ortiz",
@@ -1549,7 +1547,7 @@
       },
       "build": {
         "title": "Sitios web y aplicaciones, cuando el trabajo lo pide.",
-        "lead": "Sitios de clientes, demostraciones hechas para mostrar lo que es posible y una aplicación que operamos nosotros mismos.",
+        "lead": "Sitios de demostración que enseñan hasta dónde puede llegar un sitio web, una aplicación que operamos nosotros mismos y el sitio de un cliente.",
         "serviceLink": "Qué incluye Sitios web y aplicaciones",
         "links": {}
       }

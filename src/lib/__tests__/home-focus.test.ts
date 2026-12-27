@@ -68,6 +68,26 @@ describe('the home page’s work examples', () => {
     for (const id of FOCUS_IDS) expect(examples.some((x) => x.area === id), id).toBe(true);
   });
 
+  it('has one feature, and it comes first', () => {
+    // It takes a row of its own, so anywhere else it leaves holes in the row
+    // above it. One of them: two would shout.
+    expect(examples.filter((x) => x.shots).map((x) => x.id)).toEqual([examples[0].id]);
+  });
+
+  it('opens the websites with the demos, and leaves the client site to last', () => {
+    const build = examples.filter((x) => x.area === 'build').map((x) => x.id);
+    expect(build.slice(0, 3)).toEqual(['valdarno', 'vela', 'sunroom']);
+    expect(build.at(-1)).toBe('rlc');
+  });
+
+  it('describes every extra screen of a feature in both languages', () => {
+    for (const x of examples) {
+      for (const [locale, m] of Object.entries(locales)) {
+        expect(Object.keys(m.home.examples.items[x.id].shots ?? {}).sort(), `${locale} ${x.id}`).toEqual((x.shots ?? []).map((s) => s.id).sort());
+      }
+    }
+  });
+
   it('never words a concept or a demo as delivered work', () => {
     for (const x of examples) {
       const en = locales.en.home.examples.items[x.id].body as string;
@@ -82,10 +102,10 @@ describe('the home page’s work examples', () => {
         expect(en, x.id).toMatch(/fictional/);
         expect(es, x.id).toMatch(/fictici[oa]/);
       }
-      // "Client" is a claim about a real business: only the two the owner
-      // confirmed (2026-11-10), each said to be a client and linking to its site.
+      // "Client" is a claim about a real business: only one the owner
+      // confirmed (2026-11-10), said to be a client and linking to its site.
       if (x.status === 'client') {
-        expect(['woodworks', 'rlc'], x.id).toContain(x.id);
+        expect(['rlc'], x.id).toContain(x.id);
         expect(en, x.id).toMatch(/for a client/);
         expect(es, x.id).toMatch(/para un cliente/);
         expect(x.external, x.id).toBe(true);
@@ -106,6 +126,10 @@ describe('the home page’s work examples', () => {
         expect(fs.existsSync(pub(x.src)), x.src).toBe(true);
         const meta = await sharp(pub(x.src)).metadata();
         expect([meta.width, meta.height], x.src).toEqual([x.width, x.height]);
+        for (const s of x.shots ?? []) {
+          const m = await sharp(pub(s.src)).metadata();
+          expect([m.width, m.height], s.src).toEqual([s.width, s.height]);
+        }
       }
     }
   });

@@ -114,9 +114,12 @@ test('the legend counts what the page shows, and every item carries one of its f
 test('a case is not also a card pointing at itself, and client sites open the real site', async ({ page }) => {
   await page.goto('/en/work');
   for (const id of ['sofia', 'platform', 'prism']) await expect(page.locator(`[data-example="${id}"]`)).toHaveCount(0);
-  const client = page.locator('#build [data-example="woodworks"]');
+  const client = page.locator('#build [data-example="rlc"]');
   await expect(client.locator('.hm-stat')).toHaveText('Client');
-  await expect(client.getByRole('link')).toHaveAttribute('href', 'https://956woodworks.com');
+  await expect(client.getByRole('link')).toHaveAttribute('href', 'https://rlclumber.com');
+  // The websites open on the demos; the client's site closes them.
+  expect(await page.locator('#build [data-example]').evaluateAll((els) => els.map((el) => el.getAttribute('data-example'))))
+    .toEqual(['valdarno', 'vela', 'sunroom', 'conceptApp', 'rlc']);
 });
 
 test('how a case is built is one line until asked for', async ({ page }) => {

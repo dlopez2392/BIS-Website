@@ -20,7 +20,7 @@ import { formatUsPhone, telHref } from '@/lib/phone';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { listPosts, formatDate } from '@/lib/insights';
 import { FOCUS_IDS, FOCUS_LINKS, STILL_FOCUS_IDS, type FocusId, type StillFocusId } from '@/lib/home/focus';
-import { workExamples, WORK_AREAS } from '@/lib/home/examples';
+import { GALLERY_INITIAL, workExamples, WORK_AREAS } from '@/lib/home/examples';
 import { PROBLEMS } from '@/lib/home/problems';
 import { FLOW_IDS } from '@/lib/home/flows';
 import { FREE_TOOLS } from '@/lib/home/tools';
@@ -260,6 +260,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="hm-lede">{t('examples.intro')}</p>
           </div>
           <WorkExamples
+            initial={GALLERY_INITIAL}
             labels={{ filter: t('examples.filterLabel'), all: t('examples.all'), newTab: t('examples.newTab'), conceptNote: t('examples.conceptNote'), showAll: t('examples.showAll', { count: examples.length }) }}
             areas={WORK_AREAS.map((id) => ({ id, label: areaLabel(id) }))}
             items={examples.map((x) => ({
@@ -270,6 +271,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               body: t(`examples.items.${x.id}.body`),
               link: t(`examples.items.${x.id}.link`),
               alt: t(`examples.items.${x.id}.alt`),
+              shots: x.shots?.map((s) => ({ ...s, alt: t(`examples.items.${x.id}.shots.${s.id}`) })),
             }))}
           />
         </div>
