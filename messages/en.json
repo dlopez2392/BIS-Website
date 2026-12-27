@@ -133,7 +133,7 @@
     "focus": {
       "title": "Four things, one team.",
       "intro": "Most businesses end up with one vendor for the computers, another for the software and nobody for the rest. We do all four, so the pieces fit and one person answers for them.",
-      "also": "We also build websites and apps: 956 Woodworks and RLC Lumber are two clients whose sites we built.",
+      "also": "We also build websites and apps. Our demo sites include a watch house with a live 3D configurator, a bilingual law firm and a childcare center.",
       "alsoLink": "See the work",
       "tabsLabel": "See an example of each",
       "owner": "Owner",
@@ -258,7 +258,7 @@
     },
     "examples": {
       "title": "Work you can open.",
-      "intro": "Our own products, client sites, demos and a few concepts. Each one says which it is.",
+      "intro": "Our own products, demo sites, a client’s site and a few concepts. Each one says which it is.",
       "filterLabel": "Show work by area",
       "all": "All",
       "status": {
@@ -287,12 +287,6 @@
           "link": "Open the demo",
           "alt": "Prism’s overview: net worth, what is safe to spend and this month’s spending"
         },
-        "woodworks": {
-          "title": "956 Woodworks",
-          "body": "Built for a client: a Valley furniture maker’s gallery, process and how to commission a piece.",
-          "link": "Visit the site",
-          "alt": "The 956 Woodworks home page: “Made by hand, built to outlast” over a walnut piece"
-        },
         "rlc": {
           "title": "RLC Lumber",
           "body": "Built for a client: a portable sawmill’s site with prices up front and an estimate calculator.",
@@ -301,9 +295,13 @@
         },
         "valdarno": {
           "title": "Valdarno",
-          "body": "A watchmaker’s site with a 3D watch you can take apart and configure in the browser. The brand is fictional, and the site says so.",
+          "body": "A luxury watch house we invented to show how far a website can go. Move the sun across four watches, take a movement apart as you scroll, then build your own in live 3D. The brand is fictional, and the site says so.",
           "link": "Open the demo",
-          "alt": "The Valdarno demo site: a watch shown in exploded view, part by part, over a draughtsman’s drawing"
+          "alt": "The Valdarno demo site: the name carved in stone, and a steel watch lying on it in the sun",
+          "shots": {
+            "movement": "The Valdarno movement coming apart in layers as the page scrolls",
+            "configure": "The Valdarno configurator: a watch in live 3D beside the choices of case, dial, hands and strap"
+          }
         },
         "vela": {
           "title": "Vela & Ortiz",
@@ -1549,7 +1547,7 @@
       },
       "build": {
         "title": "Websites and apps, when the work calls for one.",
-        "lead": "Client sites, demos built to show what is possible, and an app we run ourselves.",
+        "lead": "Demo sites that show how far a website can go, an app we run ourselves, and a client’s site.",
         "serviceLink": "What’s included in Websites & apps",
         "links": {}
       }

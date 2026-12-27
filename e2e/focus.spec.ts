@@ -101,16 +101,16 @@ test('the free tools have a row of their own, each a link that resolves', async 
 test('every example says whether it is live, a client, a demo or a concept, and the filter narrows them', async ({ page }) => {
   await page.goto('/en');
   const cards = page.locator('[data-work-examples] > li');
-  // Six at first, covering all four pillars, then the rest on request.
-  await expect(cards).toHaveCount(6);
+  // The feature and two rows at first, covering all four pillars, then the rest on request.
+  await expect(cards).toHaveCount(7);
   await expect(page.locator('[data-example="sofia"]')).toBeVisible();
   await expect(page.locator('[data-example="conceptSecurity"]')).toBeVisible();
   await page.locator('[data-show-all]').click();
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(11);
   await expect(page.locator('[data-show-all]')).toHaveCount(0);
   for (const card of await cards.all()) {
     await expect(card.locator('.hm-stat')).toHaveText(/^(Live|Client|Demo|Concept)$/);
-    expect((await card.locator('img').getAttribute('alt'))?.length ?? 0).toBeGreaterThan(20);
+    for (const img of await card.locator('img').all()) expect((await img.getAttribute('alt'))?.length ?? 0).toBeGreaterThan(20);
   }
   // A concept is drawn, not delivered: its card says so and leads to a conversation.
   const concept = page.locator('[data-example="conceptIt"]');
@@ -123,11 +123,15 @@ test('every example says whether it is live, a client, a demo or a concept, and 
   await expect(demo).toHaveAttribute('data-status', 'demo');
   await expect(demo).toContainText('fictional');
   await expect(demo.getByRole('link')).toHaveAttribute('href', 'https://valdarno-concept.vercel.app');
+  // It is the feature: first, as wide as the gallery, with two more screens.
+  await expect(cards.first()).toHaveAttribute('data-example', 'valdarno');
+  await expect(demo.locator('.hm-ex-shots img')).toHaveCount(2);
+  const [wide, row] = await Promise.all([demo.boundingBox(), page.locator('[data-work-examples]').boundingBox()]);
+  expect(Math.abs(wide!.width - row!.width)).toBeLessThan(2);
   // A client's site is named as one, and opens in a new tab.
-  await expect(page.locator('[data-example="woodworks"] .hm-stat')).toHaveText('Client');
-  await expect(page.locator('[data-example="rlc"]')).toHaveAttribute('data-status', 'client');
-  const live = page.locator('[data-example="woodworks"]').getByRole('link');
-  await expect(live).toHaveAttribute('href', 'https://956woodworks.com');
+  await expect(page.locator('[data-example="rlc"] .hm-stat')).toHaveText('Client');
+  const live = page.locator('[data-example="rlc"]').getByRole('link');
+  await expect(live).toHaveAttribute('href', 'https://rlclumber.com');
   await expect(live).toHaveAttribute('target', '_blank');
 
   // The filters are the four pillars plus websites and apps.
@@ -149,7 +153,7 @@ test('the Spanish page carries the same four pillars, in usted', async ({ page }
     ['Soluciones de IA', 'Automatización', 'Servicios de TI', 'Ciberseguridad']);
   await page.getByRole('tab', { name: 'TI', exact: true }).click();
   await expect(page.locator('#focus-tabpanel')).toContainText('Pasan a su nombre');
-  await expect(page.locator('[data-work-examples] > li')).toHaveCount(6);
+  await expect(page.locator('[data-work-examples] > li')).toHaveCount(7);
   await expect(page.locator('[data-problem-picker]').getByRole('tab')).toHaveCount(6);
   await expect(page.locator('#start')).toContainText('Empiece por lo que le duele.');
 });

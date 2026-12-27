@@ -86,6 +86,9 @@ test.describe('desktop', () => {
   test('a language switch swaps the chat for a Spanish one instead of stacking a second', async ({ page }) => {
     await page.goto('/en');
     await expect(launcher(page)).toBeVisible();
+    // Hydrated first: a click before that is a plain page load, and the new
+    // page then waits ARM_AFTER_MS for a visitor before it loads the chat.
+    await expect(page.getByRole('button', { name: 'Toggle theme' }).first().locator('svg.lucide-sun')).toBeVisible();
     await page.getByRole('link', { name: 'ES', exact: true }).first().click();
     await expect(page).toHaveURL(/\/es/);
     await expect(launcher(page, 'es')).toHaveCount(1);

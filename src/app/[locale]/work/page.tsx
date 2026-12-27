@@ -236,6 +236,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
             statusLabel: tEx(`status.${x.status}`),
             title: tEx(`items.${x.id}.title`), body: tEx(`items.${x.id}.body`),
             link: tEx(`items.${x.id}.link`), alt: tEx(`items.${x.id}.alt`),
+            shots: x.shots?.map((shot) => ({ ...shot, alt: tEx(`items.${x.id}.shots.${shot.id}`) })),
           }));
           const study = s.entry ? renderCase(s.entry) : null;
           return (

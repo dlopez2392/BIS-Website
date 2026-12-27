@@ -5,7 +5,7 @@ import { FOCUS_IDS, FOCUS_LINKS } from '../home/focus';
 import { PROBLEMS, problemTextKeys } from '../home/problems';
 import { FLOW_IDS, FLOW_STEPS } from '../home/flows';
 import { FREE_TOOLS, toolTextKeys } from '../home/tools';
-import { workExamples, WORK_AREAS } from '../home/examples';
+import { GALLERY_INITIAL, workExamples, WORK_AREAS } from '../home/examples';
 import { BOOK_HREF, BUILD_LINK, PILLAR_LINKS, PRIMARY_NAV, SECONDARY_NAV } from '../nav';
 import { BUILD_ANCHOR, SERVICE_ANCHORS } from '../service-groups';
 
@@ -122,8 +122,8 @@ describe('the work gallery’s filters', () => {
     for (const m of Object.values(locales)) expect(m.home.examples.build).toBeTruthy();
   });
 
-  it('shows every pillar in its first six cards, the ones on screen before "Show all"', () => {
-    const first = workExamples('en').slice(0, 6).map((x) => x.area);
+  it('shows every pillar in the cards on screen before "Show all"', () => {
+    const first = workExamples('en').slice(0, GALLERY_INITIAL).map((x) => x.area);
     for (const id of FOCUS_IDS) expect(first, id).toContain(id);
   });
 });
