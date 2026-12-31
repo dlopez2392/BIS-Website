@@ -36,8 +36,8 @@ export interface WorkExample {
   href: string;
   external?: boolean;
   /**
-   * More screens of the same thing. An example with these is the gallery's
-   * feature: it takes a whole row and shows them (see ExampleCardItem). Their
+   * More screens of the same thing. An example with these is one of the
+   * gallery's features: it takes a whole row and shows them (see ExampleCardItem). Their
    * alt text is `shots.<id>` under the example's own copy.
    */
   shots?: readonly { id: string; src: string; width: number; height: number }[];
@@ -47,22 +47,28 @@ const EX = { width: 1600, height: 1000 };
 const ex = (name: string, version = 1) => `/work/examples/${name}.${version}.webp`;
 
 /** How many cards the home gallery shows before "Show all". */
-export const GALLERY_INITIAL = 7;
+export const GALLERY_INITIAL = 8;
 
 /**
- * The examples on the home page, in the order they are shown. The first seven
- * (GALLERY_INITIAL) are what the gallery shows before "Show all": the feature
+ * The examples on the home page, in the order they are shown. The first eight
+ * (GALLERY_INITIAL) are what the gallery shows before "Show all": two features
  * across the top, then two rows that cover every pillar, AI and automation
  * running live, two demo sites, and a concept each for IT and cybersecurity.
  *
- * The websites lead with the demos (owner, 2026-12-27): they show what we can
- * build better than a client's brochure site does. 956 Woodworks came off the
+ * Civic Monitor Group leads (owner, 2026-12-31): a client's real site that also
+ * shows what we can build. The demos come next, and RLC Lumber last (owner,
+ * 2026-12-27). 956 Woodworks came off the
  * same day because its domain stopped serving the site. The two platform
  * captures follow the page's language (see `shotSrc`).
  */
 export function workExamples(locale: string): WorkExample[] {
   const call = tourShot('spanish');
   return [
+    {
+      // The site is bilingual, so the link opens it in the reader's language.
+      id: 'civic', area: 'build', status: 'client', src: ex('civic-monitor'), ...EX, href: `https://civicmonitorgroup.com/${locale}`, external: true,
+      shots: [{ id: 'dashboard', src: ex('civic-monitor-dashboard'), ...EX }, { id: 'day', src: ex('civic-monitor-day'), ...EX }],
+    },
     {
       id: 'valdarno', area: 'build', status: 'demo', src: ex('valdarno-demo', 2), ...EX, href: 'https://valdarno-concept.vercel.app', external: true,
       shots: [{ id: 'movement', src: ex('valdarno-movement'), ...EX }, { id: 'configure', src: ex('valdarno-configure'), ...EX }],

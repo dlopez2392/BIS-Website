@@ -64,7 +64,7 @@ describe('work sections', () => {
 
   it('never calls a concept or a demo "client" work', () => {
     const clients = workSections('en').flatMap((s) => s.cards).filter((c) => c.status === 'client').map((c) => c.id).sort();
-    expect(clients).toEqual(['rlc']);
+    expect(clients).toEqual(['civic', 'rlc']);
   });
 
   it('has the copy for every section and every link in both locales', () => {

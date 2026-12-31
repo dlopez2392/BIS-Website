@@ -117,9 +117,9 @@ test('a case is not also a card pointing at itself, and client sites open the re
   const client = page.locator('#build [data-example="rlc"]');
   await expect(client.locator('.hm-stat')).toHaveText('Client');
   await expect(client.getByRole('link')).toHaveAttribute('href', 'https://rlclumber.com');
-  // The websites open on the demos; the client's site closes them.
+  // Civic Monitor Group opens the websites, then the demos; RLC closes them.
   expect(await page.locator('#build [data-example]').evaluateAll((els) => els.map((el) => el.getAttribute('data-example'))))
-    .toEqual(['valdarno', 'vela', 'sunroom', 'conceptApp', 'rlc']);
+    .toEqual(['civic', 'valdarno', 'vela', 'sunroom', 'conceptApp', 'rlc']);
 });
 
 test('how a case is built is one line until asked for', async ({ page }) => {

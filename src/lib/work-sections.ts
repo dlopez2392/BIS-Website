@@ -42,8 +42,7 @@ export const WORK_SECTIONS: readonly WorkSection[] = [
     area: 'security', lead: 'cards', service: FOCUS_LINKS.security,
     links: [{ id: 'check', href: '/tools/security-check' }, { id: 'readiness', href: '/services/cyber-insurance-readiness' }],
   },
-  // The demo sites first, then our own app: they show the most of what we
-  // can build (see workExamples for the order).
+  // The sites first, then our own app (see workExamples for the order).
   { area: 'build', caseId: 'prism', caseCard: 'prism', lead: 'cards', service: BUILD_LINK, links: [] },
 ];
 

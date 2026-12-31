@@ -133,7 +133,7 @@
     "focus": {
       "title": "Four things, one team.",
       "intro": "Most businesses end up with one vendor for the computers, another for the software and nobody for the rest. We do all four, so the pieces fit and one person answers for them.",
-      "also": "We also build websites and apps. Our demo sites include a watch house with a live 3D configurator, a bilingual law firm and a childcare center.",
+      "also": "We also build websites and apps: Civic Monitor Group’s site in McAllen for a client, and demos that include a watch house with a live 3D configurator.",
       "alsoLink": "See the work",
       "tabsLabel": "See an example of each",
       "owner": "Owner",
@@ -258,7 +258,7 @@
     },
     "examples": {
       "title": "Work you can open.",
-      "intro": "Our own products, demo sites, a client’s site and a few concepts. Each one says which it is.",
+      "intro": "Our own products, client sites, demos and a few concepts. Each one says which it is.",
       "filterLabel": "Show work by area",
       "all": "All",
       "status": {
@@ -286,6 +286,16 @@
           "body": "A personal finance app we designed, built and run. The demo opens without an account.",
           "link": "Open the demo",
           "alt": "Prism’s overview: net worth, what is safe to spend and this month’s spending"
+        },
+        "civic": {
+          "title": "Civic Monitor Group",
+          "body": "Built for a client: the bilingual site of a McAllen company that monitors breath-alcohol tests by phone. It walks a visitor through the app, the staff dashboard and a day of testing, screen by screen.",
+          "link": "Visit the site",
+          "alt": "The Civic Monitor Group home page: “Every test, on the record.” beside two phones showing the CMG Verify app",
+          "shots": {
+            "dashboard": "The staff dashboard as the Civic Monitor Group site shows it, with example data",
+            "day": "The site’s 24-hour dial for a day of testing: “Know when you test. Test on time.”"
+          }
         },
         "rlc": {
           "title": "RLC Lumber",
@@ -1547,7 +1557,7 @@
       },
       "build": {
         "title": "Websites and apps, when the work calls for one.",
-        "lead": "Demo sites that show how far a website can go, an app we run ourselves, and a client’s site.",
+        "lead": "Client sites, demos that show how far a website can go, and an app we run ourselves.",
         "serviceLink": "What’s included in Websites & apps",
         "links": {}
       }

@@ -13,7 +13,7 @@ export type { ExampleCard };
  * site, and the reader must never have to guess which is which. The line
  * under the cards says how a concept's picture was made.
  *
- * Unfiltered, it shows its first seven cards and a button for the rest: the
+ * Unfiltered, it shows its first eight cards and a button for the rest: the
  * whole set was a third of the page on a phone. On a phone the cards sit in one
  * row that swipes sideways (see `.hm-work` in globals.css).
  */
@@ -28,7 +28,7 @@ export function WorkExamples({ items, areas, labels, initial }: {
   const [expanded, setExpanded] = useState(false);
   const matching = area === 'all' ? items : items.filter((x) => x.area === area);
   // A filter is already a narrowing, so it shows everything it matches; only
-  // the unfiltered gallery is cut to the feature and two rows.
+  // the unfiltered gallery is cut to the features and two rows.
   const collapsed = area === 'all' && !expanded && matching.length > initial;
   const shown = collapsed ? matching.slice(0, initial) : matching;
 
