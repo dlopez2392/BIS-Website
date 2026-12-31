@@ -277,9 +277,13 @@
         },
         "platform": {
           "title": "BIS Platform",
-          "body": "El CRM que usan nuestros clientes: llamadas, clientes potenciales, citas y un reporte cada lunes.",
+          "body": "El sistema con el que operamos nuestro propio negocio y que instalamos a nuestros clientes: cada llamada por escrito, cada cliente potencial en un solo lugar, citas en un calendario real y un reporte breve cada lunes. Las pantallas son de una empresa de demostración.",
           "link": "Ver el recorrido",
-          "alt": "El panel de la BIS Platform de la cuenta de demostración Resaca Air"
+          "alt": "El panel de la BIS Platform de la cuenta de demostración Resaca Air",
+          "shots": {
+            "calls": "El registro de llamadas de la cuenta de demostración Resaca Air: quién llamó, para qué y cómo terminó",
+            "pipeline": "El embudo de ventas de la cuenta de demostración Resaca Air, con cada trabajo en su etapa"
+          }
         },
         "prism": {
           "title": "Prism",

@@ -118,6 +118,8 @@ test('a case is not also a card pointing at itself, and client sites open the re
   await expect(client.locator('.hm-stat')).toHaveText('Client');
   await expect(client.getByRole('link')).toHaveAttribute('href', 'https://rlclumber.com');
   // Civic Monitor Group opens the websites, then the demos; RLC closes them.
+  // Here Valdarno is a feature too: the platform has its own case above.
+  await expect(page.locator('#build [data-feature]')).toHaveCount(2);
   expect(await page.locator('#build [data-example]').evaluateAll((els) => els.map((el) => el.getAttribute('data-example'))))
     .toEqual(['civic', 'valdarno', 'vela', 'sunroom', 'conceptApp', 'rlc']);
 });

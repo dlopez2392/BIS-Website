@@ -126,12 +126,13 @@ test('every example says whether it is live, a client, a demo or a concept, and 
   // The two features come first, each as wide as the gallery, with two more screens.
   const civic = page.locator('[data-example="civic"]');
   await expect(cards.nth(0)).toHaveAttribute('data-example', 'civic');
-  await expect(cards.nth(1)).toHaveAttribute('data-example', 'valdarno');
+  await expect(cards.nth(1)).toHaveAttribute('data-example', 'platform');
   const row = await page.locator('[data-work-examples]').boundingBox();
-  for (const feature of [civic, demo]) {
+  for (const feature of [civic, page.locator('[data-example="platform"]')]) {
     await expect(feature.locator('.hm-ex-shots img')).toHaveCount(2);
     expect(Math.abs((await feature.boundingBox())!.width - row!.width)).toBeLessThan(2);
   }
+  await expect(demo.locator('.hm-ex-shots')).toHaveCount(0);
   await expect(civic.locator('.hm-stat')).toHaveText('Client');
   await expect(civic.getByRole('link')).toHaveAttribute('href', 'https://civicmonitorgroup.com/en');
   // A client's site is named as one, and opens in a new tab.

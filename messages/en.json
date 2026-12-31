@@ -277,9 +277,13 @@
         },
         "platform": {
           "title": "BIS Platform",
-          "body": "The CRM our clients run on: calls, leads, bookings and a report every Monday.",
+          "body": "The system we run our own business on and set up for clients: every call written up, every lead in one place, bookings on a real calendar and a short report every Monday. The screens show a demo company.",
           "link": "Take the tour",
-          "alt": "The BIS Platform dashboard for the Resaca Air demo account"
+          "alt": "The BIS Platform dashboard for the Resaca Air demo account",
+          "shots": {
+            "calls": "The call log for the Resaca Air demo account: who called, what about and how it ended",
+            "pipeline": "The sales pipeline for the Resaca Air demo account, with each job in its stage"
+          }
         },
         "prism": {
           "title": "Prism",

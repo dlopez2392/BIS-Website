@@ -20,7 +20,7 @@ import { formatUsPhone, telHref } from '@/lib/phone';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { listPosts, formatDate } from '@/lib/insights';
 import { FOCUS_IDS, FOCUS_LINKS, STILL_FOCUS_IDS, type FocusId, type StillFocusId } from '@/lib/home/focus';
-import { GALLERY_INITIAL, workExamples, WORK_AREAS } from '@/lib/home/examples';
+import { GALLERY_INITIAL, HOME_FEATURES, workExamples, WORK_AREAS } from '@/lib/home/examples';
 import { PROBLEMS } from '@/lib/home/problems';
 import { FLOW_IDS } from '@/lib/home/flows';
 import { FREE_TOOLS } from '@/lib/home/tools';
@@ -271,7 +271,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               body: t(`examples.items.${x.id}.body`),
               link: t(`examples.items.${x.id}.link`),
               alt: t(`examples.items.${x.id}.alt`),
-              shots: x.shots?.map((s) => ({ ...s, alt: t(`examples.items.${x.id}.shots.${s.id}`) })),
+              shots: HOME_FEATURES.includes(x.id)
+                ? x.shots?.map((s) => ({ ...s, alt: t(`examples.items.${x.id}.shots.${s.id}`) }))
+                : undefined,
             }))}
           />
         </div>
