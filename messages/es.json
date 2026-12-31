@@ -133,7 +133,7 @@
     "focus": {
       "title": "Cuatro cosas, un solo equipo.",
       "intro": "La mayoría de los negocios terminan con un proveedor para las computadoras, otro para el software y nadie para lo demás. Nosotros hacemos las cuatro, así las piezas encajan y una sola persona responde por ellas.",
-      "also": "También hacemos sitios web y aplicaciones. Entre nuestras demostraciones hay una casa relojera con configurador 3D en vivo, un despacho de abogados bilingüe y una guardería.",
+      "also": "También hacemos sitios web y aplicaciones: el sitio de Civic Monitor Group en McAllen, para un cliente, y demostraciones como una casa relojera con configurador 3D en vivo.",
       "alsoLink": "Ver el trabajo",
       "tabsLabel": "Vea un ejemplo de cada una",
       "owner": "Dueño",
@@ -258,7 +258,7 @@
     },
     "examples": {
       "title": "Trabajo que puede abrir.",
-      "intro": "Productos propios, sitios de demostración, el sitio de un cliente y algunos conceptos. Cada uno dice cuál es.",
+      "intro": "Productos propios, sitios de clientes, demostraciones y algunos conceptos. Cada uno dice cuál es.",
       "filterLabel": "Ver el trabajo por área",
       "all": "Todo",
       "status": {
@@ -277,15 +277,29 @@
         },
         "platform": {
           "title": "BIS Platform",
-          "body": "El CRM que usan nuestros clientes: llamadas, clientes potenciales, citas y un reporte cada lunes.",
+          "body": "El sistema con el que operamos nuestro propio negocio y que instalamos a nuestros clientes: cada llamada por escrito, cada cliente potencial en un solo lugar, citas en un calendario real y un reporte breve cada lunes. Las pantallas son de una empresa de demostración.",
           "link": "Ver el recorrido",
-          "alt": "El panel de la BIS Platform de la cuenta de demostración Resaca Air"
+          "alt": "El panel de la BIS Platform de la cuenta de demostración Resaca Air",
+          "shots": {
+            "calls": "El registro de llamadas de la cuenta de demostración Resaca Air: quién llamó, para qué y cómo terminó",
+            "pipeline": "El embudo de ventas de la cuenta de demostración Resaca Air, con cada trabajo en su etapa"
+          }
         },
         "prism": {
           "title": "Prism",
           "body": "Una app de finanzas personales que diseñamos, construimos y operamos. La demo se abre sin cuenta. Por ahora está solo en inglés.",
           "link": "Abrir la demo",
           "alt": "El resumen de Prism: patrimonio, lo que es seguro gastar y el gasto del mes"
+        },
+        "civic": {
+          "title": "Civic Monitor Group",
+          "body": "Hecho para un cliente: el sitio bilingüe de una empresa de McAllen que supervisa pruebas de alcohol en el aliento por teléfono. Lleva al visitante por la aplicación, el panel del personal y un día de pruebas, pantalla por pantalla.",
+          "link": "Visitar el sitio",
+          "alt": "La página principal de Civic Monitor Group: “Every test, on the record.” junto a dos teléfonos con la aplicación CMG Verify",
+          "shots": {
+            "dashboard": "El panel del personal como lo muestra el sitio de Civic Monitor Group, con datos de ejemplo",
+            "day": "El reloj de 24 horas del sitio para un día de pruebas: “Know when you test. Test on time.”"
+          }
         },
         "rlc": {
           "title": "RLC Lumber",
@@ -1547,7 +1561,7 @@
       },
       "build": {
         "title": "Sitios web y aplicaciones, cuando el trabajo lo pide.",
-        "lead": "Sitios de demostración que enseñan hasta dónde puede llegar un sitio web, una aplicación que operamos nosotros mismos y el sitio de un cliente.",
+        "lead": "Sitios de clientes, demostraciones que enseñan hasta dónde puede llegar un sitio web y una aplicación que operamos nosotros mismos.",
         "serviceLink": "Qué incluye Sitios web y aplicaciones",
         "links": {}
       }

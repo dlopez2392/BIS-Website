@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import {
   FOCUS_IDS, STILL_FOCUS_IDS, FOCUS_LINKS, FOCUS_PANEL_LINES, focusTextKeys, focusPanelTextKeys,
 } from '../home/focus';
-import { workExamples, exampleTextKeys, EXAMPLE_STATUSES } from '../home/examples';
+import { HOME_FEATURES, workExamples, exampleTextKeys, EXAMPLE_STATUSES } from '../home/examples';
 
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'messages', f), 'utf8'));
 const locales = { en: read('en.json'), es: read('es.json') } as const;
@@ -68,15 +68,17 @@ describe('the home page’s work examples', () => {
     for (const id of FOCUS_IDS) expect(examples.some((x) => x.area === id), id).toBe(true);
   });
 
-  it('has one feature, and it comes first', () => {
-    // It takes a row of its own, so anywhere else it leaves holes in the row
-    // above it. One of them: two would shout.
-    expect(examples.filter((x) => x.shots).map((x) => x.id)).toEqual([examples[0].id]);
+  it('has two features, and they come first', () => {
+    // Each takes a row of its own, so anywhere else it leaves holes in the row
+    // above it. Two at most: the client's site and our own platform.
+    expect(examples.slice(0, HOME_FEATURES.length).map((x) => x.id)).toEqual([...HOME_FEATURES]);
+    expect(HOME_FEATURES).toEqual(['civic', 'platform']);
+    expect(examples.slice(0, 2).every((x) => x.shots?.length === 2)).toBe(true);
   });
 
-  it('opens the websites with the demos, and leaves the client site to last', () => {
+  it('opens the websites with Civic Monitor Group, then the demos, and leaves RLC to last', () => {
     const build = examples.filter((x) => x.area === 'build').map((x) => x.id);
-    expect(build.slice(0, 3)).toEqual(['valdarno', 'vela', 'sunroom']);
+    expect(build.slice(0, 4)).toEqual(['civic', 'valdarno', 'vela', 'sunroom']);
     expect(build.at(-1)).toBe('rlc');
   });
 
@@ -102,10 +104,10 @@ describe('the home page’s work examples', () => {
         expect(en, x.id).toMatch(/fictional/);
         expect(es, x.id).toMatch(/fictici[oa]/);
       }
-      // "Client" is a claim about a real business: only one the owner
-      // confirmed (2026-11-10), said to be a client and linking to its site.
+      // "Client" is a claim about a real business: only the two the
+      // owner confirmed (2026-11-10, 2026-12-31), said to be a client and linking to its site.
       if (x.status === 'client') {
-        expect(['rlc'], x.id).toContain(x.id);
+        expect(['civic', 'rlc'], x.id).toContain(x.id);
         expect(en, x.id).toMatch(/for a client/);
         expect(es, x.id).toMatch(/para un cliente/);
         expect(x.external, x.id).toBe(true);

@@ -409,8 +409,8 @@ a.hm-twin:hover { color: var(--color-ink); }
 /* The work gallery's "Show all", and on a phone one row that swipes: twelve
    stacked cards were six thousand pixels of scrolling there. */
 .hm-work-all { margin: 28px 0 0; }
-/* The feature: one example across a whole row, its picture large, its other
-   screens under the words. Where the grid is two columns it stacks, and on a
+/* A feature: one example across a whole row, its picture large, its other
+   screens under the words. A second one mirrors the first. Where the grid is two columns it stacks, and on a
    phone it is a card like the rest. */
 .hm-ex[data-feature] { grid-column: 1 / -1; }
 .hm-ex-shots { display: none; }
@@ -424,12 +424,14 @@ a.hm-twin:hover { color: var(--color-ink); }
   .hm-ex[data-feature] { grid-template-rows: none; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
   .hm-ex[data-feature] .hm-ex-img { border-bottom: 0; border-right: 1px solid var(--color-hairline); }
   .hm-ex[data-feature] .hm-ex-body { align-content: center; gap: 12px; padding: 24px 28px; }
+  .hm-ex[data-feature] + .hm-ex[data-feature] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  .hm-ex[data-feature] + .hm-ex[data-feature] .hm-ex-img { order: 1; border-right: 0; border-left: 1px solid var(--color-hairline); }
 }
 /* /work files the cards by area, a few to a section, so they stack: a row
    that swipes is for twelve cards, not for one. One card alone lies on its
    side, picture beside text, instead of a third of a row beside nothing. */
 .hm-work[data-count="1"] { grid-template-columns: 1fr; }
-.hm-work[data-count="2"], .hm-work[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hm-work[data-count="2"], .hm-work[data-count="6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 761px) {
   .hm-work[data-count="1"] .hm-ex { grid-template-rows: none; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
   .hm-work[data-count="1"] .hm-ex-img { border-bottom: 0; border-right: 1px solid var(--color-hairline); }

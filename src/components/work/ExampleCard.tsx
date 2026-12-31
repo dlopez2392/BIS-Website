@@ -16,7 +16,7 @@ export interface ExampleCard {
  * link. The same card on the home page's gallery and on /work, so an example
  * reads the same wherever it is met.
  *
- * One with `shots` is the feature: a whole row, its picture large and the
+ * One with `shots` is a feature: a whole row, its picture large and the
  * other screens under the words. On a phone it is a card like the rest.
  */
 export function ExampleCardItem({

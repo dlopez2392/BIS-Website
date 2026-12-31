@@ -36,7 +36,7 @@ export interface WorkExample {
   href: string;
   external?: boolean;
   /**
-   * More screens of the same thing. An example with these is the gallery's
+   * More screens of the same thing. An example drawn with these is a
    * feature: it takes a whole row and shows them (see ExampleCardItem). Their
    * alt text is `shots.<id>` under the example's own copy.
    */
@@ -47,28 +47,49 @@ const EX = { width: 1600, height: 1000 };
 const ex = (name: string, version = 1) => `/work/examples/${name}.${version}.webp`;
 
 /** How many cards the home gallery shows before "Show all". */
-export const GALLERY_INITIAL = 7;
+export const GALLERY_INITIAL = 8;
 
 /**
- * The examples on the home page, in the order they are shown. The first seven
- * (GALLERY_INITIAL) are what the gallery shows before "Show all": the feature
+ * Which examples the home gallery draws as features, first and second. Named
+ * here rather than read from `shots`, because /work also makes a feature of
+ * Valdarno: the platform has its own case there, not a card.
+ */
+export const HOME_FEATURES: readonly string[] = ['civic', 'platform'];
+
+/**
+ * The examples on the home page, in the order they are shown. The first eight
+ * (GALLERY_INITIAL) are what the gallery shows before "Show all": two features
  * across the top, then two rows that cover every pillar, AI and automation
  * running live, two demo sites, and a concept each for IT and cybersecurity.
  *
- * The websites lead with the demos (owner, 2026-12-27): they show what we can
- * build better than a client's brochure site does. 956 Woodworks came off the
- * same day because its domain stopped serving the site. The two platform
- * captures follow the page's language (see `shotSrc`).
+ * Civic Monitor Group leads (owner, 2026-12-31): a client's real site that also
+ * shows what we can build. The BIS Platform is the second feature, in the
+ * place Valdarno had (owner, 2026-12-31). RLC Lumber is last (owner,
+ * 2026-12-27). 956 Woodworks came off that day because its domain stopped
+ * serving the site. The platform captures follow the page's language (see
+ * `shotSrc`).
  */
 export function workExamples(locale: string): WorkExample[] {
   const call = tourShot('spanish');
+  const shot = (id: 'calls' | 'pipeline') => {
+    const s = tourShot(id);
+    return { id, src: shotSrc(s, locale), width: s.width, height: s.height };
+  };
   return [
+    {
+      // The site is bilingual, so the link opens it in the reader's language.
+      id: 'civic', area: 'build', status: 'client', src: ex('civic-monitor'), ...EX, href: `https://civicmonitorgroup.com/${locale}`, external: true,
+      shots: [{ id: 'dashboard', src: ex('civic-monitor-dashboard'), ...EX }, { id: 'day', src: ex('civic-monitor-day'), ...EX }],
+    },
+    {
+      id: 'platform', area: 'automation', status: 'live', src: shotSrc(heroShot, locale), width: heroShot.width, height: heroShot.height, href: '/platform',
+      shots: [shot('calls'), shot('pipeline')],
+    },
+    { id: 'sofia', area: 'ai', status: 'live', src: shotSrc(call, locale), width: call.width, height: call.height, href: '/work#sofia' },
     {
       id: 'valdarno', area: 'build', status: 'demo', src: ex('valdarno-demo', 2), ...EX, href: 'https://valdarno-concept.vercel.app', external: true,
       shots: [{ id: 'movement', src: ex('valdarno-movement'), ...EX }, { id: 'configure', src: ex('valdarno-configure'), ...EX }],
     },
-    { id: 'sofia', area: 'ai', status: 'live', src: shotSrc(call, locale), width: call.width, height: call.height, href: '/work#sofia' },
-    { id: 'platform', area: 'automation', status: 'live', src: shotSrc(heroShot, locale), width: heroShot.width, height: heroShot.height, href: '/platform' },
     { id: 'vela', area: 'build', status: 'demo', src: ex('vela-ortiz-demo', 2), ...EX, href: 'https://vela-ortiz-demo.vercel.app', external: true },
     { id: 'sunroom', area: 'build', status: 'demo', src: ex('sunroom-demo'), ...EX, href: 'https://sunroom-childcare-demo.vercel.app', external: true },
     { id: 'conceptIt', area: 'it', status: 'concept', src: ex('concept-it-report', 2), ...EX, href: '/contact' },
